@@ -1,0 +1,4 @@
+name = "genpilot"
+
+# Phase 1 only prepares the folder. No tables, policies or functions yet.
+# Start the local stack with: supabase start
