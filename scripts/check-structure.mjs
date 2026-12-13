@@ -1,0 +1,64 @@
+#!/usr/bin/env node
+/**
+ * Validates the Phase 1 repository layout.
+ * Exits non-zero when a required path is missing.
+ */
+import { existsSync, statSync } from "node:fs";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+
+const requiredDirectories = [
+  "apps/web",
+  "packages/ui",
+  "packages/shared",
+  "packages/config",
+  "packages/types",
+  "services",
+  "supabase",
+  "tests",
+  "docs",
+  "scripts",
+  ".github/workflows",
+];
+
+const requiredFiles = [
+  "package.json",
+  "pnpm-workspace.yaml",
+  "tsconfig.base.json",
+  ".gitignore",
+  ".env.example",
+  "AGENTS.md",
+  "README.md",
+  "apps/web/package.json",
+  "apps/web/next.config.ts",
+  "apps/web/tsconfig.json",
+  "packages/ui/src/index.ts",
+  "packages/shared/src/index.ts",
+  "packages/config/src/index.ts",
+  "packages/types/src/index.ts",
+  ".github/workflows/ci.yml",
+];
+
+const missing = [];
+
+for (const dir of requiredDirectories) {
+  const path = join(root, dir);
+  if (!existsSync(path) || !statSync(path).isDirectory()) missing.push(`${dir}/`);
+}
+
+for (const file of requiredFiles) {
+  const path = join(root, file);
+  if (!existsSync(path) || !statSync(path).isFile()) missing.push(file);
+}
+
+if (missing.length > 0) {
+  console.error("Structure check failed. Missing paths:");
+  for (const path of missing) console.error(`  - ${path}`);
+  process.exit(1);
+}
+
+console.log(
+  `Structure check passed: ${requiredDirectories.length} directories, ${requiredFiles.length} files.`,
+);
