@@ -1,0 +1,43 @@
+# Setup
+
+## Requirements
+
+- Node.js 20.11 or newer (CI uses Node 22)
+- pnpm 9.15.4
+
+## First install
+
+```bash
+git clone git@github.com:<owner>/genpilot-v2.git
+cd genpilot-v2
+pnpm install
+cp .env.example .env.local
+pnpm dev
+```
+
+The first install writes `pnpm-lock.yaml`. Commit that file so installs stay
+reproducible.
+
+The app starts at http://localhost:3000.
+
+## Verify the foundation
+
+```bash
+pnpm check
+```
+
+This runs, in order:
+
+1. `check:structure` — required folders and files exist.
+2. `lint` — ESLint with import boundary rules.
+3. `typecheck` — `tsc --noEmit` in every package.
+4. `build` — Next.js production build.
+
+## Common problems
+
+| Problem | Fix |
+| --- | --- |
+| `pnpm: command not found` | `npm install -g pnpm@9.15.4` |
+| Lockfile out of date | Run `pnpm install` and commit `pnpm-lock.yaml` |
+| Port 3000 busy | `pnpm --filter @genpilot/web dev -- -p 3001` |
+| Slow install | The pnpm store is reused after the first install |

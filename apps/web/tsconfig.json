@@ -1,0 +1,21 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "plugins": [{ "name": "next" }],
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./src/*"],
+      "@app/*": ["./app/*"],
+      "@genpilot/ui": ["../../packages/ui/src/index.ts"],
+      "@genpilot/ui/*": ["../../packages/ui/src/*"],
+      "@genpilot/shared": ["../../packages/shared/src/index.ts"],
+      "@genpilot/shared/*": ["../../packages/shared/src/*"],
+      "@genpilot/config": ["../../packages/config/src/index.ts"],
+      "@genpilot/config/*": ["../../packages/config/src/*"],
+      "@genpilot/types": ["../../packages/types/src/index.ts"],
+      "@genpilot/types/*": ["../../packages/types/src/*"]
+    }
+  },
+  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],
+  "exclude": ["node_modules", ".next"]
+}
