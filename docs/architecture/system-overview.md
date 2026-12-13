@@ -27,17 +27,17 @@ at the bottom.
 
 ## The parts
 
-| Part | Kind | Responsibility | Public entry |
-| --- | --- | --- | --- |
-| `apps/web` | Next.js app | Routing, layout, page rendering, server actions, `/api/v1` handlers | Routes |
-| `packages/ui` | React library | Presentational components and design tokens | `@genpilot/ui` |
-| `packages/shared` | TypeScript library | Pure helpers, validation, result and error types, API contract types | `@genpilot/shared` |
-| `packages/config` | TypeScript library | Reads and validates environment values, exports typed settings | `@genpilot/config` |
-| `packages/types` | TypeScript library | Shared domain types and enums. No runtime code | `@genpilot/types` |
-| `services/*` | Node packages | Long jobs, background work, code that cannot run inside a request | One package per service |
-| `supabase/` | SQL and CLI config | Schema, row-level policies, migrations | Migrations |
-| `scripts/` | Node scripts | Repository checks. Not shipped | `pnpm` scripts |
-| `tests/` | Test suites | Tests that cross more than one package | `pnpm test` (later) |
+| Part              | Kind               | Responsibility                                                       | Public entry            |
+| ----------------- | ------------------ | -------------------------------------------------------------------- | ----------------------- |
+| `apps/web`        | Next.js app        | Routing, layout, page rendering, server actions, `/api/v1` handlers  | Routes                  |
+| `packages/ui`     | React library      | Presentational components and design tokens                          | `@genpilot/ui`          |
+| `packages/shared` | TypeScript library | Pure helpers, validation, result and error types, API contract types | `@genpilot/shared`      |
+| `packages/config` | TypeScript library | Reads and validates environment values, exports typed settings       | `@genpilot/config`      |
+| `packages/types`  | TypeScript library | Shared domain types and enums. No runtime code                       | `@genpilot/types`       |
+| `services/*`      | Node packages      | Long jobs, background work, code that cannot run inside a request    | One package per service |
+| `supabase/`       | SQL and CLI config | Schema, row-level policies, migrations                               | Migrations              |
+| `scripts/`        | Node scripts       | Repository checks. Not shipped                                       | `pnpm` scripts          |
+| `tests/`          | Test suites        | Tests that cross more than one package                               | `pnpm test` (later)     |
 
 `services/*` and `supabase/` hold no product code yet. Phase 2 defines their
 place; later phases fill them.

@@ -1,8 +1,9 @@
 # GenPilot v2
 
-Monorepo base for GenPilot. Phase 1 delivers the technical foundation: folder
-structure, pnpm workspace, TypeScript, a Next.js app that starts, import rules,
-split environment config and an initial CI pipeline.
+Monorepo base for GenPilot. The first phases deliver the technical foundation:
+folder structure, pnpm workspace, TypeScript, a Next.js app that starts, import
+rules, split environment config, unit tests and a CI pipeline that runs on every
+pull request.
 
 No product features yet: no chat, no AI, no working Supabase, no builder, no
 agents, no deploys.
@@ -50,15 +51,20 @@ genpilot-next/
 
 ## Scripts
 
-| Command                | Purpose                                    |
-| ---------------------- | ------------------------------------------ |
-| `pnpm dev`             | Start the web app on port 3000             |
-| `pnpm build`           | Build all workspace packages               |
-| `pnpm start`           | Start the production build                 |
-| `pnpm lint`            | Lint with import boundary rules            |
-| `pnpm typecheck`       | Typecheck all packages                     |
-| `pnpm check:structure` | Validate the required folder layout        |
-| `pnpm check`           | Structure + lint + typecheck + build       |
+| Command                   | Purpose                             |
+| ------------------------- | ----------------------------------- |
+| `pnpm dev`                | Start the web app on port 3000      |
+| `pnpm build`              | Build all workspace packages        |
+| `pnpm start`              | Start the production build          |
+| `pnpm lint`               | Lint with import boundary rules     |
+| `pnpm typecheck`          | Typecheck all packages              |
+| `pnpm check:structure`    | Validate the required folder layout |
+| `pnpm check:dependencies` | Check module boundaries and cycles  |
+| `pnpm format`             | Format every file with Prettier     |
+| `pnpm format:check`       | Fail if a file is not formatted     |
+| `pnpm test`               | Run unit and integration tests      |
+| `pnpm test:unit`          | Run the unit tests only             |
+| `pnpm check`              | Run every check, in order           |
 
 ## Imports and aliases
 
@@ -83,10 +89,24 @@ reach into another package's `src` or `dist`.
 
 Copy `.env.example` to `.env.local`. Never commit real values.
 
+## Tests
+
+`tests/unit` holds tests for one function or module. `tests/integration` holds
+tests that cross a package boundary. Both run with Vitest.
+
 ## CI
 
-`.github/workflows/ci.yml` runs on pushes and pull requests to `main`:
-install with a frozen lockfile, structure check, lint, typecheck and build.
+Four workflows run on every push and pull request to `main`:
+
+| Workflow        | Checks                                      |
+| --------------- | ------------------------------------------- |
+| `lint.yml`      | Structure, dependencies, formatting, ESLint |
+| `typecheck.yml` | TypeScript in packages and in tests         |
+| `test.yml`      | Unit and integration tests                  |
+| `build.yml`     | Next.js production build                    |
+
+The `main` branch is protected: a pull request needs all four checks green
+before it can merge.
 
 ## Docs
 

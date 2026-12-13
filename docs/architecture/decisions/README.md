@@ -35,9 +35,9 @@ What becomes easy, what becomes hard, and what we accept.
 
 ## Index
 
-| Number | Title | Status |
-| --- | --- | --- |
-| [0001](./0001-layered-workspace.md) | Layered workspace with a one-way dependency graph | accepted |
-| [0002](./0002-public-entry-per-package.md) | One public entry per package | accepted |
-| [0003](./0003-versioned-http-apis.md) | Versioned HTTP APIs with a single error envelope | accepted |
-| [0004](./0004-app-service-boundary.md) | App and services are separate deployables | accepted |
+| Number                                     | Title                                             | Status   |
+| ------------------------------------------ | ------------------------------------------------- | -------- |
+| [0001](./0001-layered-workspace.md)        | Layered workspace with a one-way dependency graph | accepted |
+| [0002](./0002-public-entry-per-package.md) | One public entry per package                      | accepted |
+| [0003](./0003-versioned-http-apis.md)      | Versioned HTTP APIs with a single error envelope  | accepted |
+| [0004](./0004-app-service-boundary.md)     | App and services are separate deployables         | accepted |

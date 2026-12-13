@@ -33,14 +33,18 @@ export function loadEnv(options: LoadEnvOptions = {}): AppEnvironment {
   if (isProd) {
     if (!appUrl) throw new Error("NEXT_PUBLIC_APP_URL is required in production.");
     if (!supabaseUrl) throw new Error("NEXT_PUBLIC_SUPABASE_URL is required in production.");
-    if (!supabaseAnonKey) throw new Error("NEXT_PUBLIC_SUPABASE_ANON_KEY is required in production.");
+    if (!supabaseAnonKey)
+      throw new Error("NEXT_PUBLIC_SUPABASE_ANON_KEY is required in production.");
   }
 
   return { env, appUrl, supabaseUrl, supabaseAnonKey, supabaseServiceRoleKey };
 }
 
 /** Returns a required variable or throws with the variable name. */
-export function requireEnv(name: string, source: Record<string, string | undefined> = readEnv()): string {
+export function requireEnv(
+  name: string,
+  source: Record<string, string | undefined> = readEnv(),
+): string {
   const value = source[name];
   if (!value) throw new Error(`Missing required environment variable: ${name}`);
   return value;

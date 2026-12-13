@@ -8,12 +8,7 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
-  transpilePackages: [
-    "@genpilot/ui",
-    "@genpilot/shared",
-    "@genpilot/config",
-    "@genpilot/types",
-  ],
+  transpilePackages: ["@genpilot/ui", "@genpilot/shared", "@genpilot/config", "@genpilot/types"],
 };
 
 export default nextConfig;

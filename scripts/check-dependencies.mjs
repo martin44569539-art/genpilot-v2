@@ -106,7 +106,12 @@ function checkFile(absolutePath) {
 
   for (const { specifier, line } of importsOf(source)) {
     // Framework packages, node builtins and CSS stay out of the graph.
-    if (!specifier.startsWith(".") && !specifier.startsWith("@genpilot/") && !specifier.startsWith("@/") && !specifier.startsWith("@app/")) {
+    if (
+      !specifier.startsWith(".") &&
+      !specifier.startsWith("@genpilot/") &&
+      !specifier.startsWith("@/") &&
+      !specifier.startsWith("@app/")
+    ) {
       continue;
     }
 
@@ -120,9 +125,7 @@ function checkFile(absolutePath) {
         continue;
       }
       if (to !== from) {
-        errors.push(
-          `${rel}:${line} uses a relative import to reach ${to}. Use the package name.`,
-        );
+        errors.push(`${rel}:${line} uses a relative import to reach ${to}. Use the package name.`);
       }
       continue;
     }
@@ -185,9 +188,9 @@ function findCycle() {
 registerModules();
 
 const files = [
-  ...(listDirs("apps").flatMap((name) => walk(join(root, "apps", name)))),
-  ...(listDirs("packages").flatMap((name) => walk(join(root, "packages", name)))),
-  ...(listDirs("services").flatMap((name) => walk(join(root, "services", name)))),
+  ...listDirs("apps").flatMap((name) => walk(join(root, "apps", name))),
+  ...listDirs("packages").flatMap((name) => walk(join(root, "packages", name))),
+  ...listDirs("services").flatMap((name) => walk(join(root, "services", name))),
 ];
 
 for (const file of files) checkFile(file);

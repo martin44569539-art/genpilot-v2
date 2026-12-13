@@ -32,6 +32,21 @@ import graph has no cycles.
 
 Out of scope in this phase: any product feature.
 
+## Phase 3 — Quality and automation (done)
+
+- [x] Four CI workflows: lint, typecheck, test, build
+- [x] ESLint with import boundary rules
+- [x] Prettier, checked in CI
+- [x] Strict TypeScript in packages and in tests
+- [x] Vitest, with `tests/unit` and `tests/integration`
+- [x] CI runs on every pull request
+- [x] Protected `main`: four required checks before merge
+
+Condition met: a wrong change fails a check before it can merge.
+
+Out of scope in this phase: coverage thresholds, end-to-end tests and release
+workflows.
+
 ## Next phases (planned, not started)
 
 1. Supabase schema and local stack.

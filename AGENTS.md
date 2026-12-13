@@ -2,11 +2,11 @@
 
 Guidance for AI agents and contributors in this repository.
 
-## Scope of Phase 2
+## Scope of the current phase
 
-Phases 1 and 2 build the foundation only: layout, rules and documentation. Do
-not add chat, AI calls, a working Supabase connection, the builder, agents or
-deploys until a later phase asks for them.
+Phases 1 to 3 build the foundation only: layout, rules, documentation, tests and
+CI. Do not add chat, AI calls, a working Supabase connection, the builder,
+agents or deploys until a later phase asks for them.
 
 ## Layout
 
@@ -17,20 +17,21 @@ deploys until a later phase asks for them.
 - `packages/types` — shared TypeScript types.
 - `services` — future server-side services.
 - `supabase` — migrations and local CLI config (empty).
-- `tests` — cross-package tests.
+- `tests/unit` — tests for one function or module.
+- `tests/integration` — tests that cross a package boundary.
 - `docs` — project documentation, including `docs/architecture/`.
 - `scripts` — repository tooling.
 
 ## Read first
 
-| Need | Read |
-| --- | --- |
-| The parts and their layers | `docs/architecture/system-overview.md` |
-| What a module may import | `docs/architecture/module-boundaries.md` |
-| The dependency graph and its reasons | `docs/architecture/dependency-rules.md` |
-| How data and errors move | `docs/architecture/data-flow.md` |
-| Routes, bodies, errors, versioning | `docs/architecture/api-conventions.md` |
-| Why a rule exists | `docs/architecture/decisions/` |
+| Need                                 | Read                                     |
+| ------------------------------------ | ---------------------------------------- |
+| The parts and their layers           | `docs/architecture/system-overview.md`   |
+| What a module may import             | `docs/architecture/module-boundaries.md` |
+| The dependency graph and its reasons | `docs/architecture/dependency-rules.md`  |
+| How data and errors move             | `docs/architecture/data-flow.md`         |
+| Routes, bodies, errors, versioning   | `docs/architecture/api-conventions.md`   |
+| Why a rule exists                    | `docs/architecture/decisions/`           |
 
 ## Rules
 
@@ -57,7 +58,12 @@ deploys until a later phase asks for them.
     `scripts/check-structure.mjs`.
 12. When a change alters boundaries, data flow or an API contract, add a file
     to `docs/architecture/decisions/`.
-13. Keep the build clean. Before you finish, run:
+13. Format with Prettier, never by hand: `pnpm format`. Do not add style rules
+    to ESLint.
+14. Add a test for new behavior. Unit tests go in `tests/unit`, tests that
+    cross a package boundary go in `tests/integration`. A test passes with no
+    network and no `.env.local`.
+15. Keep the build clean. Before you finish, run:
 
     ```bash
     pnpm check
@@ -65,13 +71,18 @@ deploys until a later phase asks for them.
 
 ## Commands
 
-| Command                 | Purpose                                          |
-| ----------------------- | ------------------------------------------------ |
-| `pnpm install`          | Install all workspace dependencies               |
-| `pnpm dev`              | Start the web app on http://localhost:3000       |
-| `pnpm build`            | Build every workspace package                    |
-| `pnpm lint`             | Run ESLint with import rules                     |
-| `pnpm typecheck`        | Typecheck every workspace package                |
-| `pnpm check:structure`  | Validate the required repository layout          |
-| `pnpm check:dependencies` | Validate module boundaries and detect cycles   |
-| `pnpm check`            | Run all of the above checks                      |
+| Command                   | Purpose                                      |
+| ------------------------- | -------------------------------------------- |
+| `pnpm install`            | Install all workspace dependencies           |
+| `pnpm dev`                | Start the web app on http://localhost:3000   |
+| `pnpm build`              | Build every workspace package                |
+| `pnpm lint`               | Run ESLint with import rules                 |
+| `pnpm typecheck`          | Typecheck every workspace package            |
+| `pnpm check:structure`    | Validate the required repository layout      |
+| `pnpm check:dependencies` | Validate module boundaries and detect cycles |
+| `pnpm format`             | Format every file with Prettier              |
+| `pnpm format:check`       | Fail if a file is not formatted              |
+| `pnpm test`               | Run unit and integration tests               |
+| `pnpm test:unit`          | Run the unit tests only                      |
+| `pnpm test:integration`   | Run the integration tests only               |
+| `pnpm check`              | Run all of the above checks                  |

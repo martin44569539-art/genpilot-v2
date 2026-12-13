@@ -34,15 +34,15 @@ services/<name>  ->  shared, config, types
 
 ## Forbidden edges
 
-| Edge | Why it is forbidden |
-| --- | --- |
-| `types` -> anything | The base of the graph must stay independent |
-| `shared` -> `ui`, `web`, `config` | Helpers must run in any environment, including a worker |
-| `ui` -> `web` | Components never know a route |
-| `config` -> `shared`, `ui`, `web` | Settings are read, not computed from product code |
-| `web` -> `services/*` by import | The two run in different processes |
-| `services/a` -> `services/b` | Services talk over a queue or HTTP, not by import |
-| any module -> `*.config.*`, `scripts/*` | Tooling is not part of the product |
+| Edge                                    | Why it is forbidden                                     |
+| --------------------------------------- | ------------------------------------------------------- |
+| `types` -> anything                     | The base of the graph must stay independent             |
+| `shared` -> `ui`, `web`, `config`       | Helpers must run in any environment, including a worker |
+| `ui` -> `web`                           | Components never know a route                           |
+| `config` -> `shared`, `ui`, `web`       | Settings are read, not computed from product code       |
+| `web` -> `services/*` by import         | The two run in different processes                      |
+| `services/a` -> `services/b`            | Services talk over a queue or HTTP, not by import       |
+| any module -> `*.config.*`, `scripts/*` | Tooling is not part of the product                      |
 
 ## How imports are written
 
@@ -60,12 +60,12 @@ import { Button } from "@genpilot/ui/dist/button";
 
 ## Enforcement
 
-| Layer | What it catches | Where |
-| --- | --- | --- |
-| ESLint `no-restricted-imports` | Relative imports that leave the module; imports into another package's `src` or `dist` | `eslint.config.mjs` |
-| `pnpm check:dependencies` | Imports that the boundary table forbids; dependency cycles; relative imports that escape a module | `scripts/check-dependencies.mjs` |
-| Typecheck | Missing exports from a public entry | `pnpm typecheck` |
-| Review | A module that does its work in the wrong place | Pull request |
+| Layer                          | What it catches                                                                                   | Where                            |
+| ------------------------------ | ------------------------------------------------------------------------------------------------- | -------------------------------- |
+| ESLint `no-restricted-imports` | Relative imports that leave the module; imports into another package's `src` or `dist`            | `eslint.config.mjs`              |
+| `pnpm check:dependencies`      | Imports that the boundary table forbids; dependency cycles; relative imports that escape a module | `scripts/check-dependencies.mjs` |
+| Typecheck                      | Missing exports from a public entry                                                               | `pnpm typecheck`                 |
+| Review                         | A module that does its work in the wrong place                                                    | Pull request                     |
 
 The check runs before lint and typecheck in `pnpm check` and in the CI. A
 failure names the file, the line and the rule that broke.

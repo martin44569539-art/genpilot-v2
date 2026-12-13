@@ -6,12 +6,12 @@ way. The rule that keeps modules apart is in
 
 ## Paths
 
-| Path | Use for | Example |
-| --- | --- | --- |
-| Server component | Read data for a page render | A project page reads its project |
-| Server action | A user change from a form | Rename a project |
-| `/api/v1` handler | Clients other than the app, or long requests | A job status poll |
-| Service process | Work that outlives a request | Generate files, send mail |
+| Path              | Use for                                      | Example                          |
+| ----------------- | -------------------------------------------- | -------------------------------- |
+| Server component  | Read data for a page render                  | A project page reads its project |
+| Server action     | A user change from a form                    | Rename a project                 |
+| `/api/v1` handler | Clients other than the app, or long requests | A job status poll                |
+| Service process   | Work that outlives a request                 | Generate files, send mail        |
 
 The app prefers a server component or a server action. An HTTP handler exists
 when something outside the app must call in, or when the work needs its own
@@ -57,12 +57,12 @@ Rules for each step:
 
 ## Where secrets live
 
-| Value | Where it may appear |
-| --- | --- |
-| `NEXT_PUBLIC_*` | Browser and server. Public by definition |
-| Anon key | Browser and server. Protected by row-level policies |
-| Service role key | Server only. Never in a client bundle, never in a log |
-| Third-party API keys | Server only, read through `packages/config` |
+| Value                | Where it may appear                                   |
+| -------------------- | ----------------------------------------------------- |
+| `NEXT_PUBLIC_*`      | Browser and server. Public by definition              |
+| Anon key             | Browser and server. Protected by row-level policies   |
+| Service role key     | Server only. Never in a client bundle, never in a log |
+| Third-party API keys | Server only, read through `packages/config`           |
 
 A value that must stay secret is read with `loadEnv()` on the server. It is
 never put in a component prop or in a `NEXT_PUBLIC_` variable.

@@ -3,14 +3,14 @@
 The architecture rules live in [`docs/architecture/`](./architecture/). Start
 with the system overview, then read the rule you need.
 
-| File | Answers |
-| --- | --- |
-| [system-overview.md](./architecture/system-overview.md) | What the parts are, which layer each one sits in, how a request moves |
+| File                                                        | Answers                                                               |
+| ----------------------------------------------------------- | --------------------------------------------------------------------- |
+| [system-overview.md](./architecture/system-overview.md)     | What the parts are, which layer each one sits in, how a request moves |
 | [module-boundaries.md](./architecture/module-boundaries.md) | What each module owns, which imports are allowed, how to add a module |
-| [dependency-rules.md](./architecture/dependency-rules.md) | The dependency graph, the forbidden edges, how the rules are enforced |
-| [data-flow.md](./architecture/data-flow.md) | How data moves, where secrets live, how errors cross modules |
-| [api-conventions.md](./architecture/api-conventions.md) | Routes, bodies, responses, errors, versioning, contracts |
-| [decisions/](./architecture/decisions/README.md) | Why each structural decision was made |
+| [dependency-rules.md](./architecture/dependency-rules.md)   | The dependency graph, the forbidden edges, how the rules are enforced |
+| [data-flow.md](./architecture/data-flow.md)                 | How data moves, where secrets live, how errors cross modules          |
+| [api-conventions.md](./architecture/api-conventions.md)     | Routes, bodies, responses, errors, versioning, contracts              |
+| [decisions/](./architecture/decisions/README.md)            | Why each structural decision was made                                 |
 
 ## The short version
 

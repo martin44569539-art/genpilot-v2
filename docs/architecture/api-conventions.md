@@ -19,13 +19,13 @@ https://<host>/api/v1/<resource>[/<id>][/<sub-resource>]
 
 ## Methods
 
-| Method | Meaning | Success |
-| --- | --- | --- |
-| `GET` | Read. No side effects | `200` |
-| `POST` | Create, or start an action | `201` with `Location`, or `202` for a job |
-| `PATCH` | Partial update | `200` |
-| `PUT` | Full replace | `200` |
-| `DELETE` | Remove or revoke | `204` |
+| Method   | Meaning                    | Success                                   |
+| -------- | -------------------------- | ----------------------------------------- |
+| `GET`    | Read. No side effects      | `200`                                     |
+| `POST`   | Create, or start an action | `201` with `Location`, or `202` for a job |
+| `PATCH`  | Partial update             | `200`                                     |
+| `PUT`    | Full replace               | `200`                                     |
+| `DELETE` | Remove or revoke           | `204`                                     |
 
 ## Bodies
 
@@ -73,15 +73,15 @@ A list:
 }
 ```
 
-| Code prefix | Status | Meaning |
-| --- | --- | --- |
-| `invalid_request` | `400` | The body or query failed validation |
-| `unauthenticated` | `401` | No session, or an expired one |
-| `forbidden` | `403` | A valid session without permission |
-| `not_found` | `404` | The record does not exist or is not visible |
-| `conflict` | `409` | The change clashes with the current state |
-| `rate_limited` | `429` | Too many requests. Send `Retry-After` |
-| `internal` | `500` | A bug or an outage. No detail leaks out |
+| Code prefix       | Status | Meaning                                     |
+| ----------------- | ------ | ------------------------------------------- |
+| `invalid_request` | `400`  | The body or query failed validation         |
+| `unauthenticated` | `401`  | No session, or an expired one               |
+| `forbidden`       | `403`  | A valid session without permission          |
+| `not_found`       | `404`  | The record does not exist or is not visible |
+| `conflict`        | `409`  | The change clashes with the current state   |
+| `rate_limited`    | `429`  | Too many requests. Send `Retry-After`       |
+| `internal`        | `500`  | A bug or an outage. No detail leaks out     |
 
 - `code` is a stable string. Clients branch on it, never on `message`.
 - `message` is safe to show to the user. It names no table, no column and no
