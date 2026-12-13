@@ -19,6 +19,8 @@ const requiredDirectories = [
   "supabase",
   "tests",
   "docs",
+  "docs/architecture",
+  "docs/architecture/decisions",
   "scripts",
   ".github/workflows",
 ];
@@ -39,6 +41,13 @@ const requiredFiles = [
   "packages/config/src/index.ts",
   "packages/types/src/index.ts",
   ".github/workflows/ci.yml",
+  "scripts/check-dependencies.mjs",
+  "docs/architecture/system-overview.md",
+  "docs/architecture/module-boundaries.md",
+  "docs/architecture/dependency-rules.md",
+  "docs/architecture/data-flow.md",
+  "docs/architecture/api-conventions.md",
+  "docs/architecture/decisions/README.md",
 ];
 
 const missing = [];

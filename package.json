@@ -15,7 +15,8 @@
     "lint": "eslint .",
     "typecheck": "pnpm -r --if-present typecheck",
     "check:structure": "node scripts/check-structure.mjs",
-    "check": "pnpm check:structure && pnpm lint && pnpm typecheck && pnpm build"
+    "check:dependencies": "node scripts/check-dependencies.mjs",
+    "check": "pnpm check:structure && pnpm check:dependencies && pnpm lint && pnpm typecheck && pnpm build"
   },
   "devDependencies": {
     "@eslint/js": "^9.17.0",

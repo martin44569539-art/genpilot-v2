@@ -1,6 +1,6 @@
 # Roadmap
 
-## Phase 1 — Repository structure (current)
+## Phase 1 — Repository structure (done)
 
 - [x] Private repository and pnpm workspace
 - [x] TypeScript base config and path aliases
@@ -14,6 +14,23 @@
 
 Out of scope in this phase: chat, AI, working Supabase, builder, agents and
 deploys.
+
+## Phase 2 — Architecture and system rules (done)
+
+- [x] System overview: parts, layers, runtime view
+- [x] Module boundaries: responsibility per module, allowed imports
+- [x] Dependency rules: graph, forbidden edges, enforcement
+- [x] Data flow: validation, secrets, error mapping
+- [x] API conventions: routes, bodies, errors, versioning, contracts
+- [x] Decision record folder with the first four decisions
+- [x] Naming conventions
+- [x] Rules for programming agents
+- [x] Automated boundary and cycle check (`pnpm check:dependencies`)
+
+Condition met: every module has a defined responsibility and limit, and the
+import graph has no cycles.
+
+Out of scope in this phase: any product feature.
 
 ## Next phases (planned, not started)
 

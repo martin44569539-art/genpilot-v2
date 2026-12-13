@@ -2,23 +2,35 @@
 
 Guidance for AI agents and contributors in this repository.
 
-## Scope of Phase 1
+## Scope of Phase 2
 
-Phase 1 builds the technical foundation only. Do not add chat, AI calls,
-a working Supabase connection, the builder, agents, or deploys.
+Phases 1 and 2 build the foundation only: layout, rules and documentation. Do
+not add chat, AI calls, a working Supabase connection, the builder, agents or
+deploys until a later phase asks for them.
 
 ## Layout
 
 - `apps/web` — Next.js App Router app (`@genpilot/web`).
 - `packages/ui` — shared React components.
-- `packages/shared` — framework-free helpers.
+- `packages/shared` — framework-free helpers and contracts.
 - `packages/config` — environment loading and shared tool config.
 - `packages/types` — shared TypeScript types.
 - `services` — future server-side services.
 - `supabase` — migrations and local CLI config (empty).
 - `tests` — cross-package tests.
-- `docs` — project documentation.
+- `docs` — project documentation, including `docs/architecture/`.
 - `scripts` — repository tooling.
+
+## Read first
+
+| Need | Read |
+| --- | --- |
+| The parts and their layers | `docs/architecture/system-overview.md` |
+| What a module may import | `docs/architecture/module-boundaries.md` |
+| The dependency graph and its reasons | `docs/architecture/dependency-rules.md` |
+| How data and errors move | `docs/architecture/data-flow.md` |
+| Routes, bodies, errors, versioning | `docs/architecture/api-conventions.md` |
+| Why a rule exists | `docs/architecture/decisions/` |
 
 ## Rules
 
@@ -26,30 +38,40 @@ a working Supabase connection, the builder, agents, or deploys.
 2. Import workspace packages by name: `@genpilot/ui`, `@genpilot/shared`,
    `@genpilot/config`, `@genpilot/types`. Do not use relative paths that leave
    the current package or reach into `src/` or `dist/` of another package.
-3. Keep TypeScript strict. Do not add `any`, `@ts-ignore` or non-null
+3. Respect the dependency graph: `types` -> `shared` -> `config` -> `ui` ->
+   `web`, and `services/*` may import `types`, `shared` and `config`. Never
+   create a cycle.
+4. Export public code from `src/index.ts`. Keep everything else private.
+5. Keep TypeScript strict. Do not add `any`, `@ts-ignore` or non-null
    assertions to silence errors.
-4. Put environment values in `.env.local` (git-ignored). Add new variable
+6. Put environment values in `.env.local` (git-ignored). Add new variable
    names to `.env.example`. Never commit real secrets.
-5. Development values may be empty. Production values must be set or the app
+7. Development values may be empty. Production values must be set or the app
    must fail at startup.
-6. Keep the build clean. Before you finish, run:
+8. Validate every external value at the edge, before it reaches the data layer.
+9. Return typed results for expected failures. Throw only for bugs and
+   outages. Do not leak database or provider errors to the client.
+10. Do not add a dependency when the standard library or an existing package
+    covers the need.
+11. Document a new folder in `docs/architecture/` and register it in
+    `scripts/check-structure.mjs`.
+12. When a change alters boundaries, data flow or an API contract, add a file
+    to `docs/architecture/decisions/`.
+13. Keep the build clean. Before you finish, run:
 
-   ```bash
-   pnpm check
-   ```
-
-7. Do not add a dependency when the standard library or an existing package
-   covers the need.
-8. Document new folders in `docs/architecture.md`.
+    ```bash
+    pnpm check
+    ```
 
 ## Commands
 
-| Command              | Purpose                                      |
-| -------------------- | -------------------------------------------- |
-| `pnpm install`       | Install all workspace dependencies           |
-| `pnpm dev`           | Start the web app on http://localhost:3000   |
-| `pnpm build`         | Build every workspace package                |
-| `pnpm lint`          | Run ESLint with import rules                 |
-| `pnpm typecheck`     | Typecheck every workspace package            |
-| `pnpm check:structure` | Validate the required repository layout    |
-| `pnpm check`         | Run structure, lint, typecheck and build     |
+| Command                 | Purpose                                          |
+| ----------------------- | ------------------------------------------------ |
+| `pnpm install`          | Install all workspace dependencies               |
+| `pnpm dev`              | Start the web app on http://localhost:3000       |
+| `pnpm build`            | Build every workspace package                    |
+| `pnpm lint`             | Run ESLint with import rules                     |
+| `pnpm typecheck`        | Typecheck every workspace package                |
+| `pnpm check:structure`  | Validate the required repository layout          |
+| `pnpm check:dependencies` | Validate module boundaries and detect cycles   |
+| `pnpm check`            | Run all of the above checks                      |

@@ -40,6 +40,9 @@ jobs:
       - name: Check repository structure
         run: pnpm check:structure
 
+      - name: Check module dependencies
+        run: pnpm check:dependencies
+
       - name: Lint
         run: pnpm lint
 
