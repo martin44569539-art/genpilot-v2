@@ -22,9 +22,6 @@ pnpm dev
 
 Open http://localhost:3000. The page shows the Phase 1 status screen.
 
-The first `pnpm install` writes `pnpm-lock.yaml`. Commit that file so installs
-stay reproducible.
-
 ## Structure
 
 ```text
@@ -89,7 +86,7 @@ Copy `.env.example` to `.env.local`. Never commit real values.
 ## CI
 
 `.github/workflows/ci.yml` runs on pushes and pull requests to `main`:
-install, structure check, lint, typecheck and build.
+install with a frozen lockfile, structure check, lint, typecheck and build.
 
 ## Docs
 
