@@ -1,0 +1,26 @@
+{
+  "name": "genpilot",
+  "version": "0.0.0",
+  "private": true,
+  "description": "GenPilot v2 monorepo",
+  "packageManager": "pnpm@9.15.4",
+  "engines": {
+    "node": ">=20.11.0",
+    "pnpm": ">=9.0.0"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @genpilot/web dev",
+    "build": "pnpm -r --if-present build",
+    "start": "pnpm --filter @genpilot/web start",
+    "lint": "eslint .",
+    "typecheck": "pnpm -r --if-present typecheck",
+    "check:structure": "node scripts/check-structure.mjs",
+    "check": "pnpm check:structure && pnpm lint && pnpm typecheck && pnpm build"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.17.0",
+    "eslint": "^9.17.0",
+    "typescript": "^5.7.2",
+    "typescript-eslint": "^8.19.0"
+  }
+}
