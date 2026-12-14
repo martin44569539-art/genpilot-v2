@@ -47,6 +47,21 @@ Condition met: a wrong change fails a check before it can merge.
 Out of scope in this phase: coverage thresholds, end-to-end tests and release
 workflows.
 
+## Phase 4 — Visual system and base frontend (done)
+
+- [x] Design tokens and light/dark themes in `packages/ui/src/tokens`
+- [x] Component folders: `primitives`, `forms`, `feedback`, `layout`, `components`
+- [x] App folders: `src/components`, `src/features`, `src/styles`
+- [x] Sidebar, header, main panel and navigation
+- [x] Buttons, inputs, textarea, switch, field and modal
+- [x] Notifications, loading states, skeletons and empty states
+- [x] Responsive shell: fixed sidebar on desktop, drawer on small screens
+- [x] Basic accessibility: skip link, labels, focus ring, live regions, reduced motion
+
+Condition met: one visual system, used by every screen, on mobile and desktop.
+
+Out of scope in this phase: real chat, AI calls and data.
+
 ## Next phases (planned, not started)
 
 1. Supabase schema and local stack.

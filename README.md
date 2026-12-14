@@ -5,8 +5,8 @@ folder structure, pnpm workspace, TypeScript, a Next.js app that starts, import
 rules, split environment config, unit tests and a CI pipeline that runs on every
 pull request.
 
-No product features yet: no chat, no AI, no working Supabase, no builder, no
-agents, no deploys.
+The interface is a working shell: chat panel, settings screen, light and dark
+themes. The AI, the data and the builder come in later phases.
 
 ## Requirements
 
@@ -29,9 +29,13 @@ Open http://localhost:3000. The page shows the Phase 1 status screen.
 genpilot-next/
 ├── apps/
 │   └── web/            # Next.js app (@genpilot/web)
+├── apps/
+│   └── web/
+│       ├── app/        # routes: / (chat) and /settings
+│       └── src/        # components, features, styles
 ├── packages/
-│   ├── ui/             # shared React components
-│   ├── shared/         # framework-free helpers
+│   ├── ui/             # design system: tokens, primitives, forms, feedback, layout
+│   ├── shared/         # framework-free helpers and contracts
 │   ├── config/         # environment and tool config
 │   └── types/          # shared TypeScript types
 ├── services/           # future server-side services

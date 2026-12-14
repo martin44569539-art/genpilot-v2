@@ -1,0 +1,122 @@
+/* GenPilot design tokens. Light is the default; [data-theme="dark"] switches. */
+:root {
+  color-scheme: light;
+
+  --gp-font-sans:
+    ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --gp-font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+
+  --gp-bg: #f6f6fb;
+  --gp-bg-elevated: #ffffff;
+  --gp-sidebar: #fafafd;
+  --gp-surface: #ffffff;
+  --gp-surface-soft: #f0f0f8;
+  --gp-surface-hover: #ececf5;
+
+  --gp-border: #e3e3ee;
+  --gp-border-strong: #cfcfe0;
+
+  --gp-text: #14141c;
+  --gp-text-muted: #5c5d70;
+  --gp-text-faint: #8b8ca0;
+
+  --gp-accent: #6244f0;
+  --gp-accent-hover: #5233dd;
+  --gp-accent-soft: #ece7ff;
+  --gp-accent-text: #ffffff;
+
+  --gp-danger: #cf2a1e;
+  --gp-danger-soft: #fee5e2;
+  --gp-success: #05714a;
+  --gp-success-soft: #d9f7e6;
+
+  --gp-ring: color-mix(in srgb, var(--gp-accent) 40%, transparent);
+
+  --gp-shadow-sm: 0 1px 2px rgb(17 17 30 / 8%);
+  --gp-shadow-md: 0 18px 40px rgb(17 17 30 / 14%);
+
+  --gp-radius-sm: 8px;
+  --gp-radius-md: 12px;
+  --gp-radius-lg: 18px;
+  --gp-radius-full: 999px;
+
+  --gp-space-1: 4px;
+  --gp-space-2: 8px;
+  --gp-space-3: 12px;
+  --gp-space-4: 16px;
+  --gp-space-5: 24px;
+  --gp-space-6: 32px;
+  --gp-space-7: 48px;
+
+  --gp-sidebar-width: 272px;
+  --gp-header-height: 60px;
+  --gp-content-width: 46rem;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --gp-bg: #0b0b11;
+  --gp-bg-elevated: #14141d;
+  --gp-sidebar: #0e0e15;
+  --gp-surface: #15151f;
+  --gp-surface-soft: #1c1c28;
+  --gp-surface-hover: #232332;
+
+  --gp-border: #26262f;
+  --gp-border-strong: #3a3a4a;
+
+  --gp-text: #f2f2f7;
+  --gp-text-muted: #a2a3b8;
+  --gp-text-faint: #75768c;
+
+  --gp-accent: #8f7bff;
+  --gp-accent-hover: #a596ff;
+  --gp-accent-soft: #241f3d;
+  --gp-accent-text: #0b0b11;
+
+  --gp-danger: #ff8a80;
+  --gp-danger-soft: #3a1a1a;
+  --gp-success: #6ee7a8;
+  --gp-success-soft: #10291f;
+
+  --gp-ring: color-mix(in srgb, var(--gp-accent) 55%, transparent);
+
+  --gp-shadow-sm: 0 1px 2px rgb(0 0 0 / 40%);
+  --gp-shadow-md: 0 20px 48px rgb(0 0 0 / 55%);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+
+    --gp-bg: #0b0b11;
+    --gp-bg-elevated: #14141d;
+    --gp-sidebar: #0e0e15;
+    --gp-surface: #15151f;
+    --gp-surface-soft: #1c1c28;
+    --gp-surface-hover: #232332;
+
+    --gp-border: #26262f;
+    --gp-border-strong: #3a3a4a;
+
+    --gp-text: #f2f2f7;
+    --gp-text-muted: #a2a3b8;
+    --gp-text-faint: #75768c;
+
+    --gp-accent: #8f7bff;
+    --gp-accent-hover: #a596ff;
+    --gp-accent-soft: #241f3d;
+    --gp-accent-text: #0b0b11;
+
+    --gp-danger: #ff8a80;
+    --gp-danger-soft: #3a1a1a;
+    --gp-success: #6ee7a8;
+    --gp-success-soft: #10291f;
+
+    --gp-ring: color-mix(in srgb, var(--gp-accent) 55%, transparent);
+
+    --gp-shadow-sm: 0 1px 2px rgb(0 0 0 / 40%);
+    --gp-shadow-md: 0 20px 48px rgb(0 0 0 / 55%);
+  }
+}

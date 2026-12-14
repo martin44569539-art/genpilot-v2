@@ -74,11 +74,22 @@ function moduleOf(absolutePath) {
   return null;
 }
 
+/**
+ * Maps an import to the module that owns it. A package subpath is allowed when
+ * the package exports it (for example `@genpilot/ui/styles.css`), but a path
+ * into `src` or `dist` is not.
+ */
 function moduleForPackageName(specifier) {
-  const match = /^@genpilot\/([a-z0-9-]+)$/.exec(specifier);
+  const match = /^@genpilot\/([a-z0-9-]+)(?:\/(.+))?$/.exec(specifier);
   if (!match) return null;
-  const id = `pkg:${match[1]}`;
-  return moduleRoots.has(id) ? id : null;
+  const name = match[1];
+  const subpath = match[2];
+  const id = `pkg:${name}`;
+  if (!moduleRoots.has(id)) return null;
+  if (subpath && (subpath.startsWith("src/") || subpath.startsWith("dist/"))) {
+    errors.push(`${specifier} reaches into the package internals. Use its public entry.`);
+  }
+  return id;
 }
 
 const importPattern =

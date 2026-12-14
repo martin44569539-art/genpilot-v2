@@ -4,9 +4,10 @@ Guidance for AI agents and contributors in this repository.
 
 ## Scope of the current phase
 
-Phases 1 to 3 build the foundation only: layout, rules, documentation, tests and
-CI. Do not add chat, AI calls, a working Supabase connection, the builder,
-agents or deploys until a later phase asks for them.
+Phases 1 to 4 build the foundation: layout, rules, documentation, tests, CI and
+the visual system. Phase 4 builds the interface only. Do not add real chat, AI
+calls, a working Supabase connection, the builder, agents or deploys until a
+later phase asks for them.
 
 ## Layout
 

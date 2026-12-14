@@ -93,6 +93,10 @@ importers:
         version: 5.9.3
 
   packages/ui:
+    dependencies:
+      '@genpilot/shared':
+        specifier: workspace:*
+        version: link:../shared
     devDependencies:
       '@types/react':
         specifier: ^19.0.2

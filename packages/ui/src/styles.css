@@ -1,0 +1,546 @@
+/* Component styles for @genpilot/ui. One prefix: gp-. */
+
+/* Button */
+.gp-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--gp-space-2);
+  border: 1px solid transparent;
+  border-radius: var(--gp-radius-md);
+  font-family: inherit;
+  font-size: 0.9375rem;
+  font-weight: 550;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background-color 120ms ease,
+    border-color 120ms ease,
+    color 120ms ease;
+}
+
+.gp-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.gp-button--md {
+  min-height: 40px;
+  padding: 0 var(--gp-space-4);
+}
+
+.gp-button--sm {
+  min-height: 32px;
+  padding: 0 var(--gp-space-3);
+  font-size: 0.875rem;
+}
+
+.gp-button--primary {
+  background: var(--gp-accent);
+  color: var(--gp-accent-text);
+}
+
+.gp-button--primary:hover:not(:disabled) {
+  background: var(--gp-accent-hover);
+}
+
+.gp-button--secondary {
+  background: var(--gp-surface);
+  border-color: var(--gp-border);
+  color: var(--gp-text);
+}
+
+.gp-button--secondary:hover:not(:disabled) {
+  background: var(--gp-surface-hover);
+}
+
+.gp-button--ghost {
+  background: transparent;
+  color: var(--gp-text-muted);
+}
+
+.gp-button--ghost:hover:not(:disabled) {
+  background: var(--gp-surface-hover);
+  color: var(--gp-text);
+}
+
+.gp-button--danger {
+  background: var(--gp-danger);
+  color: #fff;
+}
+
+.gp-button--danger:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+.gp-icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--gp-radius-sm);
+  background: transparent;
+  color: var(--gp-text-muted);
+  cursor: pointer;
+  transition:
+    background-color 120ms ease,
+    color 120ms ease;
+}
+
+.gp-icon-button:hover:not(:disabled) {
+  background: var(--gp-surface-hover);
+  color: var(--gp-text);
+}
+
+.gp-icon-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* Form controls */
+.gp-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gp-space-2);
+}
+
+.gp-label {
+  font-size: 0.875rem;
+  font-weight: 550;
+  color: var(--gp-text);
+}
+
+.gp-hint {
+  font-size: 0.8125rem;
+  color: var(--gp-text-faint);
+}
+
+.gp-error {
+  font-size: 0.8125rem;
+  color: var(--gp-danger);
+}
+
+.gp-input,
+.gp-textarea {
+  width: 100%;
+  border: 1px solid var(--gp-border);
+  border-radius: var(--gp-radius-md);
+  background: var(--gp-surface);
+  color: var(--gp-text);
+  font-family: inherit;
+  font-size: 0.9375rem;
+  padding: 10px var(--gp-space-3);
+  transition:
+    border-color 120ms ease,
+    box-shadow 120ms ease;
+}
+
+.gp-textarea {
+  resize: vertical;
+  min-height: 96px;
+  line-height: 1.55;
+}
+
+.gp-input::placeholder,
+.gp-textarea::placeholder {
+  color: var(--gp-text-faint);
+}
+
+.gp-input:focus-visible,
+.gp-textarea:focus-visible {
+  outline: none;
+  border-color: var(--gp-accent);
+  box-shadow: 0 0 0 3px var(--gp-ring);
+}
+
+.gp-input[aria-invalid="true"],
+.gp-textarea[aria-invalid="true"] {
+  border-color: var(--gp-danger);
+}
+
+.gp-switch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gp-space-4);
+}
+
+.gp-switch__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.gp-switch__control {
+  position: relative;
+  flex: none;
+  width: 44px;
+  height: 24px;
+}
+
+.gp-switch__track {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--gp-radius-full);
+  background: var(--gp-border-strong);
+  transition: background-color 140ms ease;
+}
+
+.gp-switch input {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.gp-switch__thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: var(--gp-shadow-sm);
+  transition: transform 140ms ease;
+  pointer-events: none;
+}
+
+.gp-switch input:checked + .gp-switch__track {
+  background: var(--gp-accent);
+}
+
+.gp-switch input:checked + .gp-switch__track .gp-switch__thumb {
+  transform: translateX(20px);
+}
+
+.gp-switch input:focus-visible + .gp-switch__track {
+  box-shadow: 0 0 0 3px var(--gp-ring);
+}
+
+/* Surfaces */
+.gp-panel {
+  border: 1px solid var(--gp-border);
+  border-radius: var(--gp-radius-lg);
+  background: var(--gp-surface);
+  padding: var(--gp-space-5);
+}
+
+.gp-panel__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--gp-space-4);
+  margin-bottom: var(--gp-space-4);
+}
+
+.gp-panel__title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.gp-panel__description {
+  margin: var(--gp-space-1) 0 0;
+  font-size: 0.875rem;
+  color: var(--gp-text-muted);
+}
+
+.gp-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: var(--gp-radius-full);
+  background: var(--gp-surface-soft);
+  color: var(--gp-text-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 3px 10px;
+}
+
+.gp-badge--accent {
+  background: var(--gp-accent-soft);
+  color: var(--gp-accent);
+}
+
+.gp-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--gp-accent-soft);
+  color: var(--gp-accent);
+  font-size: 0.8125rem;
+  font-weight: 650;
+}
+
+/* Feedback */
+.gp-spinner {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: gp-spin 700ms linear infinite;
+}
+
+.gp-skeleton {
+  border-radius: var(--gp-radius-sm);
+  background: linear-gradient(
+    90deg,
+    var(--gp-surface-soft),
+    var(--gp-surface-hover),
+    var(--gp-surface-soft)
+  );
+  background-size: 200% 100%;
+  animation: gp-shimmer 1.4s ease-in-out infinite;
+}
+
+.gp-typing {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.gp-typing span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gp-text-muted);
+  animation: gp-bounce 1s ease-in-out infinite;
+}
+
+.gp-typing span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.gp-typing span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+.gp-toast-region {
+  position: fixed;
+  z-index: 80;
+  bottom: var(--gp-space-5);
+  right: var(--gp-space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--gp-space-2);
+  width: min(360px, calc(100vw - 2 * var(--gp-space-5)));
+}
+
+.gp-toast {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--gp-space-3);
+  border: 1px solid var(--gp-border);
+  border-radius: var(--gp-radius-md);
+  background: var(--gp-bg-elevated);
+  box-shadow: var(--gp-shadow-md);
+  padding: var(--gp-space-3) var(--gp-space-4);
+  font-size: 0.875rem;
+  animation: gp-toast-in 180ms ease-out;
+}
+
+.gp-toast__body {
+  flex: 1;
+  margin: 0;
+}
+
+.gp-toast--success {
+  border-left: 3px solid var(--gp-success);
+}
+
+.gp-toast--error {
+  border-left: 3px solid var(--gp-danger);
+}
+
+.gp-toast--info {
+  border-left: 3px solid var(--gp-accent);
+}
+
+/* Empty state */
+.gp-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--gp-space-3);
+  margin: 0 auto;
+  max-width: 34rem;
+  padding: var(--gp-space-6) var(--gp-space-4);
+}
+
+.gp-empty-state__title {
+  margin: 0;
+  font-size: 1.375rem;
+  font-weight: 650;
+}
+
+.gp-empty-state__description {
+  margin: 0;
+  color: var(--gp-text-muted);
+  font-size: 0.9375rem;
+}
+
+/* Modal */
+.gp-modal {
+  width: min(480px, calc(100vw - 2 * var(--gp-space-4)));
+  padding: 0;
+  border: 1px solid var(--gp-border);
+  border-radius: var(--gp-radius-lg);
+  background: var(--gp-bg-elevated);
+  color: var(--gp-text);
+  box-shadow: var(--gp-shadow-md);
+}
+
+.gp-modal::backdrop {
+  background: rgb(8 8 14 / 60%);
+  backdrop-filter: blur(2px);
+}
+
+.gp-modal__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--gp-space-3);
+  padding: var(--gp-space-5) var(--gp-space-5) 0;
+}
+
+.gp-modal__title {
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: 650;
+}
+
+.gp-modal__description {
+  margin: var(--gp-space-2) 0 0;
+  font-size: 0.875rem;
+  color: var(--gp-text-muted);
+}
+
+.gp-modal__body {
+  padding: var(--gp-space-4) var(--gp-space-5);
+}
+
+.gp-modal__footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--gp-space-2);
+  padding: 0 var(--gp-space-5) var(--gp-space-5);
+}
+
+/* Utility */
+.gp-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.gp-spinner-wrap {
+  display: inline-flex;
+  align-items: center;
+}
+
+.gp-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gp-space-2);
+  color: var(--gp-accent);
+}
+
+.gp-logo__mark {
+  flex: none;
+}
+
+.gp-logo__wordmark {
+  color: var(--gp-text);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.gp-empty-state__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: var(--gp-radius-lg);
+  background: var(--gp-accent-soft);
+  color: var(--gp-accent);
+}
+
+/* Animations */
+@keyframes gp-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes gp-shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes gp-bounce {
+  0%,
+  80%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.6;
+  }
+  40% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
+
+@keyframes gp-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gp-spinner,
+  .gp-skeleton,
+  .gp-typing span,
+  .gp-toast {
+    animation: none;
+  }
+
+  .gp-button,
+  .gp-input,
+  .gp-textarea,
+  .gp-switch__track,
+  .gp-switch__thumb {
+    transition: none;
+  }
+}

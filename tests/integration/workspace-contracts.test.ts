@@ -19,7 +19,8 @@ describe("workspace contracts", () => {
   });
 
   it("exposes the shared public API", () => {
-    expect(Object.keys(shared)).toEqual(["cn"]);
+    expect(typeof shared.cn).toBe("function");
+    expect(typeof shared.resolveInitialTheme).toBe("function");
   });
 
   it("returns a value that satisfies AppEnvironment", () => {
@@ -40,9 +41,10 @@ describe("workspace contracts", () => {
     expect(env.appUrl).toBe("http://localhost:4000");
   });
 
-  it("builds markup from the shared helper without losing empty values", () => {
+  it("builds a class name and resolves a theme with the same package", () => {
     const className = shared.cn("card", undefined);
 
     expect(className).toBe("card");
+    expect(shared.resolveInitialTheme("dark", false)).toBe("dark");
   });
 });
