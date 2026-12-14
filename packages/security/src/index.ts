@@ -81,8 +81,10 @@ export {
   PUBLIC_ENV_PREFIX,
   SERVER_ONLY_KEYS,
   assertSafeEnvironment,
+  checkServiceRoleKey,
   findPublicSecretNames,
   isSecretName,
+  type ServiceRoleKeyProblem,
 } from "../secrets/env";
 export { redactEmail, redactRecord, redactSecret } from "../secrets/redact";
 

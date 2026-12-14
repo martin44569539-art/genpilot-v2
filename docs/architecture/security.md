@@ -93,6 +93,10 @@ permission gives `forbidden` (403).
 
 - `NEXT_PUBLIC_*` reaches the browser. A secret name with that prefix is a bug.
 - `SUPABASE_SERVICE_ROLE_KEY` is server only. No client module reads it.
+  `checkServiceRoleKey()` accepts the new `sb_secret_` form and the legacy JWT
+  whose payload says `role: service_role`. A placeholder, a publishable key or a
+  truncated paste gives a reason code. `instrumentation.ts` throws on it in
+  production and warns in development.
 - `instrumentation.ts` runs at startup and throws when a public secret exists,
   or when production has no Supabase values and no operator.
 - `pnpm check:secrets` scans every source file for a public secret name, a

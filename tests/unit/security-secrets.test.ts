@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   assertSafeEnvironment,
+  checkServiceRoleKey,
   findPublicSecretNames,
   isSecretName,
   redactEmail,
@@ -29,6 +30,40 @@ describe("secret names", () => {
   it("throws at startup when a secret is public", () => {
     expect(() => assertSafeEnvironment(["NEXT_PUBLIC_APP_URL"])).not.toThrow();
     expect(() => assertSafeEnvironment([PUBLIC_STRIPE_SECRET])).toThrow(/NEXT_PUBLIC_/);
+  });
+});
+
+/** Builds a JWT-like value at run time, so no key literal is in the source. */
+function fakeJwt(payload: Record<string, unknown>): string {
+  const encode = (value: Record<string, unknown>): string =>
+    Buffer.from(JSON.stringify(value)).toString("base64url");
+  return `${encode({ alg: "HS256", typ: "JWT" })}.${encode(payload)}.signature`;
+}
+
+const NEW_SECRET_KEY = ["sb", "secret", "a".repeat(22), "b".repeat(10)].join("_");
+
+describe("service role key", () => {
+  it("reports a missing value", () => {
+    expect(checkServiceRoleKey(undefined)).toBe("missing");
+    expect(checkServiceRoleKey("   ")).toBe("missing");
+  });
+
+  it("accepts the new secret key form", () => {
+    expect(checkServiceRoleKey(NEW_SECRET_KEY)).toBeNull();
+    expect(checkServiceRoleKey(`${["sb", "secret"].join("_")}_`)).toBe("malformed");
+  });
+
+  it("accepts a legacy JWT with the service role", () => {
+    expect(checkServiceRoleKey(fakeJwt({ role: "service_role" }))).toBeNull();
+  });
+
+  it("rejects a JWT for another role", () => {
+    expect(checkServiceRoleKey(fakeJwt({ role: "anon" }))).toBe("not_service_role");
+  });
+
+  it("rejects a placeholder and a publishable key", () => {
+    expect(checkServiceRoleKey("change-me")).toBe("malformed");
+    expect(checkServiceRoleKey(["sb", "publishable", "a".repeat(22)].join("_"))).toBe("malformed");
   });
 });
 
