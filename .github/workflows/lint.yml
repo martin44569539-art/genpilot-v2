@@ -40,6 +40,9 @@ jobs:
       - name: Check module dependencies
         run: pnpm check:dependencies
 
+      - name: Check for leaked credentials
+        run: pnpm check:secrets
+
       - name: Check formatting
         run: pnpm format:check
 

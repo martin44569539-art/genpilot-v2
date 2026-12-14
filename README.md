@@ -6,7 +6,9 @@ rules, split environment config, unit tests and a CI pipeline that runs on every
 pull request.
 
 The interface is a working shell: chat panel, settings screen, light and dark
-themes. The AI, the data and the builder come in later phases.
+themes. Phase 5 adds a private access gate with Supabase Auth: sign-in,
+sign-out, password recovery, permissions and a guarded route tree. The AI, the
+data and the builder come in later phases.
 
 ## Requirements
 
@@ -35,6 +37,7 @@ genpilot-next/
 │       └── src/        # components, features, styles
 ├── packages/
 │   ├── ui/             # design system: tokens, primitives, forms, feedback, layout
+│   ├── security/       # auth, authorization, sessions, permissions, secrets, audit
 │   ├── shared/         # framework-free helpers and contracts
 │   ├── config/         # environment and tool config
 │   └── types/          # shared TypeScript types
@@ -64,6 +67,7 @@ genpilot-next/
 | `pnpm typecheck`          | Typecheck all packages              |
 | `pnpm check:structure`    | Validate the required folder layout |
 | `pnpm check:dependencies` | Check module boundaries and cycles  |
+| `pnpm check:secrets`      | Check for credential leaks          |
 | `pnpm format`             | Format every file with Prettier     |
 | `pnpm format:check`       | Fail if a file is not formatted     |
 | `pnpm test`               | Run unit and integration tests      |
@@ -88,10 +92,25 @@ reach into another package's `src` or `dist`.
 ## Environments
 
 - `APP_ENV=development` — defaults allowed, Supabase values may be empty.
-- `APP_ENV=production` — `NEXT_PUBLIC_APP_URL`, `NEXT_PUBLIC_SUPABASE_URL` and
-  `NEXT_PUBLIC_SUPABASE_ANON_KEY` are required; `loadEnv()` throws without them.
+- `APP_ENV=production` — `NEXT_PUBLIC_APP_URL`, `NEXT_PUBLIC_SUPABASE_URL`,
+  `NEXT_PUBLIC_SUPABASE_ANON_KEY` and `OPERATOR_EMAILS` are required; the server
+  refuses to start without them.
 
 Copy `.env.example` to `.env.local`. Never commit real values.
+
+## Access
+
+GenPilot is private. Only an address in `OPERATOR_EMAILS` may sign in.
+
+1. Create a Supabase project and enable email and password sign-in.
+2. Turn off new user sign-up in the Supabase dashboard.
+3. Create the operator user in the dashboard.
+4. Fill `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` and
+   `OPERATOR_EMAILS` in `.env.local`.
+5. Open http://localhost:3000 and sign in. Without a session, every private
+   route sends you to `/login`.
+
+Rules and the list of public routes: [docs/architecture/security.md](docs/architecture/security.md).
 
 ## Tests
 

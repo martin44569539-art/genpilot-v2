@@ -62,10 +62,29 @@ Condition met: one visual system, used by every screen, on mobile and desktop.
 
 Out of scope in this phase: real chat, AI calls and data.
 
+## Phase 5 — Security and authentication (done)
+
+- [x] `packages/security` with `authentication`, `authorization`, `sessions`,
+      `permissions`, `validation`, `secrets` and `audit`
+- [x] Supabase Auth behind the `AuthGateway` port
+- [x] Sign-in, sign-out, password recovery and password change
+- [x] Private operator account: only the allowlist may enter
+- [x] `proxy.ts` in `apps/web` guards every request before it renders
+- [x] Protected endpoints: 401 without a session, 403 without the permission
+- [x] Permission catalog with roles and a per-route permission
+- [x] Credentials: startup guard, secret scan, masked log values
+- [x] Audit trail for sign-in, sign-out, recovery and denied access
+
+Condition met: authorized and unauthorized access are both checked by tests,
+and no private route answers without a session. The route coverage test reads
+the App Router tree, so a new page cannot skip the guard.
+
+Out of scope in this phase: user profiles, teams, account management screens
+and row-level policies in the database.
+
 ## Next phases (planned, not started)
 
-1. Supabase schema and local stack.
-2. Authentication and user profiles.
-3. The project builder.
-4. AI generation and agent execution.
-5. Deployment targets and observability.
+1. Supabase schema, row-level policies and the local stack.
+2. The project builder.
+3. AI generation and agent execution.
+4. Deployment targets and observability.

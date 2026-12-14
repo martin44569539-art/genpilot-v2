@@ -27,17 +27,18 @@ at the bottom.
 
 ## The parts
 
-| Part              | Kind               | Responsibility                                                       | Public entry            |
-| ----------------- | ------------------ | -------------------------------------------------------------------- | ----------------------- |
-| `apps/web`        | Next.js app        | Routing, layout, page rendering, server actions, `/api/v1` handlers  | Routes                  |
-| `packages/ui`     | React library      | Presentational components and design tokens                          | `@genpilot/ui`          |
-| `packages/shared` | TypeScript library | Pure helpers, validation, result and error types, API contract types | `@genpilot/shared`      |
-| `packages/config` | TypeScript library | Reads and validates environment values, exports typed settings       | `@genpilot/config`      |
-| `packages/types`  | TypeScript library | Shared domain types and enums. No runtime code                       | `@genpilot/types`       |
-| `services/*`      | Node packages      | Long jobs, background work, code that cannot run inside a request    | One package per service |
-| `supabase/`       | SQL and CLI config | Schema, row-level policies, migrations                               | Migrations              |
-| `scripts/`        | Node scripts       | Repository checks. Not shipped                                       | `pnpm` scripts          |
-| `tests/`          | Test suites        | Tests that cross more than one package                               | `pnpm test` (later)     |
+| Part                | Kind               | Responsibility                                                            | Public entry            |
+| ------------------- | ------------------ | ------------------------------------------------------------------------- | ----------------------- |
+| `apps/web`          | Next.js app        | Routing, layout, page rendering, server actions, `/api/v1` handlers       | Routes                  |
+| `packages/ui`       | React library      | Presentational components and design tokens                               | `@genpilot/ui`          |
+| `packages/shared`   | TypeScript library | Pure helpers, validation, result and error types, API contract types      | `@genpilot/shared`      |
+| `packages/config`   | TypeScript library | Reads and validates environment values, exports typed settings            | `@genpilot/config`      |
+| `packages/security` | TypeScript library | Authentication, authorization, sessions, permissions, secret rules, audit | `@genpilot/security`    |
+| `packages/types`    | TypeScript library | Shared domain types and enums. No runtime code                            | `@genpilot/types`       |
+| `services/*`        | Node packages      | Long jobs, background work, code that cannot run inside a request         | One package per service |
+| `supabase/`         | SQL and CLI config | Schema, row-level policies, migrations                                    | Migrations              |
+| `scripts/`          | Node scripts       | Repository checks. Not shipped                                            | `pnpm` scripts          |
+| `tests/`            | Test suites        | Tests that cross more than one package                                    | `pnpm test` (later)     |
 
 `services/*` and `supabase/` hold no product code yet. Phase 2 defines their
 place; later phases fill them.
@@ -46,7 +47,8 @@ place; later phases fill them.
 
 ```text
 Browser
-  -> Next.js (apps/web): route, render, server action or /api/v1 handler
+  -> Next.js (apps/web): proxy -> route, render, server action or /api/v1 handler
+     -> packages/security (session, permission, validation, audit)
      -> packages/ui (render only)
      -> packages/shared (validate, shape, map errors)
      -> packages/config (read settings)
@@ -70,7 +72,10 @@ Two rules follow from this view:
   `packages/config`. Production fails fast when a value is missing.
 - Architecture decisions are recorded in [decisions/](./decisions/README.md).
 
-## Boundaries of this phase
+## Current boundaries
 
-Phase 2 documents structure only. It adds no chat, no AI call, no working
-Supabase connection, no builder and no agents.
+Phases 1 to 4 build the foundation and the visual system. Phase 5 adds
+Supabase Auth through `packages/security`. There is still no chat data, no AI
+call, no builder and no agent.
+
+Authentication and its rules are in [security.md](./security.md).

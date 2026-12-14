@@ -1,9 +1,11 @@
 "use client";
 
-import { Badge, IconButton } from "@genpilot/ui";
+import { Badge, Button, IconButton } from "@genpilot/ui";
 import { usePathname } from "next/navigation";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { MenuIcon } from "@/components/icons";
+import type { ShellUser } from "@/components/shell-user";
+import { signOutAction } from "@/features/auth/actions";
 
 const titles: Record<string, string> = {
   "/": "Chat",
@@ -13,10 +15,11 @@ const titles: Record<string, string> = {
 export type AppHeaderProps = {
   navId: string;
   onOpenNav: () => void;
+  user: ShellUser;
 };
 
-/** Top bar: menu on small screens, page title, theme switch. */
-export function AppHeader({ navId, onOpenNav }: AppHeaderProps) {
+/** Top bar: menu on small screens, page title, account and theme switch. */
+export function AppHeader({ navId, onOpenNav, user }: AppHeaderProps) {
   const pathname = usePathname();
   const title = titles[pathname] ?? "GenPilot";
 
@@ -37,6 +40,14 @@ export function AppHeader({ navId, onOpenNav }: AppHeaderProps) {
         <Badge tone="accent">Vista previa</Badge>
       </div>
       <div className="header__right">
+        <span className="header__user" title={user.email}>
+          {user.email}
+        </span>
+        <form className="header__signout" action={signOutAction}>
+          <Button type="submit" variant="ghost" size="sm">
+            Salir
+          </Button>
+        </form>
         <ThemeToggle />
       </div>
     </header>

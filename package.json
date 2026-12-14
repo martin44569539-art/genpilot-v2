@@ -22,7 +22,8 @@
     "test:integration": "vitest run tests/integration",
     "check:structure": "node scripts/check-structure.mjs",
     "check:dependencies": "node scripts/check-dependencies.mjs",
-    "check": "pnpm check:structure && pnpm check:dependencies && pnpm format:check && pnpm lint && pnpm typecheck && pnpm typecheck:tests && pnpm test && pnpm build"
+    "check:secrets": "node scripts/check-secrets.mjs",
+    "check": "pnpm check:structure && pnpm check:dependencies && pnpm check:secrets && pnpm format:check && pnpm lint && pnpm typecheck && pnpm typecheck:tests && pnpm test && pnpm build"
   },
   "devDependencies": {
     "@eslint/js": "^9.17.0",

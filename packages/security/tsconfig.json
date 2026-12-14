@@ -1,0 +1,16 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "baseUrl": "."
+  },
+  "include": [
+    "src",
+    "authentication",
+    "authorization",
+    "sessions",
+    "permissions",
+    "validation",
+    "secrets",
+    "audit"
+  ]
+}

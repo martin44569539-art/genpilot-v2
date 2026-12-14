@@ -14,6 +14,7 @@ export default defineConfig({
   resolve: {
     alias: {
       "@genpilot/ui": entry("./packages/ui/src/index.ts"),
+      "@genpilot/security": entry("./packages/security/src/index.ts"),
       "@genpilot/shared": entry("./packages/shared/src/index.ts"),
       "@genpilot/config": entry("./packages/config/src/index.ts"),
       "@genpilot/types": entry("./packages/types/src/index.ts"),

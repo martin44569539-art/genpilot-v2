@@ -5,11 +5,12 @@ import type { ReactNode } from "react";
 import { usePathname } from "next/navigation";
 import { AppHeader } from "@/components/app-header";
 import { AppSidebar } from "@/components/app-sidebar";
+import type { ShellUser } from "@/components/shell-user";
 
 const NAV_ID = "app-navigation";
 
 /** Frame of the product: sidebar, header and the main panel. */
-export function AppShell({ children }: { children: ReactNode }) {
+export function AppShell({ children, user }: { children: ReactNode; user: ShellUser }) {
   const [navOpen, setNavOpen] = useState(false);
   const pathname = usePathname();
 
@@ -32,7 +33,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         Ir al contenido
       </a>
 
-      <AppSidebar id={NAV_ID} open={navOpen} onClose={() => setNavOpen(false)} />
+      <AppSidebar id={NAV_ID} open={navOpen} onClose={() => setNavOpen(false)} user={user} />
 
       {navOpen ? (
         <button
@@ -44,7 +45,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       ) : null}
 
       <div className="app__body">
-        <AppHeader navId={NAV_ID} onOpenNav={() => setNavOpen(true)} />
+        <AppHeader navId={NAV_ID} onOpenNav={() => setNavOpen(true)} user={user} />
         <main id="main" className="app__main">
           {children}
         </main>

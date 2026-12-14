@@ -1,0 +1,100 @@
+/* Access screens: login, recovery and new password. */
+.auth {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100dvh;
+  padding: var(--gp-space-5);
+  background: var(--gp-bg);
+}
+
+.auth__panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gp-space-4);
+  width: 100%;
+  max-width: 26rem;
+}
+
+.auth__brand {
+  display: flex;
+  justify-content: center;
+  border-radius: var(--gp-radius-sm);
+}
+
+.auth__card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gp-space-4);
+  border: 1px solid var(--gp-border);
+  border-radius: var(--gp-radius-lg);
+  background: var(--gp-surface);
+  padding: var(--gp-space-5);
+  box-shadow: var(--gp-shadow-sm);
+}
+
+.auth__heading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gp-space-1);
+}
+
+.auth__title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 650;
+}
+
+.auth__text {
+  margin: 0;
+  color: var(--gp-text-muted);
+  font-size: 0.875rem;
+}
+
+.auth__error,
+.auth__success,
+.auth__notice {
+  margin: 0;
+  border-radius: var(--gp-radius-sm);
+  padding: var(--gp-space-3);
+  font-size: 0.875rem;
+}
+
+.auth__error {
+  background: var(--gp-danger-soft);
+  color: var(--gp-danger);
+}
+
+.auth__success {
+  background: var(--gp-success-soft);
+  color: var(--gp-success);
+}
+
+.auth__notice {
+  background: var(--gp-surface-soft);
+  color: var(--gp-text-muted);
+}
+
+.auth__notice code {
+  font-family: var(--gp-font-mono);
+  font-size: 0.8125rem;
+}
+
+.auth__links {
+  display: flex;
+  justify-content: center;
+  font-size: 0.875rem;
+  color: var(--gp-text-muted);
+}
+
+.auth__links a:hover {
+  color: var(--gp-text);
+  text-decoration: underline;
+}
+
+.auth__footer {
+  margin: 0;
+  text-align: center;
+  color: var(--gp-text-faint);
+  font-size: 0.75rem;
+}

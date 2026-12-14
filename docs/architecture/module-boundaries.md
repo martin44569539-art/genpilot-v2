@@ -6,28 +6,30 @@ here and the code disagree, the code is wrong.
 
 ## Responsibility table
 
-| Module       | Path              | Owns                                                                                       | Does not do                                                         |
-| ------------ | ----------------- | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------- |
-| `web`        | `apps/web`        | Routes, layouts, server actions, `/api/v1` route handlers, session checks                  | Domain rules that belong in `shared`; direct SQL; long jobs         |
-| `ui`         | `packages/ui`     | Presentational components, props API, design tokens                                        | Data fetching, route logic, environment reads, `next/*` imports     |
-| `shared`     | `packages/shared` | Pure functions, input validation, result and error types, API contract types, formatting   | React, `next/*`, network calls, environment reads, database clients |
-| `config`     | `packages/config` | Environment parsing and validation, typed settings object, per-stage defaults              | Business logic, React, network calls                                |
-| `types`      | `packages/types`  | Domain types, enums, branded ids, type-only helpers                                        | Runtime code of any kind, imports of other packages                 |
-| `services/*` | `services/<name>` | Jobs and processes that must not run inside a web request: queues, workers, scheduled work | Rendering, importing the app, importing another service             |
-| `supabase`   | `supabase/`       | Schema, migrations, row-level policies                                                     | Application logic                                                   |
+| Module       | Path                | Owns                                                                                                              | Does not do                                                         |
+| ------------ | ------------------- | ----------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| `web`        | `apps/web`          | Routes, layouts, server actions, `/api/v1` route handlers, session checks                                         | Domain rules that belong in `shared`; direct SQL; long jobs         |
+| `ui`         | `packages/ui`       | Presentational components, props API, design tokens                                                               | Data fetching, route logic, environment reads, `next/*` imports     |
+| `shared`     | `packages/shared`   | Pure functions, input validation, result and error types, API contract types, formatting                          | React, `next/*`, network calls, environment reads, database clients |
+| `config`     | `packages/config`   | Environment parsing and validation, typed settings object, per-stage defaults                                     | Business logic, React, network calls                                |
+| `security`   | `packages/security` | Authentication service, authorization, session and route rules, permissions, auth validation, secret rules, audit | Provider calls, `next/*`, React, database access, environment reads |
+| `types`      | `packages/types`    | Domain types, enums, branded ids, type-only helpers                                                               | Runtime code of any kind, imports of other packages                 |
+| `services/*` | `services/<name>`   | Jobs and processes that must not run inside a web request: queues, workers, scheduled work                        | Rendering, importing the app, importing another service             |
+| `supabase`   | `supabase/`         | Schema, migrations, row-level policies                                                                            | Application logic                                                   |
 
 ## Allowed imports
 
 Read this table as "row may import column". A blank cell is forbidden.
 
-| From \ To    | `types` | `shared` | `config` | `ui` | `web` | `services/*`          |
-| ------------ | ------- | -------- | -------- | ---- | ----- | --------------------- |
-| `types`      | —       |          |          |      |       |                       |
-| `shared`     | yes     | —        |          |      |       |                       |
-| `config`     | yes     |          | —        |      |       |                       |
-| `ui`         | yes     | yes      |          | —    |       |                       |
-| `web`        | yes     | yes      | yes      | yes  | —     | no import (HTTP only) |
-| `services/*` | yes     | yes      | yes      |      |       | no other service      |
+| From \ To    | `types` | `shared` | `config` | `ui` | `security` | `web` | `services/*`          |
+| ------------ | ------- | -------- | -------- | ---- | ---------- | ----- | --------------------- |
+| `types`      | —       |          |          |      |            |       |                       |
+| `shared`     | yes     | —        |          |      |            |       |                       |
+| `config`     | yes     |          | —        |      |            |       |                       |
+| `ui`         | yes     | yes      |          | —    |            |       |                       |
+| `security`   |         |          |          |      | —          |       |                       |
+| `web`        | yes     | yes      | yes      | yes  | yes        | —     | no import (HTTP only) |
+| `services/*` | yes     | yes      | yes      |      |            |       | no other service      |
 
 Rules that the table does not show:
 
@@ -35,6 +37,9 @@ Rules that the table does not show:
   other module with its package name.
 - `ui` and `shared` must not import `next/*`. Rendering framework code stays in
   `apps/web`.
+- `security` imports no runtime module. The provider sits behind the
+  `AuthGateway` port, which `apps/web` implements. See
+  [security.md](./security.md).
 - `types` has no runtime code, so it must not import a value at runtime.
 - The app calls a service over HTTP with a contract from `packages/shared`. It
   never imports service code.
@@ -46,6 +51,7 @@ The allowed graph is a directed acyclic graph:
 ```text
 types <- shared <- ui <- web
 types <- config <- web
+security <- web
 types <- shared <- services/*
 types <- config <- services/*
 ```

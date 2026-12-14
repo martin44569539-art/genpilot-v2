@@ -5,14 +5,16 @@ Guidance for AI agents and contributors in this repository.
 ## Scope of the current phase
 
 Phases 1 to 4 build the foundation: layout, rules, documentation, tests, CI and
-the visual system. Phase 4 builds the interface only. Do not add real chat, AI
-calls, a working Supabase connection, the builder, agents or deploys until a
-later phase asks for them.
+the visual system. Phase 5 adds authentication and authorization with Supabase
+Auth, used through `packages/security`. Do not add real chat, AI calls, database
+tables, the builder, agents or deploys until a later phase asks for them.
 
 ## Layout
 
 - `apps/web` — Next.js App Router app (`@genpilot/web`).
 - `packages/ui` — shared React components.
+- `packages/security` — authentication, authorization, sessions, permissions,
+  validation, secrets and audit rules. No provider, no framework.
 - `packages/shared` — framework-free helpers and contracts.
 - `packages/config` — environment loading and shared tool config.
 - `packages/types` — shared TypeScript types.
@@ -41,8 +43,8 @@ later phase asks for them.
    `@genpilot/config`, `@genpilot/types`. Do not use relative paths that leave
    the current package or reach into `src/` or `dist/` of another package.
 3. Respect the dependency graph: `types` -> `shared` -> `config` -> `ui` ->
-   `web`, and `services/*` may import `types`, `shared` and `config`. Never
-   create a cycle.
+   `web`, `security` -> `web`, and `services/*` may import `types`, `shared`
+   and `config`. Never create a cycle. Only `web` may import `security`.
 4. Export public code from `src/index.ts`. Keep everything else private.
 5. Keep TypeScript strict. Do not add `any`, `@ts-ignore` or non-null
    assertions to silence errors.
@@ -64,7 +66,11 @@ later phase asks for them.
 14. Add a test for new behavior. Unit tests go in `tests/unit`, tests that
     cross a package boundary go in `tests/integration`. A test passes with no
     network and no `.env.local`.
-15. Keep the build clean. Before you finish, run:
+15. A private page or endpoint checks the session itself. `proxy.ts` is the
+    first barrier, not the only one. A new public route must be added to
+    `PUBLIC_PAGES` or `PUBLIC_API_ROUTES`; the route coverage test fails
+    otherwise.
+16. Keep the build clean. Before you finish, run:
 
     ```bash
     pnpm check
@@ -81,6 +87,7 @@ later phase asks for them.
 | `pnpm typecheck`          | Typecheck every workspace package            |
 | `pnpm check:structure`    | Validate the required repository layout      |
 | `pnpm check:dependencies` | Validate module boundaries and detect cycles |
+| `pnpm check:secrets`      | Fail on a public or committed credential     |
 | `pnpm format`             | Format every file with Prettier              |
 | `pnpm format:check`       | Fail if a file is not formatted              |
 | `pnpm test`               | Run unit and integration tests               |

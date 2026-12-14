@@ -3,9 +3,11 @@
 import { Button, Field, Input, Modal, Panel, Switch, Textarea, useToast } from "@genpilot/ui";
 import { useState } from "react";
 import { useTheme } from "@/components/theme-provider";
+import { roleLabel, type ShellUser } from "@/components/shell-user";
+import { signOutAction } from "@/features/auth/actions";
 
 /** Settings screen. It saves nothing yet: it shows the system at work. */
-export function SettingsView() {
+export function SettingsView({ user }: { user: ShellUser }) {
   const { theme, setTheme } = useTheme();
   const { show } = useToast();
   const [name, setName] = useState("Espacio de Martin");
@@ -36,6 +38,28 @@ export function SettingsView() {
         <h2>Preferencias del espacio</h2>
         <p>Estos controles muestran el sistema visual. Todavía no se guardan en un servidor.</p>
       </header>
+
+      <Panel title="Sesión" description="La cuenta que abrió esta sesión.">
+        <dl className="account-meta">
+          <div className="account-meta__row">
+            <dt>Correo</dt>
+            <dd>{user.email}</dd>
+          </div>
+          <div className="account-meta__row">
+            <dt>Rol</dt>
+            <dd>{roleLabel(user.role)}</dd>
+          </div>
+          <div className="account-meta__row">
+            <dt>Acceso</dt>
+            <dd>Solo la lista de operadores</dd>
+          </div>
+        </dl>
+        <form className="form-actions" action={signOutAction}>
+          <Button type="submit" variant="secondary">
+            Cerrar sesión
+          </Button>
+        </form>
+      </Panel>
 
       <Panel title="Perfil" description="Cómo se llama tu espacio y cómo responde el asistente.">
         <div className="form-stack">

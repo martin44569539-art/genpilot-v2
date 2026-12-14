@@ -25,6 +25,8 @@
     "paths": {
       "@genpilot/ui": ["packages/ui/src/index.ts"],
       "@genpilot/ui/*": ["packages/ui/src/*"],
+      "@genpilot/security": ["packages/security/src/index.ts"],
+      "@genpilot/security/*": ["packages/security/src/*"],
       "@genpilot/shared": ["packages/shared/src/index.ts"],
       "@genpilot/shared/*": ["packages/shared/src/*"],
       "@genpilot/config": ["packages/config/src/index.ts"],

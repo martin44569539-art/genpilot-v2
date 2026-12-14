@@ -4,6 +4,7 @@ import { Avatar, Badge, IconButton, Logo, useToast } from "@genpilot/ui";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ChatIcon, CloseIcon, PlusIcon, SettingsIcon } from "@/components/icons";
+import { roleLabel, type ShellUser } from "@/components/shell-user";
 
 type NavItem = {
   href: string;
@@ -26,10 +27,11 @@ export type AppSidebarProps = {
   id: string;
   open: boolean;
   onClose: () => void;
+  user: ShellUser;
 };
 
 /** Navigation panel. Fixed on desktop, a drawer on small screens. */
-export function AppSidebar({ id, open, onClose }: AppSidebarProps) {
+export function AppSidebar({ id, open, onClose, user }: AppSidebarProps) {
   const pathname = usePathname();
   const { show } = useToast();
 
@@ -88,12 +90,14 @@ export function AppSidebar({ id, open, onClose }: AppSidebarProps) {
       </div>
 
       <div className="sidebar__footer">
-        <Avatar name="Martin Paz" />
+        <Avatar name={user.email} />
         <div className="sidebar__user">
-          <span className="sidebar__user-name">Martin Paz</span>
-          <span className="sidebar__user-plan">Plan free</span>
+          <span className="sidebar__user-name" title={user.email}>
+            {user.email}
+          </span>
+          <span className="sidebar__user-plan">{roleLabel(user.role)}</span>
         </div>
-        <Badge>Demo</Badge>
+        <Badge>Sesión</Badge>
       </div>
     </aside>
   );
