@@ -11,6 +11,7 @@ with the system overview, then read the rule you need.
 | [data-flow.md](./architecture/data-flow.md)                 | How data moves, where secrets live, how errors cross modules                  |
 | [api-conventions.md](./architecture/api-conventions.md)     | Routes, bodies, responses, errors, versioning, contracts                      |
 | [security.md](./architecture/security.md)                   | Who may enter, which permission is needed, how sessions and secrets stay safe |
+| [database.md](./architecture/database.md)                   | Tables, relations, row-level policies, repositories and storage paths         |
 | [decisions/](./architecture/decisions/README.md)            | Why each structural decision was made                                         |
 
 ## The short version
@@ -19,6 +20,7 @@ with the system overview, then read the rule you need.
 types <- shared <- ui <- web
 types <- config <- web
 security <- web
+database <- web
 types <- shared, config <- services/*
 ```
 

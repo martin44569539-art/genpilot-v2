@@ -82,9 +82,32 @@ the App Router tree, so a new page cannot skip the guard.
 Out of scope in this phase: user profiles, teams, account management screens
 and row-level policies in the database.
 
+## Phase 6 — Database and persistence (done)
+
+- [x] `packages/database` with `schema`, `migrations`, `repositories`, `types`,
+      `policies` and `storage`
+- [x] `supabase/migrations` with one small migration per domain
+- [x] Tables for users and operators, workspaces, projects, applications,
+      configurations, library, conversations, build requests, artifacts,
+      execution jobs, deployments and audit
+- [x] Row-level policies on every table and on storage objects
+- [x] Private buckets `artifacts` and `library` with workspace paths
+- [x] `DatabaseClient` port and repositories for every domain
+- [x] Supabase adapter in `apps/web`, session-scoped so policies apply
+- [x] Declarative schema and policy catalogs checked against the SQL catalog
+- [x] Seed data in `supabase/seed/seed.sql`, safe to run more than once
+- [x] Tests on real Postgres in memory: clean migrations, relations, RLS and
+      persistence for every domain
+
+Condition met: migrations are clean, row-level security is checked by tests,
+relations match the declared map, and every repository persists and reads its
+domain with no network and no `.env.local`.
+
+Out of scope in this phase: chat UI, AI calls, the builder, jobs that run,
+deploys and account management screens.
+
 ## Next phases (planned, not started)
 
-1. Supabase schema, row-level policies and the local stack.
-2. The project builder.
-3. AI generation and agent execution.
-4. Deployment targets and observability.
+1. The project builder.
+2. AI generation and agent execution.
+3. Deployment targets and observability.

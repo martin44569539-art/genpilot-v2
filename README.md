@@ -7,8 +7,10 @@ pull request.
 
 The interface is a working shell: chat panel, settings screen, light and dark
 themes. Phase 5 adds a private access gate with Supabase Auth: sign-in,
-sign-out, password recovery, permissions and a guarded route tree. The AI, the
-data and the builder come in later phases.
+sign-out, password recovery, permissions and a guarded route tree. Phase 6
+adds the Postgres schema, row-level policies and the data layer in
+`packages/database` and `supabase/`. The AI, the builder and the live chat
+come in later phases.
 
 ## Requirements
 
@@ -38,11 +40,12 @@ genpilot-next/
 ├── packages/
 │   ├── ui/             # design system: tokens, primitives, forms, feedback, layout
 │   ├── security/       # auth, authorization, sessions, permissions, secrets, audit
+│   ├── database/       # data port, repositories, schema and policy catalogs, storage
 │   ├── shared/         # framework-free helpers and contracts
 │   ├── config/         # environment and tool config
 │   └── types/          # shared TypeScript types
 ├── services/           # future server-side services
-├── supabase/           # migrations and local CLI config
+├── supabase/           # SQL migrations (one per domain), seed and CLI config
 ├── tests/              # cross-package tests
 ├── docs/               # project documentation
 ├── scripts/            # repository tooling
@@ -112,6 +115,24 @@ GenPilot is private. Only an address in `OPERATOR_EMAILS` may sign in.
 
 Rules and the list of public routes: [docs/architecture/security.md](docs/architecture/security.md).
 
+## Database
+
+The schema, row-level policies and seed live in `supabase/`. The data layer
+(types, repositories, schema and policy catalogs) is `@genpilot/database`. The
+app reaches it through the `DatabaseClient` port, implemented with the
+session-scoped Supabase client, so every query runs as the signed-in user.
+
+- Model and rules: [docs/architecture/database.md](docs/architecture/database.md)
+- Migrations: `supabase/migrations/` — one small file per domain
+- Seed: `supabase/seed/seed.sql`
+- Tests: `pnpm test` applies every migration and the seed to Postgres in memory
+  (`@electric-sql/pglite`); no Docker, no network, no `.env.local`
+
+```bash
+supabase start      # local stack (needs Docker)
+supabase db reset   # apply migrations and seed
+```
+
 ## Tests
 
 `tests/unit` holds tests for one function or module. `tests/integration` holds
@@ -135,6 +156,7 @@ before it can merge.
 
 - [docs/setup.md](docs/setup.md)
 - [docs/architecture.md](docs/architecture.md)
+- [docs/architecture/database.md](docs/architecture/database.md)
 - [docs/conventions.md](docs/conventions.md)
 - [docs/roadmap.md](docs/roadmap.md)
 - [AGENTS.md](AGENTS.md)

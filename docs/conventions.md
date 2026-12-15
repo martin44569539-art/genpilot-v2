@@ -22,6 +22,8 @@
 | HTTP paths               | plural kebab-case nouns                            | `/api/v1/api-keys`                 |
 | JSON fields              | camelCase                                          | `createdAt`                        |
 | Error codes              | snake_case strings                                 | `project_not_found`                |
+| SQL tables and columns   | snake_case, tables plural                          | `build_requests`, `created_at`     |
+| SQL migrations           | `YYYYMMDDHHMMSS_<domain>.sql`                      | `20261215000003_projects.sql`      |
 | Git branches             | `feat/`, `fix/`, `chore/`, `docs/`                 | `feat/project-list`                |
 | ADR files                | `NNNN-short-title.md`                              | `0001-layered-workspace.md`        |
 
@@ -63,6 +65,16 @@ product language. The API rules are in
 - Add every new variable to `.env.example` in the same change.
 - Public values use the `NEXT_PUBLIC_` prefix. Secrets never do.
 - The service role key is server-only. Do not expose it to client code.
+
+## Database
+
+- One small migration per domain in `supabase/migrations/`. Enable row-level
+  security and add the policies in the same file that creates the table.
+- Keep the SQL catalogs in `packages/database` (`TABLE_NAMES`, `RELATIONS`,
+  `POLICY_MATRIX`, `MIGRATIONS`) in step with the SQL. The schema test fails
+  when they disagree.
+- Repositories return `DatabaseResult<T>` and map rows to camel-case domain
+  types. No raw row leaves the data layer.
 
 ## Git
 

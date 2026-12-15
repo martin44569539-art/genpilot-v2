@@ -31,7 +31,9 @@ This runs, in order:
 4. `lint` — ESLint with import boundary rules.
 5. `typecheck` — `tsc --noEmit` in every package.
 6. `typecheck:tests` — typecheck the test folder.
-7. `test` — unit and integration tests.
+7. `test` — unit and integration tests. The database tests apply every
+   migration and the seed to Postgres in memory (`@electric-sql/pglite`), so
+   they need no Docker, no network and no `.env.local`.
 8. `build` — Next.js production build.
 
 ## Common problems

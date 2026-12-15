@@ -6,20 +6,25 @@ Guidance for AI agents and contributors in this repository.
 
 Phases 1 to 4 build the foundation: layout, rules, documentation, tests, CI and
 the visual system. Phase 5 adds authentication and authorization with Supabase
-Auth, used through `packages/security`. Do not add real chat, AI calls, database
-tables, the builder, agents or deploys until a later phase asks for them.
+Auth, used through `packages/security`. Phase 6 adds the database schema,
+row-level policies and the data layer through `packages/database` and
+`supabase/`. Do not add real chat screens, AI calls, the builder, agents or
+deploys until a later phase asks for them.
 
 ## Layout
 
 - `apps/web` — Next.js App Router app (`@genpilot/web`).
 - `packages/ui` — shared React components.
+- `packages/database` — data port, repositories, domain types, schema catalog,
+  policy matrix, migration manifest and storage path rules. No provider, no
+  framework.
 - `packages/security` — authentication, authorization, sessions, permissions,
   validation, secrets and audit rules. No provider, no framework.
 - `packages/shared` — framework-free helpers and contracts.
 - `packages/config` — environment loading and shared tool config.
 - `packages/types` — shared TypeScript types.
 - `services` — future server-side services.
-- `supabase` — migrations and local CLI config (empty).
+- `supabase` — SQL migrations (one small file per domain), policies and seed.
 - `tests/unit` — tests for one function or module.
 - `tests/integration` — tests that cross a package boundary.
 - `docs` — project documentation, including `docs/architecture/`.
@@ -30,6 +35,7 @@ tables, the builder, agents or deploys until a later phase asks for them.
 | Need                                 | Read                                     |
 | ------------------------------------ | ---------------------------------------- |
 | The parts and their layers           | `docs/architecture/system-overview.md`   |
+| Tables, policies and the data layer  | `docs/architecture/database.md`          |
 | What a module may import             | `docs/architecture/module-boundaries.md` |
 | The dependency graph and its reasons | `docs/architecture/dependency-rules.md`  |
 | How data and errors move             | `docs/architecture/data-flow.md`         |
@@ -43,8 +49,9 @@ tables, the builder, agents or deploys until a later phase asks for them.
    `@genpilot/config`, `@genpilot/types`. Do not use relative paths that leave
    the current package or reach into `src/` or `dist/` of another package.
 3. Respect the dependency graph: `types` -> `shared` -> `config` -> `ui` ->
-   `web`, `security` -> `web`, and `services/*` may import `types`, `shared`
-   and `config`. Never create a cycle. Only `web` may import `security`.
+   `web`, `security` -> `web`, `database` -> `web`, and `services/*` may import
+   `types`, `shared` and `config`. Never create a cycle. Only `web` may import
+   `security` and `database`.
 4. Export public code from `src/index.ts`. Keep everything else private.
 5. Keep TypeScript strict. Do not add `any`, `@ts-ignore` or non-null
    assertions to silence errors.
@@ -75,6 +82,17 @@ tables, the builder, agents or deploys until a later phase asks for them.
     ```bash
     pnpm check
     ```
+
+17. Keep one small SQL migration per domain in `supabase/migrations/`. A
+    migration that creates a table enables row-level security and adds its
+    policies, helper functions and grants in the same file. Register the file
+    in `packages/database/migrations/manifest.ts` and update the catalogs in
+    `packages/database/schema/` and `packages/database/policies/`. The schema
+    test fails when they disagree with the SQL.
+18. Data access goes through repository functions that take a `DatabaseClient`.
+    Do not write SQL or Supabase table queries in pages, actions, components
+    or route handlers. The Supabase adapter lives in
+    `apps/web/src/lib/supabase/database-client.ts`.
 
 ## Commands
 

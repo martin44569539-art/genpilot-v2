@@ -39,8 +39,9 @@ function listDirs(group) {
  * `types` imports nothing, so it appears only as a target.
  */
 const allowedEdges = {
-  "app:web": ["pkg:ui", "pkg:shared", "pkg:config", "pkg:types", "pkg:security"],
+  "app:web": ["pkg:ui", "pkg:shared", "pkg:config", "pkg:types", "pkg:security", "pkg:database"],
   "pkg:security": [],
+  "pkg:database": [],
   "pkg:ui": ["pkg:shared", "pkg:types"],
   "pkg:shared": ["pkg:types"],
   "pkg:config": ["pkg:types"],

@@ -1,0 +1,207 @@
+/** Domain types of the stored records. Timestamps are ISO 8601 strings in UTC. */
+
+export type JsonPrimitive = string | number | boolean | null;
+
+export type JsonValue = JsonPrimitive | JsonObject | JsonValue[];
+
+export type JsonObject = { [key: string]: JsonValue };
+
+export type AppRole = "operator" | "member";
+
+export type WorkspaceRole = "owner" | "editor" | "viewer";
+
+export type ProjectStatus = "active" | "archived";
+
+export type ApplicationStatus = "draft" | "building" | "ready" | "failed" | "archived";
+
+export type ConfigurationEnvironment = "development" | "preview" | "production";
+
+export type LibraryItemKind = "component" | "template" | "prompt" | "asset" | "snippet";
+
+export type LibraryItemStatus = "draft" | "published" | "archived";
+
+export type MessageRole = "user" | "assistant" | "system" | "tool";
+
+export type BuildRequestStatus = "queued" | "running" | "succeeded" | "failed" | "cancelled";
+
+export type ArtifactKind = "file" | "archive" | "diff" | "screenshot" | "log";
+
+export type JobKind = "build" | "preview" | "deploy" | "cleanup";
+
+export type JobStatus = "queued" | "running" | "succeeded" | "failed" | "cancelled";
+
+export type DeploymentEnvironment = "preview" | "production";
+
+export type DeploymentStatus = "pending" | "building" | "live" | "failed" | "rolled_back";
+
+export type Profile = {
+  id: string;
+  email: string;
+  displayName: string;
+  role: AppRole;
+  createdAt: string;
+  updatedAt: string;
+};
+
+export type Operator = {
+  userId: string;
+  email: string;
+  active: boolean;
+  grantedAt: string;
+  revokedAt: string | null;
+};
+
+export type Workspace = {
+  id: string;
+  name: string;
+  slug: string;
+  createdBy: string;
+  createdAt: string;
+  updatedAt: string;
+};
+
+export type WorkspaceMember = {
+  workspaceId: string;
+  userId: string;
+  role: WorkspaceRole;
+  joinedAt: string;
+};
+
+export type Project = {
+  id: string;
+  workspaceId: string;
+  name: string;
+  slug: string;
+  description: string;
+  status: ProjectStatus;
+  createdBy: string;
+  createdAt: string;
+  updatedAt: string;
+};
+
+export type Application = {
+  id: string;
+  projectId: string;
+  name: string;
+  slug: string;
+  framework: string;
+  status: ApplicationStatus;
+  createdBy: string;
+  createdAt: string;
+  updatedAt: string;
+};
+
+export type Configuration = {
+  id: string;
+  applicationId: string;
+  environment: ConfigurationEnvironment;
+  key: string;
+  value: JsonValue;
+  createdBy: string;
+  createdAt: string;
+  updatedAt: string;
+};
+
+export type LibraryItem = {
+  id: string;
+  workspaceId: string;
+  kind: LibraryItemKind;
+  name: string;
+  slug: string;
+  description: string;
+  content: JsonObject;
+  status: LibraryItemStatus;
+  createdBy: string;
+  createdAt: string;
+  updatedAt: string;
+};
+
+export type Conversation = {
+  id: string;
+  workspaceId: string;
+  projectId: string | null;
+  applicationId: string | null;
+  title: string;
+  createdBy: string;
+  createdAt: string;
+  updatedAt: string;
+};
+
+export type Message = {
+  id: string;
+  conversationId: string;
+  role: MessageRole;
+  content: string;
+  metadata: JsonObject;
+  createdBy: string | null;
+  createdAt: string;
+};
+
+export type BuildRequest = {
+  id: string;
+  projectId: string;
+  applicationId: string | null;
+  conversationId: string | null;
+  prompt: string;
+  status: BuildRequestStatus;
+  requestedBy: string;
+  createdAt: string;
+  updatedAt: string;
+};
+
+export type Artifact = {
+  id: string;
+  applicationId: string;
+  buildRequestId: string | null;
+  kind: ArtifactKind;
+  name: string;
+  storagePath: string;
+  mimeType: string;
+  sizeBytes: number;
+  checksum: string | null;
+  createdBy: string | null;
+  createdAt: string;
+};
+
+export type ExecutionJob = {
+  id: string;
+  applicationId: string;
+  buildRequestId: string | null;
+  kind: JobKind;
+  status: JobStatus;
+  attempts: number;
+  maxAttempts: number;
+  scheduledAt: string;
+  startedAt: string | null;
+  finishedAt: string | null;
+  errorCode: string | null;
+  createdBy: string | null;
+  createdAt: string;
+  updatedAt: string;
+};
+
+export type Deployment = {
+  id: string;
+  applicationId: string;
+  artifactId: string | null;
+  environment: DeploymentEnvironment;
+  status: DeploymentStatus;
+  version: string;
+  url: string | null;
+  deployedBy: string | null;
+  startedAt: string;
+  finishedAt: string | null;
+  createdAt: string;
+  updatedAt: string;
+};
+
+export type AuditEvent = {
+  id: string;
+  workspaceId: string | null;
+  actorId: string | null;
+  action: string;
+  entityType: string;
+  entityId: string | null;
+  metadata: JsonObject;
+  createdAt: string;
+};

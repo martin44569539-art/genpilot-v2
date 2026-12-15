@@ -8,6 +8,9 @@ importers:
 
   .:
     devDependencies:
+      '@electric-sql/pglite':
+        specifier: ^0.6.3
+        version: 0.6.3
       '@eslint/js':
         specifier: ^9.17.0
         version: 9.39.5
@@ -35,6 +38,9 @@ importers:
       '@genpilot/config':
         specifier: workspace:*
         version: link:../../packages/config
+      '@genpilot/database':
+        specifier: workspace:*
+        version: link:../../packages/database
       '@genpilot/security':
         specifier: workspace:*
         version: link:../../packages/security
@@ -89,6 +95,12 @@ importers:
         specifier: ^5.7.2
         version: 5.9.3
 
+  packages/database:
+    devDependencies:
+      typescript:
+        specifier: ^5.7.2
+        version: 5.9.3
+
   packages/security:
     devDependencies:
       typescript:
@@ -124,6 +136,9 @@ importers:
         version: 5.9.3
 
 packages:
+
+  '@electric-sql/pglite@0.6.3':
+    resolution: {integrity: sha512-iTCYXXUbH81ZxLZ2A79/pOSpVfPlP2lzxmWSCKTfvI6C6MoXuouHPl/PJwSPbvdq9YzJX+Vqp0SmsmykrUAYOQ==}
 
   '@emnapi/runtime@1.11.3':
     resolution: {integrity: sha512-Xz4Tpyki7XyrpbUK1jR1AhdAdaXyhhY4lZ3neLodmhpuWfy2PAQN5B46sAiU4liOXGLkHypn/qU+jvfWSCYYLA==}
@@ -1360,6 +1375,8 @@ packages:
     engines: {node: '>=10'}
 
 snapshots:
+
+  '@electric-sql/pglite@0.6.3': {}
 
   '@emnapi/runtime@1.11.3':
     dependencies:

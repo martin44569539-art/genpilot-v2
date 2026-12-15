@@ -34,14 +34,15 @@ at the bottom.
 | `packages/shared`   | TypeScript library | Pure helpers, validation, result and error types, API contract types      | `@genpilot/shared`      |
 | `packages/config`   | TypeScript library | Reads and validates environment values, exports typed settings            | `@genpilot/config`      |
 | `packages/security` | TypeScript library | Authentication, authorization, sessions, permissions, secret rules, audit | `@genpilot/security`    |
+| `packages/database` | TypeScript library | Data port, repositories, schema catalog, policy matrix, storage helpers   | `@genpilot/database`    |
 | `packages/types`    | TypeScript library | Shared domain types and enums. No runtime code                            | `@genpilot/types`       |
 | `services/*`        | Node packages      | Long jobs, background work, code that cannot run inside a request         | One package per service |
 | `supabase/`         | SQL and CLI config | Schema, row-level policies, migrations                                    | Migrations              |
 | `scripts/`          | Node scripts       | Repository checks. Not shipped                                            | `pnpm` scripts          |
 | `tests/`            | Test suites        | Tests that cross more than one package                                    | `pnpm test` (later)     |
 
-`services/*` and `supabase/` hold no product code yet. Phase 2 defines their
-place; later phases fill them.
+`services/*` hold no product code yet. Phase 2 defines their place; later
+phases fill them. `supabase/` now holds the migrations, policies and seed.
 
 ## Runtime view
 
@@ -49,6 +50,7 @@ place; later phases fill them.
 Browser
   -> Next.js (apps/web): proxy -> route, render, server action or /api/v1 handler
      -> packages/security (session, permission, validation, audit)
+     -> packages/database (repositories, types, schema catalog)
      -> packages/ui (render only)
      -> packages/shared (validate, shape, map errors)
      -> packages/config (read settings)
@@ -75,7 +77,9 @@ Two rules follow from this view:
 ## Current boundaries
 
 Phases 1 to 4 build the foundation and the visual system. Phase 5 adds
-Supabase Auth through `packages/security`. There is still no chat data, no AI
-call, no builder and no agent.
+Supabase Auth through `packages/security`. Phase 6 adds the database schema,
+row-level policies and the data layer through `packages/database`. There is
+still no chat UI, no AI call, no builder and no agent.
 
-Authentication and its rules are in [security.md](./security.md).
+Authentication and its rules are in [security.md](./security.md). The data
+model and the data layer are in [database.md](./database.md).
