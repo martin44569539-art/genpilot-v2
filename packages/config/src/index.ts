@@ -1,1 +1,8 @@
-export { loadEnv, requireEnv, isProduction, isDevelopment, type LoadEnvOptions } from "./env";
+export {
+  loadEnv,
+  requireEnv,
+  isProduction,
+  isDevelopment,
+  normalizeSupabaseUrl,
+  type LoadEnvOptions,
+} from "./env";

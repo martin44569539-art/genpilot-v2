@@ -15,6 +15,20 @@ function parseEnvironment(value: string | undefined): Environment {
 }
 
 /**
+ * Returns a project URL without a path or a trailing slash. The Supabase
+ * dashboard shows the REST endpoint (`https://<project>.supabase.co/rest/v1/`)
+ * next to the project URL, so a copy can carry that path. The client adds its
+ * own paths, and a path here breaks every call.
+ */
+export function normalizeSupabaseUrl(value: string): string {
+  return value
+    .trim()
+    .replace(/\/+$/, "")
+    .replace(/\/rest\/v1$/, "")
+    .replace(/\/+$/, "");
+}
+
+/**
  * Validates environment values per stage.
  * Development accepts empty Supabase values; production does not.
  */
@@ -26,7 +40,9 @@ export function loadEnv(options: LoadEnvOptions = {}): AppEnvironment {
   const appUrl =
     source.NEXT_PUBLIC_APP_URL ?? options.fallbackAppUrl ?? (isProd ? "" : "http://localhost:3000");
 
-  const supabaseUrl = source.NEXT_PUBLIC_SUPABASE_URL;
+  const supabaseUrl = source.NEXT_PUBLIC_SUPABASE_URL
+    ? normalizeSupabaseUrl(source.NEXT_PUBLIC_SUPABASE_URL)
+    : undefined;
   const supabaseAnonKey = source.NEXT_PUBLIC_SUPABASE_ANON_KEY;
   const supabaseServiceRoleKey = source.SUPABASE_SERVICE_ROLE_KEY;
 

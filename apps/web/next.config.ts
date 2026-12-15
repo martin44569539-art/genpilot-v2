@@ -42,12 +42,36 @@ function loadRootEnvironment(): void {
 loadRootEnvironment();
 
 /**
+ * Hosts of the preview proxies in development. Server Actions compare the
+ * `Origin` host with `Host`, so a page served through a proxy is rejected
+ * unless its host is listed. Set `SERVER_ACTIONS_ALLOWED_ORIGINS` (comma
+ * separated) to use other hosts. Production never gets these defaults.
+ */
+function readAllowedOrigins(): string[] {
+  const configured = (process.env.SERVER_ACTIONS_ALLOWED_ORIGINS ?? "")
+    .split(",")
+    .map((host) => host.trim())
+    .filter((host) => host.length > 0);
+
+  if (configured.length > 0) return configured;
+  if (process.env.NODE_ENV === "production") return [];
+
+  return ["*.freebuff.site", "*.agent37.app"];
+}
+
+const allowedOrigins = readAllowedOrigins();
+
+/**
  * The workspace packages are compiled from source, so they are listed in
  * `transpilePackages`.
  */
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  allowedDevOrigins: allowedOrigins,
+  experimental: {
+    serverActions: { allowedOrigins },
+  },
   transpilePackages: [
     "@genpilot/ui",
     "@genpilot/shared",

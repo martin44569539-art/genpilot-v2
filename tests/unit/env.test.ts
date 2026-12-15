@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { isDevelopment, isProduction, loadEnv, requireEnv } from "@genpilot/config";
+import {
+  isDevelopment,
+  isProduction,
+  loadEnv,
+  normalizeSupabaseUrl,
+  requireEnv,
+} from "@genpilot/config";
 
 const productionValues = {
   APP_ENV: "production",
@@ -50,6 +56,31 @@ describe("requireEnv", () => {
 
   it("names the variable when it is missing", () => {
     expect(() => requireEnv("TOKEN", {})).toThrow("Missing required environment variable: TOKEN");
+  });
+});
+
+describe("normalizeSupabaseUrl", () => {
+  it("keeps a project URL as it is", () => {
+    expect(normalizeSupabaseUrl("https://abc.supabase.co")).toBe("https://abc.supabase.co");
+  });
+
+  it("removes a pasted REST endpoint", () => {
+    expect(normalizeSupabaseUrl("https://abc.supabase.co/rest/v1/")).toBe(
+      "https://abc.supabase.co",
+    );
+    expect(normalizeSupabaseUrl("https://abc.supabase.co/rest/v1")).toBe("https://abc.supabase.co");
+  });
+
+  it("removes a trailing slash and surrounding spaces", () => {
+    expect(normalizeSupabaseUrl("  https://abc.supabase.co/  ")).toBe("https://abc.supabase.co");
+  });
+
+  it("cleans the URL that loadEnv returns", () => {
+    const source = {
+      ...productionValues,
+      NEXT_PUBLIC_SUPABASE_URL: "https://db.example.com/rest/v1/",
+    };
+    expect(loadEnv({ source }).supabaseUrl).toBe("https://db.example.com");
   });
 });
 

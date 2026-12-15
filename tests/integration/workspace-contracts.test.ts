@@ -14,6 +14,7 @@ describe("workspace contracts", () => {
       "isDevelopment",
       "isProduction",
       "loadEnv",
+      "normalizeSupabaseUrl",
       "requireEnv",
     ]);
   });
