@@ -70,7 +70,7 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   allowedDevOrigins: allowedOrigins,
   experimental: {
-    serverActions: { allowedOrigins },
+    serverActions: { allowedOrigins, bodySizeLimit: "10mb" },
   },
   transpilePackages: [
     "@genpilot/ui",

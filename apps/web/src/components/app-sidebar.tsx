@@ -3,7 +3,7 @@
 import { Avatar, Badge, IconButton, Logo, useToast } from "@genpilot/ui";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ChatIcon, CloseIcon, PlusIcon, SettingsIcon } from "@/components/icons";
+import { ChatIcon, CloseIcon, DataIcon, PlusIcon, SettingsIcon } from "@/components/icons";
 import { roleLabel, type ShellUser } from "@/components/shell-user";
 
 type NavItem = {
@@ -14,6 +14,7 @@ type NavItem = {
 
 const navItems: NavItem[] = [
   { href: "/", label: "Chats", icon: ChatIcon },
+  { href: "/datos", label: "Datos", icon: DataIcon },
   { href: "/settings", label: "Ajustes", icon: SettingsIcon },
 ];
 
