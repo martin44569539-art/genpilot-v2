@@ -70,10 +70,11 @@ export async function listApplications(
 export async function updateApplication(
   client: DatabaseClient,
   applicationId: string,
-  patch: { name?: string; framework?: string; status?: ApplicationStatus },
+  patch: { name?: string; slug?: string; framework?: string; status?: ApplicationStatus },
 ): Promise<DatabaseResult<Application>> {
   const values = compact({
     name: patch.name,
+    slug: patch.slug,
     framework: patch.framework,
     status: patch.status,
   });

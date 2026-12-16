@@ -79,6 +79,7 @@ const nextConfig: NextConfig = {
     "@genpilot/types",
     "@genpilot/security",
     "@genpilot/database",
+    "@genpilot/project-manager",
   ],
 };
 

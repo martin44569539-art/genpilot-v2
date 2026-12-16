@@ -30,8 +30,9 @@ cannot contain a cycle.
 them:
 
 ```text
-web  ->  security     security  ->  (nothing at runtime)
-web  ->  database     database  ->  (nothing at runtime)
+web  ->  security         security  ->  (nothing at runtime)
+web  ->  database         database  ->  (nothing at runtime)
+web  ->  project-manager  project-manager  ->  database, shared
 ```
 
 Services sit beside the app:
@@ -42,19 +43,20 @@ services/<name>  ->  shared, config, types
 
 ## Forbidden edges
 
-| Edge                                                           | Why it is forbidden                                       |
-| -------------------------------------------------------------- | --------------------------------------------------------- |
-| `types` -> anything                                            | The base of the graph must stay independent               |
-| `shared` -> `ui`, `web`, `config`                              | Helpers must run in any environment, including a worker   |
-| `ui` -> `web`                                                  | Components never know a route                             |
-| `config` -> `shared`, `ui`, `web`                              | Settings are read, not computed from product code         |
-| `security` -> anything                                         | Security rules must run without a provider or a framework |
-| `database` -> anything                                         | The data layer must run without a provider or a framework |
-| `ui`, `shared`, `config` -> `security`                         | Only the app applies a security rule                      |
-| `ui`, `shared`, `config`, `security`, `database` -> each other | Only the app combines these rules                         |
-| `web` -> `services/*` by import                                | The two run in different processes                        |
-| `services/a` -> `services/b`                                   | Services talk over a queue or HTTP, not by import         |
-| any module -> `*.config.*`, `scripts/*`                        | Tooling is not part of the product                        |
+| Edge                                                           | Why it is forbidden                                          |
+| -------------------------------------------------------------- | ------------------------------------------------------------ |
+| `types` -> anything                                            | The base of the graph must stay independent                  |
+| `shared` -> `ui`, `web`, `config`                              | Helpers must run in any environment, including a worker      |
+| `ui` -> `web`                                                  | Components never know a route                                |
+| `config` -> `shared`, `ui`, `web`                              | Settings are read, not computed from product code            |
+| `security` -> anything                                         | Security rules must run without a provider or a framework    |
+| `database` -> anything                                         | The data layer must run without a provider or a framework    |
+| `project-manager` -> anything except `database` and `shared`   | Use cases validate with shared helpers and call repositories |
+| `ui`, `shared`, `config` -> `security`                         | Only the app applies a security rule                         |
+| `ui`, `shared`, `config`, `security`, `database` -> each other | Only the app combines these rules                            |
+| `web` -> `services/*` by import                                | The two run in different processes                           |
+| `services/a` -> `services/b`                                   | Services talk over a queue or HTTP, not by import            |
+| any module -> `*.config.*`, `scripts/*`                        | Tooling is not part of the product                           |
 
 ## How imports are written
 

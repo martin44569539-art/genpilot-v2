@@ -1,0 +1,217 @@
+/* Phase 7: dashboard, projects, library and workspace settings. */
+
+.page__title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--gp-space-2);
+}
+
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--gp-space-2);
+  color: var(--gp-text-muted);
+  font-size: 0.875rem;
+}
+
+.project-switcher {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gp-space-3);
+  border: 1px solid var(--gp-border);
+  border-radius: var(--gp-radius-md);
+  background: var(--gp-surface);
+  padding: var(--gp-space-3);
+  font-size: 0.875rem;
+}
+
+.workspace-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gp-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.workspace-list__item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--gp-space-3);
+  border: 1px solid var(--gp-border);
+  border-radius: var(--gp-radius-sm);
+  padding: var(--gp-space-3);
+}
+
+.workspace-list__main {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.workspace-list__title {
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.workspace-list__text {
+  margin: 0;
+  color: var(--gp-text-muted);
+  font-size: 0.875rem;
+}
+
+.sidebar__empty {
+  margin: 0;
+  padding: 0 12px;
+  color: var(--gp-text-faint);
+  font-size: 0.8125rem;
+}
+
+.sidebar__project {
+  display: block;
+  overflow: hidden;
+  border-radius: var(--gp-radius-sm);
+  color: var(--gp-text-muted);
+  padding: 8px 12px;
+  font-size: 0.875rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sidebar__project:hover {
+  background: var(--gp-surface-hover);
+  color: var(--gp-text);
+}
+
+.sidebar__project--active {
+  background: var(--gp-surface-soft);
+  color: var(--gp-text);
+  font-weight: 600;
+}
+
+/* Dashboard */
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: var(--gp-space-3);
+}
+
+.stat-card {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  border: 1px solid var(--gp-border);
+  border-radius: var(--gp-radius-md);
+  background: var(--gp-surface);
+  padding: var(--gp-space-4);
+}
+
+.stat-card__label {
+  color: var(--gp-text-muted);
+  font-size: 0.75rem;
+  font-weight: 650;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.stat-card__value {
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.stat-card__meta {
+  color: var(--gp-text-faint);
+  font-size: 0.8125rem;
+}
+
+.quick-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gp-space-2);
+}
+
+.action-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--gp-border);
+  border-radius: var(--gp-radius-md);
+  background: var(--gp-surface);
+  color: var(--gp-text);
+  padding: 9px 14px;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.action-link:hover {
+  border-color: var(--gp-border-strong);
+  background: var(--gp-surface-hover);
+}
+
+/* Toolbars and forms */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--gp-space-3);
+}
+
+.toolbar__field {
+  display: flex;
+  flex: 0 1 180px;
+  flex-direction: column;
+  gap: var(--gp-space-1);
+}
+
+.toolbar__field--grow {
+  flex: 1 1 220px;
+}
+
+.toolbar__actions {
+  display: flex;
+  gap: var(--gp-space-2);
+}
+
+/* Project detail */
+.project-card-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gp-space-3);
+  margin: 0 0 var(--gp-space-2);
+  padding: 0;
+  list-style: none;
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gp-space-2);
+}
+
+.project-details {
+  border-top: 1px solid var(--gp-border);
+  padding-top: var(--gp-space-2);
+}
+
+.project-details summary {
+  cursor: pointer;
+  color: var(--gp-accent);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.project-details[open] summary {
+  margin-bottom: var(--gp-space-3);
+}
+
+.project-details .form-stack + .form-stack {
+  margin-top: var(--gp-space-3);
+}

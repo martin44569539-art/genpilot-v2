@@ -1,8 +1,10 @@
 export { cn } from "./cn";
 export {
+  DESCRIPTION_MAX_LENGTH,
   NAME_MAX_LENGTH,
   NAME_MIN_LENGTH,
   SLUG_PATTERN,
+  checkDescription,
   checkFileName,
   checkName,
   checkSlug,

@@ -7,11 +7,22 @@ import { MenuIcon } from "@/components/icons";
 import type { ShellUser } from "@/components/shell-user";
 import { signOutAction } from "@/features/auth/actions";
 
-const titles: Record<string, string> = {
-  "/": "Chat",
-  "/datos": "Datos",
-  "/settings": "Ajustes",
-};
+const titles: ReadonlyArray<{ prefix: string; title: string }> = [
+  { prefix: "/proyectos", title: "Proyectos" },
+  { prefix: "/biblioteca", title: "Biblioteca" },
+  { prefix: "/espacio", title: "Espacio" },
+  { prefix: "/chat", title: "Chat" },
+  { prefix: "/datos", title: "Datos" },
+  { prefix: "/settings", title: "Ajustes" },
+];
+
+function titleFor(pathname: string): string {
+  if (pathname === "/") return "Inicio";
+  const match = titles.find(
+    (entry) => pathname === entry.prefix || pathname.startsWith(`${entry.prefix}/`),
+  );
+  return match ? match.title : "GenPilot";
+}
 
 export type AppHeaderProps = {
   navId: string;
@@ -22,7 +33,7 @@ export type AppHeaderProps = {
 /** Top bar: menu on small screens, page title, account and theme switch. */
 export function AppHeader({ navId, onOpenNav, user }: AppHeaderProps) {
   const pathname = usePathname();
-  const title = titles[pathname] ?? "GenPilot";
+  const title = titleFor(pathname);
 
   return (
     <header className="header">
@@ -38,7 +49,7 @@ export function AppHeader({ navId, onOpenNav, user }: AppHeaderProps) {
           </IconButton>
         </span>
         <h1 className="header__title">{title}</h1>
-        <Badge tone="accent">Vista previa</Badge>
+        <Badge tone="accent">Fase 7</Badge>
       </div>
       <div className="header__right">
         <span className="header__user" title={user.email}>

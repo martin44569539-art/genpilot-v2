@@ -1,12 +1,26 @@
 /** Validation for the data page forms. It runs before any database call. */
 
-export type DataField = "workspaceId" | "projectId" | "name" | "slug" | "title" | "file";
+export type DataField =
+  | "workspaceId"
+  | "projectId"
+  | "applicationId"
+  | "libraryItemId"
+  | "name"
+  | "slug"
+  | "title"
+  | "file"
+  | "description"
+  | "status"
+  | "framework"
+  | "kind"
+  | "content";
 
 export type DataIssue = { field: DataField; message: string };
 
 export const NAME_MIN_LENGTH = 2;
 export const NAME_MAX_LENGTH = 80;
 export const SLUG_PATTERN = /^[a-z0-9][a-z0-9-]{1,47}$/;
+export const DESCRIPTION_MAX_LENGTH = 500;
 
 const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 const FILE_NAME_PATTERN = /^[A-Za-z0-9][A-Za-z0-9._-]{0,119}$/;
@@ -44,6 +58,20 @@ export function checkSlug(value: string): DataIssue | null {
     return {
       field: "slug",
       message: "El identificador usa minúsculas, números y guiones (2 a 48).",
+    };
+  }
+  return null;
+}
+
+export function checkDescription(
+  value: string,
+  field: DataField = "description",
+  maxLength: number = DESCRIPTION_MAX_LENGTH,
+): DataIssue | null {
+  if (value.trim().length > maxLength) {
+    return {
+      field,
+      message: `La descripción llega a ${maxLength} caracteres como máximo.`,
     };
   }
   return null;

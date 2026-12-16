@@ -29,6 +29,8 @@
       "@genpilot/security/*": ["packages/security/src/*"],
       "@genpilot/database": ["packages/database/src/index.ts"],
       "@genpilot/database/*": ["packages/database/src/*"],
+      "@genpilot/project-manager": ["packages/project-manager/src/index.ts"],
+      "@genpilot/project-manager/*": ["packages/project-manager/src/*"],
       "@genpilot/shared": ["packages/shared/src/index.ts"],
       "@genpilot/shared/*": ["packages/shared/src/*"],
       "@genpilot/config": ["packages/config/src/index.ts"],

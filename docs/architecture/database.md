@@ -20,6 +20,7 @@ flow is in [data-flow.md](./data-flow.md).
 | `apps/web/src/lib/supabase/database.ts`        | Request helper: session client plus `DatabaseClient`                     |
 | `apps/web/src/lib/supabase/storage-gateway.ts` | Session-scoped upload, list and signed download for the `library` bucket |
 | `apps/web/src/features/data/`                  | `/datos` page forms, validation and server actions                       |
+| `packages/project-manager/`                    | Project, application and workspace use cases over `DatabaseClient`       |
 
 `@genpilot/database` imports no other package, like `@genpilot/security`. Only
 `apps/web` imports it. See
@@ -190,6 +191,11 @@ and its server actions write through the same client. Files go to the private
 `library` bucket through `storage-gateway.ts` and are read back with
 short-lived signed URLs. See
 [ADR 0007](./decisions/0007-web-data-access-and-storage.md).
+
+The Phase 7 screens (`/`, `/proyectos`, `/biblioteca`, `/espacio`) use
+`packages/project-manager`, which wraps the repositories with validation and
+user-facing results. See
+[project-management.md](./project-management.md).
 
 ## Adding a table or a column
 

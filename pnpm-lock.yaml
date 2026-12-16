@@ -41,6 +41,9 @@ importers:
       '@genpilot/database':
         specifier: workspace:*
         version: link:../../packages/database
+      '@genpilot/project-manager':
+        specifier: workspace:*
+        version: link:../../packages/project-manager
       '@genpilot/security':
         specifier: workspace:*
         version: link:../../packages/security
@@ -96,6 +99,19 @@ importers:
         version: 5.9.3
 
   packages/database:
+    devDependencies:
+      typescript:
+        specifier: ^5.7.2
+        version: 5.9.3
+
+  packages/project-manager:
+    dependencies:
+      '@genpilot/database':
+        specifier: workspace:*
+        version: link:../database
+      '@genpilot/shared':
+        specifier: workspace:*
+        version: link:../shared
     devDependencies:
       typescript:
         specifier: ^5.7.2

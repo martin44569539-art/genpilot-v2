@@ -1,9 +1,18 @@
 "use client";
 
-import { Avatar, Badge, IconButton, Logo, useToast } from "@genpilot/ui";
+import { Avatar, Badge, IconButton, Logo } from "@genpilot/ui";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ChatIcon, CloseIcon, DataIcon, PlusIcon, SettingsIcon } from "@/components/icons";
+import {
+  ChatIcon,
+  CloseIcon,
+  FolderIcon,
+  HomeIcon,
+  LibraryIcon,
+  PlusIcon,
+  SettingsIcon,
+  WorkspaceIcon,
+} from "@/components/icons";
 import { roleLabel, type ShellUser } from "@/components/shell-user";
 
 type NavItem = {
@@ -13,28 +22,32 @@ type NavItem = {
 };
 
 const navItems: NavItem[] = [
-  { href: "/", label: "Chats", icon: ChatIcon },
-  { href: "/datos", label: "Datos", icon: DataIcon },
+  { href: "/", label: "Inicio", icon: HomeIcon },
+  { href: "/proyectos", label: "Proyectos", icon: FolderIcon },
+  { href: "/biblioteca", label: "Biblioteca", icon: LibraryIcon },
+  { href: "/espacio", label: "Espacio", icon: WorkspaceIcon },
+  { href: "/chat", label: "Chat", icon: ChatIcon },
   { href: "/settings", label: "Ajustes", icon: SettingsIcon },
 ];
 
-const recentChats = [
-  "Landing para estudio de diseño",
-  "Esquema de base de datos",
-  "Ideas para el onboarding",
-];
+export type SidebarProject = { id: string; name: string };
 
 export type AppSidebarProps = {
   id: string;
   open: boolean;
   onClose: () => void;
   user: ShellUser;
+  projects: readonly SidebarProject[];
 };
 
+function isActive(pathname: string, href: string): boolean {
+  if (href === "/") return pathname === "/";
+  return pathname === href || pathname.startsWith(`${href}/`);
+}
+
 /** Navigation panel. Fixed on desktop, a drawer on small screens. */
-export function AppSidebar({ id, open, onClose, user }: AppSidebarProps) {
+export function AppSidebar({ id, open, onClose, user, projects }: AppSidebarProps) {
   const pathname = usePathname();
-  const { show } = useToast();
 
   return (
     <aside id={id} className={open ? "sidebar sidebar--open" : "sidebar"} aria-label="Navegación">
@@ -49,14 +62,14 @@ export function AppSidebar({ id, open, onClose, user }: AppSidebarProps) {
         </span>
       </div>
 
-      <Link href="/" className="sidebar__new" onClick={onClose}>
+      <Link href="/proyectos#nuevo" className="sidebar__new" onClick={onClose}>
         <PlusIcon />
-        <span>Nuevo chat</span>
+        <span>Nuevo proyecto</span>
       </Link>
 
       <nav className="sidebar__nav" aria-label="Principal">
         {navItems.map((item) => {
-          const active = pathname === item.href;
+          const active = isActive(pathname, item.href);
           const Icon = item.icon;
           return (
             <Link
@@ -74,20 +87,31 @@ export function AppSidebar({ id, open, onClose, user }: AppSidebarProps) {
       </nav>
 
       <div className="sidebar__section">
-        <p className="sidebar__label">Recientes</p>
-        <ul className="sidebar__list">
-          {recentChats.map((name) => (
-            <li key={name}>
-              <button
-                type="button"
-                className="sidebar__chat"
-                onClick={() => show("Abrir chats reales llega en la fase de datos.", "info")}
-              >
-                {name}
-              </button>
-            </li>
-          ))}
-        </ul>
+        <p className="sidebar__label">Proyectos</p>
+        {projects.length === 0 ? (
+          <p className="sidebar__empty">Todavía no hay proyectos.</p>
+        ) : (
+          <ul className="sidebar__list">
+            {projects.map((project) => {
+              const href = `/proyectos/${project.id}`;
+              const active = pathname === href;
+              return (
+                <li key={project.id}>
+                  <Link
+                    href={href}
+                    className={
+                      active ? "sidebar__project sidebar__project--active" : "sidebar__project"
+                    }
+                    aria-current={active ? "page" : undefined}
+                    onClick={onClose}
+                  >
+                    {project.name}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        )}
       </div>
 
       <div className="sidebar__footer">

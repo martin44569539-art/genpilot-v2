@@ -235,5 +235,6 @@ export async function uploadFileAction(
   if (!result.ok) return failure(databaseMessage(result.error.code));
 
   revalidatePath("/datos");
+  revalidatePath("/biblioteca");
   return { status: "success", message: `Archivo «${rawFile.name}» subido.` };
 }

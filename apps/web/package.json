@@ -12,6 +12,7 @@
   "dependencies": {
     "@genpilot/config": "workspace:*",
     "@genpilot/database": "workspace:*",
+    "@genpilot/project-manager": "workspace:*",
     "@genpilot/security": "workspace:*",
     "@genpilot/shared": "workspace:*",
     "@genpilot/types": "workspace:*",

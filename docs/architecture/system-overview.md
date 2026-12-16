@@ -27,19 +27,20 @@ at the bottom.
 
 ## The parts
 
-| Part                | Kind               | Responsibility                                                            | Public entry            |
-| ------------------- | ------------------ | ------------------------------------------------------------------------- | ----------------------- |
-| `apps/web`          | Next.js app        | Routing, layout, page rendering, server actions, `/api/v1` handlers       | Routes                  |
-| `packages/ui`       | React library      | Presentational components and design tokens                               | `@genpilot/ui`          |
-| `packages/shared`   | TypeScript library | Pure helpers, validation, result and error types, API contract types      | `@genpilot/shared`      |
-| `packages/config`   | TypeScript library | Reads and validates environment values, exports typed settings            | `@genpilot/config`      |
-| `packages/security` | TypeScript library | Authentication, authorization, sessions, permissions, secret rules, audit | `@genpilot/security`    |
-| `packages/database` | TypeScript library | Data port, repositories, schema catalog, policy matrix, storage helpers   | `@genpilot/database`    |
-| `packages/types`    | TypeScript library | Shared domain types and enums. No runtime code                            | `@genpilot/types`       |
-| `services/*`        | Node packages      | Long jobs, background work, code that cannot run inside a request         | One package per service |
-| `supabase/`         | SQL and CLI config | Schema, row-level policies, migrations                                    | Migrations              |
-| `scripts/`          | Node scripts       | Repository checks. Not shipped                                            | `pnpm` scripts          |
-| `tests/`            | Test suites        | Tests that cross more than one package                                    | `pnpm test` (later)     |
+| Part                       | Kind               | Responsibility                                                            | Public entry                |
+| -------------------------- | ------------------ | ------------------------------------------------------------------------- | --------------------------- |
+| `apps/web`                 | Next.js app        | Routing, layout, page rendering, server actions, `/api/v1` handlers       | Routes                      |
+| `packages/ui`              | React library      | Presentational components and design tokens                               | `@genpilot/ui`              |
+| `packages/shared`          | TypeScript library | Pure helpers, validation, result and error types, API contract types      | `@genpilot/shared`          |
+| `packages/config`          | TypeScript library | Reads and validates environment values, exports typed settings            | `@genpilot/config`          |
+| `packages/security`        | TypeScript library | Authentication, authorization, sessions, permissions, secret rules, audit | `@genpilot/security`        |
+| `packages/database`        | TypeScript library | Data port, repositories, schema catalog, policy matrix, storage helpers   | `@genpilot/database`        |
+| `packages/project-manager` | TypeScript library | Project, application and workspace use cases over the data port           | `@genpilot/project-manager` |
+| `packages/types`           | TypeScript library | Shared domain types and enums. No runtime code                            | `@genpilot/types`           |
+| `services/*`               | Node packages      | Long jobs, background work, code that cannot run inside a request         | One package per service     |
+| `supabase/`                | SQL and CLI config | Schema, row-level policies, migrations                                    | Migrations                  |
+| `scripts/`                 | Node scripts       | Repository checks. Not shipped                                            | `pnpm` scripts              |
+| `tests/`                   | Test suites        | Tests that cross more than one package                                    | `pnpm test` (later)         |
 
 `services/*` hold no product code yet. Phase 2 defines their place; later
 phases fill them. `supabase/` now holds the migrations, policies and seed.
@@ -78,8 +79,11 @@ Two rules follow from this view:
 
 Phases 1 to 4 build the foundation and the visual system. Phase 5 adds
 Supabase Auth through `packages/security`. Phase 6 adds the database schema,
-row-level policies and the data layer through `packages/database`. There is
-still no chat UI, no AI call, no builder and no agent.
+row-level policies and the data layer through `packages/database`. Phase 7 adds
+the dashboard, project and application management, the resource library and
+workspace settings through `packages/project-manager` and the feature folders in
+`apps/web`. There is still no real chat, no AI call, no builder and no agent.
 
 Authentication and its rules are in [security.md](./security.md). The data
-model and the data layer are in [database.md](./database.md).
+model and the data layer are in [database.md](./database.md). The Phase 7
+screens and use cases are in [project-management.md](./project-management.md).

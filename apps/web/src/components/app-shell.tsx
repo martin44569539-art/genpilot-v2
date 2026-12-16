@@ -4,13 +4,21 @@ import { useEffect, useState } from "react";
 import type { ReactNode } from "react";
 import { usePathname } from "next/navigation";
 import { AppHeader } from "@/components/app-header";
-import { AppSidebar } from "@/components/app-sidebar";
+import { AppSidebar, type SidebarProject } from "@/components/app-sidebar";
 import type { ShellUser } from "@/components/shell-user";
 
 const NAV_ID = "app-navigation";
 
 /** Frame of the product: sidebar, header and the main panel. */
-export function AppShell({ children, user }: { children: ReactNode; user: ShellUser }) {
+export function AppShell({
+  children,
+  user,
+  projects,
+}: {
+  children: ReactNode;
+  user: ShellUser;
+  projects: readonly SidebarProject[];
+}) {
   const [navOpen, setNavOpen] = useState(false);
   const pathname = usePathname();
 
@@ -33,7 +41,13 @@ export function AppShell({ children, user }: { children: ReactNode; user: ShellU
         Ir al contenido
       </a>
 
-      <AppSidebar id={NAV_ID} open={navOpen} onClose={() => setNavOpen(false)} user={user} />
+      <AppSidebar
+        id={NAV_ID}
+        open={navOpen}
+        onClose={() => setNavOpen(false)}
+        user={user}
+        projects={projects}
+      />
 
       {navOpen ? (
         <button

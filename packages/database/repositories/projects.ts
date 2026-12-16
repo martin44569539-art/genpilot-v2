@@ -70,10 +70,11 @@ export async function listProjects(
 export async function updateProject(
   client: DatabaseClient,
   projectId: string,
-  patch: { name?: string; description?: string; status?: ProjectStatus },
+  patch: { name?: string; slug?: string; description?: string; status?: ProjectStatus },
 ): Promise<DatabaseResult<Project>> {
   const values = compact({
     name: patch.name,
+    slug: patch.slug,
     description: patch.description,
     status: patch.status,
   });

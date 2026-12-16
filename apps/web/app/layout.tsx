@@ -6,6 +6,7 @@ import "@genpilot/ui/theme.css";
 import "@genpilot/ui/styles.css";
 import "@/styles/globals.css";
 import "@/styles/session.css";
+import "@/styles/workspace.css";
 
 const themeScript = `(function(){try{var stored=localStorage.getItem("genpilot.theme");var dark=window.matchMedia("(prefers-color-scheme: dark)").matches;document.documentElement.setAttribute("data-theme",stored==="light"||stored==="dark"?stored:(dark?"dark":"light"));}catch(error){}})();`;
 

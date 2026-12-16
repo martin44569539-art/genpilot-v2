@@ -90,6 +90,8 @@ export async function updateLibraryItem(
   itemId: string,
   patch: {
     name?: string;
+    slug?: string;
+    kind?: LibraryItemKind;
     description?: string;
     content?: JsonObject;
     status?: LibraryItemStatus;
@@ -97,6 +99,8 @@ export async function updateLibraryItem(
 ): Promise<DatabaseResult<LibraryItem>> {
   const values = compact({
     name: patch.name,
+    slug: patch.slug,
+    kind: patch.kind,
     description: patch.description,
     content: patch.content,
     status: patch.status,

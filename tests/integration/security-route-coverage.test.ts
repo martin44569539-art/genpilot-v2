@@ -50,7 +50,18 @@ describe("every app route is accounted for", () => {
 
   it("declares the protected routes and nothing else", () => {
     const protectedRoutes = routes.filter((route) => routeVisibility(route) === "protected");
-    expect(protectedRoutes).toEqual(["/", "/api/v1/me", "/datos", "/settings"]);
+    expect(protectedRoutes).toEqual([
+      "/",
+      "/api/v1/me",
+      "/biblioteca",
+      "/biblioteca/[itemId]",
+      "/chat",
+      "/datos",
+      "/espacio",
+      "/proyectos",
+      "/proyectos/[projectId]",
+      "/settings",
+    ]);
   });
 
   it("answers an anonymous API call with 401, never with a page", () => {

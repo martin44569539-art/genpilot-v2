@@ -44,3 +44,4 @@ What becomes easy, what becomes hard, and what we accept.
 | [0005](./0005-security-package.md)                | Security rules in one package, provider behind a port         | accepted |
 | [0006](./0006-database-package-and-migrations.md) | A database package, one migration per domain, policies in SQL | accepted |
 | [0007](./0007-web-data-access-and-storage.md)     | Web data access and storage through the session client        | accepted |
+| [0008](./0008-project-manager-package.md)         | Project manager package for project use cases                 | accepted |
