@@ -9,6 +9,7 @@ import { signOutAction } from "@/features/auth/actions";
 
 const titles: Record<string, string> = {
   "/": "Chat",
+  "/datos": "Datos",
   "/settings": "Ajustes",
 };
 

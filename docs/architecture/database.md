@@ -6,17 +6,20 @@ flow is in [data-flow.md](./data-flow.md).
 
 ## Where the pieces live
 
-| Path                                           | Holds                                                                   |
-| ---------------------------------------------- | ----------------------------------------------------------------------- |
-| `supabase/migrations/`                         | SQL migrations, one small file per domain, applied in file name order   |
-| `supabase/seed/`                               | Local demo data (`seed.sql`), safe to run more than once                |
-| `packages/database/schema/`                    | Table names, domains and the declarative foreign-key map                |
-| `packages/database/policies/`                  | Policy matrix: who may select, insert, update and delete each table     |
-| `packages/database/types/`                     | Domain types and JSON types                                             |
-| `packages/database/repositories/`              | Repository functions over the `DatabaseClient` port                     |
-| `packages/database/migrations/`                | Migration manifest; the test compares it with the SQL files and catalog |
-| `packages/database/storage/`                   | Bucket names, limits and object path builders                           |
-| `apps/web/src/lib/supabase/database-client.ts` | Supabase adapter for `DatabaseClient`                                   |
+| Path                                           | Holds                                                                    |
+| ---------------------------------------------- | ------------------------------------------------------------------------ |
+| `supabase/migrations/`                         | SQL migrations, one small file per domain, applied in file name order    |
+| `supabase/seed/`                               | Local demo data (`seed.sql`), safe to run more than once                 |
+| `packages/database/schema/`                    | Table names, domains and the declarative foreign-key map                 |
+| `packages/database/policies/`                  | Policy matrix: who may select, insert, update and delete each table      |
+| `packages/database/types/`                     | Domain types and JSON types                                              |
+| `packages/database/repositories/`              | Repository functions over the `DatabaseClient` port                      |
+| `packages/database/migrations/`                | Migration manifest; the test compares it with the SQL files and catalog  |
+| `packages/database/storage/`                   | Bucket names, limits and object path builders                            |
+| `apps/web/src/lib/supabase/database-client.ts` | Supabase adapter for `DatabaseClient`                                    |
+| `apps/web/src/lib/supabase/database.ts`        | Request helper: session client plus `DatabaseClient`                     |
+| `apps/web/src/lib/supabase/storage-gateway.ts` | Session-scoped upload, list and signed download for the `library` bucket |
+| `apps/web/src/features/data/`                  | `/datos` page forms, validation and server actions                       |
 
 `@genpilot/database` imports no other package, like `@genpilot/security`. Only
 `apps/web` imports it. See
@@ -178,6 +181,15 @@ if (!result.ok) return result; // { code: "conflict" | "invalid" | ... }
   (`@electric-sql/pglite`), with a small prelude that provides `auth.users`,
   `auth.uid()`, the storage tables and the three API roles. The tests apply
   every migration and the seed, then switch role and claim like Supabase does.
+
+## Use in the app
+
+The private page `/datos` is the first consumer of the data layer. It calls
+`createRequestDatabase()`, then repository functions from `@genpilot/database`,
+and its server actions write through the same client. Files go to the private
+`library` bucket through `storage-gateway.ts` and are read back with
+short-lived signed URLs. See
+[ADR 0007](./decisions/0007-web-data-access-and-storage.md).
 
 ## Adding a table or a column
 

@@ -14,6 +14,7 @@ const requiredDirectories = [
   "apps/web/src/components",
   "apps/web/src/features",
   "apps/web/src/styles",
+  "apps/web/src/features/data",
   "packages/ui",
   "packages/ui/src/components",
   "packages/ui/src/primitives",
