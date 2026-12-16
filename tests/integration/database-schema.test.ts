@@ -186,11 +186,19 @@ describe("schema on Postgres", () => {
 });
 
 describe("seed", () => {
-  it("loads the demo data and can run more than once", async () => {
-    const db = await createTestDatabase({ seed: true });
+  it("loads the demo data for the single auth user and can run more than once", async () => {
+    const db = await createTestDatabase();
     const seed = readSeedSql();
     expect(SEED_FILE).toBe("supabase/seed/seed.sql");
+    const userId = "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa";
 
+    await db.query("insert into auth.users (id, email, raw_user_meta_data) values ($1, $2, $3)", [
+      userId,
+      "owner@test.local",
+      JSON.stringify({ display_name: "Owner" }),
+    ]);
+
+    await db.db.exec(seed);
     const before = await db.query<{ count: string }>(
       "select count(*)::text as count from public.projects",
     );
@@ -200,14 +208,25 @@ describe("seed", () => {
     );
     expect(after).toEqual(before);
 
-    const operator = await db.query<{ role: string; email: string }>(
-      "select role, email from public.profiles where id = '11111111-1111-4111-8111-111111111111'",
+    const profile = await db.query<{ role: string; email: string }>(
+      "select role, email from public.profiles where id = $1",
+      [userId],
     );
-    expect(operator[0]).toMatchObject({ role: "operator", email: "operator@example.local" });
+    expect(profile[0]).toMatchObject({ role: "member", email: "owner@test.local" });
+
+    const operators = await db.query<{ count: string }>(
+      "select count(*)::text as count from public.operators",
+    );
+    expect(operators[0]?.count).toBe("0");
+
+    const member = await db.query<{ role: string }>(
+      "select role from public.workspace_members where workspace_id = '33333333-3333-4333-8333-333333333333' and user_id = $1",
+      [userId],
+    );
+    expect(member[0]?.role).toBe("owner");
 
     const tables = [
       "profiles",
-      "operators",
       "workspaces",
       "workspace_members",
       "projects",
@@ -216,11 +235,6 @@ describe("seed", () => {
       "library_items",
       "conversations",
       "messages",
-      "build_requests",
-      "artifacts",
-      "execution_jobs",
-      "deployments",
-      "audit_events",
     ];
     for (const table of tables) {
       const result = await db.query<{ count: string }>(
