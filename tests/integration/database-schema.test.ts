@@ -266,4 +266,53 @@ describe("seed", () => {
 
     await db.close();
   });
+
+  it("skips a single auth user without email", async () => {
+    const db = await createTestDatabase();
+    const userId = "cccccccc-cccc-4ccc-8ccc-cccccccccccc";
+    await db.db.exec("alter table auth.users disable trigger on_auth_user_created");
+    await db.query("insert into auth.users (id) values ($1)", [userId]);
+    await db.db.exec("alter table auth.users enable trigger on_auth_user_created");
+
+    await db.db.exec(readLocalSeedSql());
+    await db.db.exec(readSeedSql());
+
+    const workspaces = await db.query<{ count: string }>(
+      "select count(*)::text as count from public.workspaces",
+    );
+    expect(workspaces[0]?.count).toBe("0");
+
+    const profiles = await db.query<{ count: string }>(
+      "select count(*)::text as count from public.profiles",
+    );
+    expect(profiles[0]?.count).toBe("0");
+
+    await db.close();
+  });
+
+  it("keeps the role of an existing profile and never creates an operator grant", async () => {
+    const db = await createTestDatabase();
+    const userId = "dddddddd-dddd-4ddd-8ddd-dddddddddddd";
+    await db.query("insert into auth.users (id, email) values ($1, $2)", [
+      userId,
+      "operator@test.local",
+    ]);
+    await db.query("update public.profiles set role = 'operator' where id = $1", [userId]);
+
+    await db.db.exec(readLocalSeedSql());
+    await db.db.exec(readSeedSql());
+
+    const profile = await db.query<{ role: string }>(
+      "select role from public.profiles where id = $1",
+      [userId],
+    );
+    expect(profile[0]?.role).toBe("operator");
+
+    const operators = await db.query<{ count: string }>(
+      "select count(*)::text as count from public.operators",
+    );
+    expect(operators[0]?.count).toBe("0");
+
+    await db.close();
+  });
 });
