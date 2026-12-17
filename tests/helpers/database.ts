@@ -36,6 +36,10 @@ export function readSeedSql(): string {
   return readFileSync(join(repositoryRoot, SEED_FILE), "utf8");
 }
 
+export function readLocalSeedSql(): string {
+  return readFileSync(join(repositoryRoot, "supabase/seed/local.sql"), "utf8");
+}
+
 /**
  * Minimal copy of the Supabase schemas the migrations depend on: `auth.users`
  * and `auth.uid()`, the storage tables and the three API roles. Tests run the
@@ -266,19 +270,11 @@ export type TestDatabase = {
   close(): Promise<void>;
 };
 
-export type TestDatabaseOptions = {
-  seed?: boolean;
-};
-
-/** Applies the Supabase prelude, every migration in order and optionally the seed. */
-export async function createTestDatabase(options: TestDatabaseOptions = {}): Promise<TestDatabase> {
+/** Applies the Supabase prelude and every migration in order. */
+export async function createTestDatabase(): Promise<TestDatabase> {
   const db = new PGlite();
   await db.exec(PRELUDE_SQL);
   for (const migration of readMigrationFiles()) await db.exec(migration.sql);
-  if (options.seed) {
-    await db.query("select set_config('genpilot.seed', 'local', false)");
-    await db.exec(readSeedSql());
-  }
   const client = createClient(db);
 
   async function setRole(role: string, userId: string): Promise<void> {

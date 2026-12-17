@@ -5,7 +5,6 @@
     "types": ["node"],
     "paths": {
       "@/*": ["./apps/web/src/*"],
-      "@app/*": ["./apps/web/app/*"],
       "@genpilot/ui": ["packages/ui/src/index.ts"],
       "@genpilot/ui/*": ["packages/ui/src/*"],
       "@genpilot/security": ["packages/security/src/index.ts"],

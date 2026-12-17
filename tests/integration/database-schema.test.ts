@@ -12,6 +12,7 @@ import {
 import {
   PRELUDE_SQL,
   createTestDatabase,
+  readLocalSeedSql,
   readMigrationFiles,
   readSeedSql,
 } from "../helpers/database";
@@ -186,11 +187,13 @@ describe("schema on Postgres", () => {
 });
 
 describe("seed", () => {
-  it("skips without local opt-in and loads demo data only for the single auth user", async () => {
+  it("skips without local opt-in, with two auth users, and loads demo data for one user", async () => {
     const db = await createTestDatabase();
     const seed = readSeedSql();
+    const optIn = readLocalSeedSql();
     expect(SEED_FILE).toBe("supabase/seed/seed.sql");
     const userId = "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa";
+    const secondId = "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb";
 
     await db.query("insert into auth.users (id, email, raw_user_meta_data) values ($1, $2, $3)", [
       userId,
@@ -204,7 +207,18 @@ describe("seed", () => {
     );
     expect(skipped[0]?.count).toBe("0");
 
-    await db.query("select set_config('genpilot.seed', 'local', false)");
+    await db.db.exec(optIn);
+    await db.query("insert into auth.users (id, email) values ($1, $2)", [
+      secondId,
+      "other@test.local",
+    ]);
+    await db.db.exec(seed);
+    const twoUsers = await db.query<{ count: string }>(
+      "select count(*)::text as count from public.workspaces",
+    );
+    expect(twoUsers[0]?.count).toBe("0");
+
+    await db.query("delete from auth.users where id = $1", [secondId]);
     await db.db.exec(seed);
     const before = await db.query<{ count: string }>(
       "select count(*)::text as count from public.projects",

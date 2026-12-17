@@ -15,7 +15,6 @@ export default defineConfig({
     alias: {
       "next/cache": entry("./tests/helpers/next-cache.ts"),
       "@/": entry("./apps/web/src/"),
-      "@app/": entry("./apps/web/app/"),
       "@genpilot/ui": entry("./packages/ui/src/index.ts"),
       "@genpilot/security": entry("./packages/security/src/index.ts"),
       "@genpilot/database": entry("./packages/database/src/index.ts"),

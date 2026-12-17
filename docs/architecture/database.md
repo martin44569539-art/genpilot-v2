@@ -181,7 +181,8 @@ if (!result.ok) return result; // { code: "conflict" | "invalid" | ... }
 - In tests the adapter runs the same SQL against Postgres in memory
   (`@electric-sql/pglite`), with a small prelude that provides `auth.users`,
   `auth.uid()`, the storage tables and the three API roles. The tests apply
-  every migration and the seed, then switch role and claim like Supabase does.
+  every migration, then switch role and claim like Supabase does. Only the seed
+  test loads the seed, after running `supabase/seed/local.sql` to opt in.
 
 ## Use in the app
 

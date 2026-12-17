@@ -45,6 +45,7 @@ Run the two-file reset only on a disposable local stack. Pass just
 `./seed/local.sql` sets the local opt-in. The seed also needs exactly one
 `auth.users` row and never creates users or operator grants.
 
-The tests apply every migration and the seed to an in-memory Postgres
+The tests apply every migration to an in-memory Postgres
 (`@electric-sql/pglite`), so they need no Docker, no network and no
-`.env.local`.
+`.env.local`. Only the seed test loads the seed, after running
+`seed/local.sql` to opt in.
