@@ -106,6 +106,40 @@ domain with no network and no `.env.local`.
 Out of scope in this phase: chat UI, AI calls, the builder, jobs that run,
 deploys and account management screens.
 
+## Phase 7 — Project management and data screens (done)
+
+- [x] `packages/project-manager` with framework-free use cases over `DatabaseClient`
+- [x] Dashboard with counters, quick actions and recent items
+- [x] Projects: list, search, filter, create, edit, delete
+- [x] Applications: create, update, delete and list per project
+- [x] Library: list, search, filter, upload and edit resources
+- [x] Workspace settings: name, slug and member list (owner only)
+- [x] Chat preview moved to `/chat`
+- [x] Server actions with edge validation, permissions and workspace roles
+- [x] Data persisted in Supabase under row-level policies
+
+Condition met: the first usable product screens read and write real data with
+no network dependency in tests, and every screen checks the session itself.
+
+Out of scope in this phase: real chat, AI calls, the builder, agents and
+deploys.
+
+## Phase 8 — AI engine (done)
+
+- [x] `packages/ai-engine` with `core`, `providers`, `registry`, `model-catalog`,
+      `model-selector`, `preferences`, `prompts` and `orchestration`
+- [x] Providers: OpenRouter, Groq, Gemini and Mistral
+- [x] A provider without an API key reports `unconfigured` and makes no request
+- [x] Server-side API keys only; never logged or included in errors
+- [x] `AiResult` carries timeouts, output limits and provider errors
+- [x] Manual and function-based model selection, plus stored preferences
+
+Condition met: one shared infrastructure serves every AI provider, and only
+`apps/web` imports the package.
+
+Out of scope in this phase: AI calls in product screens, agents, the builder
+and deploys.
+
 ## Next phases (planned, not started)
 
 1. The project builder.
