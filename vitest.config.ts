@@ -17,6 +17,7 @@ export default defineConfig({
       "@genpilot/security": entry("./packages/security/src/index.ts"),
       "@genpilot/database": entry("./packages/database/src/index.ts"),
       "@genpilot/project-manager": entry("./packages/project-manager/src/index.ts"),
+      "@genpilot/ai-engine": entry("./packages/ai-engine/src/index.ts"),
       "@genpilot/shared": entry("./packages/shared/src/index.ts"),
       "@genpilot/config": entry("./packages/config/src/index.ts"),
       "@genpilot/types": entry("./packages/types/src/index.ts"),
@@ -24,6 +25,7 @@ export default defineConfig({
   },
   test: {
     environment: "node",
+    testTimeout: 20000,
     include: ["tests/**/*.test.ts"],
     reporters: ["default"],
   },

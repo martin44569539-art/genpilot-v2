@@ -1,0 +1,18 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {}
+  },
+  "include": [
+    "src",
+    "core",
+    "providers",
+    "registry",
+    "model-catalog",
+    "model-selector",
+    "preferences",
+    "prompts",
+    "orchestration"
+  ]
+}
