@@ -2,7 +2,27 @@
   "extends": "./tsconfig.base.json",
   "compilerOptions": {
     "baseUrl": ".",
-    "types": ["node"]
+    "types": ["node"],
+    "paths": {
+      "@/*": ["./apps/web/src/*"],
+      "@app/*": ["./apps/web/app/*"],
+      "@genpilot/ui": ["packages/ui/src/index.ts"],
+      "@genpilot/ui/*": ["packages/ui/src/*"],
+      "@genpilot/security": ["packages/security/src/index.ts"],
+      "@genpilot/security/*": ["packages/security/src/*"],
+      "@genpilot/database": ["packages/database/src/index.ts"],
+      "@genpilot/database/*": ["packages/database/src/*"],
+      "@genpilot/project-manager": ["packages/project-manager/src/index.ts"],
+      "@genpilot/project-manager/*": ["packages/project-manager/src/*"],
+      "@genpilot/ai-engine": ["packages/ai-engine/src/index.ts"],
+      "@genpilot/ai-engine/*": ["packages/ai-engine/src/*"],
+      "@genpilot/shared": ["packages/shared/src/index.ts"],
+      "@genpilot/shared/*": ["packages/shared/src/*"],
+      "@genpilot/config": ["packages/config/src/index.ts"],
+      "@genpilot/config/*": ["packages/config/src/*"],
+      "@genpilot/types": ["packages/types/src/index.ts"],
+      "@genpilot/types/*": ["packages/types/src/*"]
+    }
   },
   "include": ["tests", "vitest.config.ts"]
 }
