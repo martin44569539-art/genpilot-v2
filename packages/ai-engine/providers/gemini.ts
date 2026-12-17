@@ -1,33 +1,37 @@
-import { OpenAiCompatibleProvider } from "./openai-compatible.js";
+import { OpenAiCompatibleProvider, resolveProviderConfig } from "./openai-compatible.js";
 import type { AiProviderConfig } from "../core/types.js";
+import type { AiUsageLogger } from "../core/usage.js";
 import { GEMINI_MODELS } from "../model-catalog/models.js";
-import { readProviderApiKey } from "../core/credentials.js";
+import { defaultModelFor } from "../model-catalog/catalog.js";
 
 export const GEMINI_BASE_URL = "https://generativelanguage.googleapis.com/v1beta/openai";
+
+export type GeminiProviderOptions = {
+  models?: readonly (typeof GEMINI_MODELS)[number][];
+  usageLogger?: AiUsageLogger;
+};
 
 export class GeminiProvider extends OpenAiCompatibleProvider {
   constructor(
     input: AiProviderConfig | string | undefined = undefined,
-    options: { models?: typeof GEMINI_MODELS; usageLogger?: unknown } = {},
+    options: GeminiProviderOptions = {},
   ) {
-    const config: AiProviderConfig =
-      typeof input === "string" ? { apiKey: input } : { ...(input ?? {}) };
-    if (!config.apiKey) config.apiKey = readProviderApiKey("gemini");
+    const config = resolveProviderConfig(input, "gemini");
     super({
       id: "gemini",
       name: "Gemini",
       baseUrl: config.baseUrl ?? GEMINI_BASE_URL,
-      defaultModelId: GEMINI_MODELS[0]!.id,
+      defaultModelId: defaultModelFor("gemini"),
       models: options.models ?? GEMINI_MODELS,
       config,
-      usageLogger: options.usageLogger as never,
+      usageLogger: options.usageLogger,
     });
   }
 }
 
 export function createGeminiProvider(
   input?: AiProviderConfig | string,
-  options?: { models?: typeof GEMINI_MODELS; usageLogger?: unknown },
+  options?: GeminiProviderOptions,
 ): GeminiProvider {
   return new GeminiProvider(input, options);
 }

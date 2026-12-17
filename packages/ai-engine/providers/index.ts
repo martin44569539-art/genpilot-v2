@@ -17,7 +17,7 @@ export {
   OpenRouterProvider,
 };
 
-export const PROVIDER_FACTORIES: Readonly<
+const PROVIDER_FACTORIES: Readonly<
   Record<AiProviderId, (input?: AiProviderConfig | string) => AiProvider>
 > = {
   openrouter: (input) => createOpenRouterProvider(input),
@@ -26,18 +26,8 @@ export const PROVIDER_FACTORIES: Readonly<
   mistral: (input) => createMistralProvider(input),
 };
 
-export function createProvider(
-  provider: AiProviderId,
-  input?: AiProviderConfig | string,
-): AiProvider {
-  return PROVIDER_FACTORIES[provider](input);
-}
-
 export function createProviders(
   credentials: Partial<Record<AiProviderId, string | AiProviderConfig>> = {},
 ): AiProvider[] {
-  return AI_PROVIDER_IDS.map((provider) => {
-    const input = credentials[provider];
-    return createProvider(provider, input);
-  });
+  return AI_PROVIDER_IDS.map((provider) => PROVIDER_FACTORIES[provider](credentials[provider]));
 }

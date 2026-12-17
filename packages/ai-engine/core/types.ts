@@ -32,11 +32,8 @@ export type AiCompletionRequest = {
   temperature?: number;
   topP?: number;
   maxTokens?: number;
-  maxOutputTokens?: number;
   timeoutMs?: number;
-  timeout?: number;
   signal?: AbortSignal;
-  providerOptions?: Readonly<Record<string, unknown>>;
 };
 
 export type AiCompletion = {
@@ -81,10 +78,4 @@ export type AiModelSelection = {
   task: AiTask;
   configured: boolean;
   reason?: string;
-};
-
-export type AiPreferencesEntry = {
-  task: AiTask;
-  provider: AiProviderId;
-  model: string;
 };

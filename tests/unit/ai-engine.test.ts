@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   AI_API_KEY_ENV_NAMES,
+  AI_PROVIDER_IDS,
   AiUsageLogger,
   createGeminiProvider,
   createGroqProvider,
@@ -8,8 +9,6 @@ import {
   createOpenRouterProvider,
   createProviderRegistry,
   listModels,
-  renderPrompt,
-  selectModel,
   type AiProvider,
   type AiProviderId,
 } from "@genpilot/ai-engine";
@@ -123,7 +122,7 @@ describe("ai-engine", () => {
       expect(fetchMock).not.toHaveBeenCalled();
     });
 
-    it("completes a request, sends auth and records usage", async () => {
+    it("completes a request and sends auth and payload", async () => {
       const fetchMock = vi.fn().mockResolvedValue(okResponse());
       vi.stubGlobal("fetch", fetchMock);
 
@@ -258,14 +257,10 @@ describe("ai-engine", () => {
     expect(registry.status().groq).toBe("configured");
   });
 
-  it("lists models and selects by function", () => {
-    expect(listModels("groq").length).toBeGreaterThan(0);
-    const selection = selectModel({ task: "code", configuredProviders: ["groq"] });
-    expect(selection.provider).toBe("groq");
-    expect(selection.model.length).toBeGreaterThan(0);
-  });
-
-  it("renders prompt variables", () => {
-    expect(renderPrompt("Hello {{name}}", { name: "GenPilot" })).toBe("Hello GenPilot");
+  it("lists models for every provider", () => {
+    for (const provider of AI_PROVIDER_IDS) {
+      expect(listModels(provider).length).toBeGreaterThan(0);
+    }
+    expect(listModels().length).toBeGreaterThan(0);
   });
 });

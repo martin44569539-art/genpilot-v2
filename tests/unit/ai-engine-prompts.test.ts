@@ -31,21 +31,11 @@ describe("ai-engine prompts", () => {
     expect(getPrompt("does.not.exist")).toBeUndefined();
   });
 
-  it("renders variables in a string template", () => {
-    expect(renderPrompt("Hello {{name}}", { name: "GenPilot" })).toBe("Hello GenPilot");
-  });
-
-  it("renders repeated and spaced placeholders", () => {
+  it("renders placeholders with strings, numbers, booleans and missing values", () => {
     expect(renderPrompt("{{ name }} and {{name}}", { name: "Ana" })).toBe("Ana and Ana");
-  });
-
-  it("renders numbers and booleans", () => {
     expect(renderPrompt("count={{count}} flag={{flag}}", { count: 3, flag: true })).toBe(
       "count=3 flag=true",
     );
-  });
-
-  it("replaces a missing variable with an empty string", () => {
     expect(renderPrompt("Hello {{name}}!", {})).toBe("Hello !");
   });
 

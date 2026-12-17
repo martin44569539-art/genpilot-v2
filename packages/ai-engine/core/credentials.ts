@@ -1,4 +1,3 @@
-import { redactSecret } from "@genpilot/security";
 import type { AiProviderId } from "./types.js";
 
 export const AI_API_KEY_ENV_NAMES: Readonly<Record<AiProviderId, readonly string[]>> = {
@@ -30,15 +29,4 @@ export function loadAiCredentials(
     gemini: readProviderApiKey("gemini", source),
     mistral: readProviderApiKey("mistral", source),
   };
-}
-
-export function redactAiApiKey(value: string | undefined): string {
-  return redactSecret(value);
-}
-
-export function isProviderConfiguredByCredentials(
-  provider: AiProviderId,
-  source: AiCredentialSource = process.env,
-): boolean {
-  return Boolean(readProviderApiKey(provider, source));
 }

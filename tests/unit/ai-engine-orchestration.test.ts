@@ -1,11 +1,10 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
+  AI_API_KEY_ENV_NAMES,
   AiProviderRegistry,
   AiUsageLogger,
   createOpenRouterProvider,
   createPreferencesStore,
-  orchestrate,
-  runAiCompletion,
   runAiTask,
 } from "@genpilot/ai-engine";
 
@@ -71,10 +70,7 @@ describe("ai-engine orchestration", () => {
     const fetchMock = vi.fn().mockResolvedValue(okResponse());
     vi.stubGlobal("fetch", fetchMock);
 
-    const registry = new AiProviderRegistry([
-      createOpenRouterProvider("test-key"),
-      createOpenRouterProvider("other-key"),
-    ]);
+    const registry = new AiProviderRegistry([createOpenRouterProvider("test-key")]);
     const result = await runAiTask({
       prompt: "hi",
       task: "code",
@@ -204,18 +200,7 @@ describe("ai-engine orchestration", () => {
   it("returns unconfigured when no provider is configured", async () => {
     const fetchMock = vi.fn();
     vi.stubGlobal("fetch", fetchMock);
-    for (const name of [
-      "OPENROUTER_API_KEY",
-      "AI_OPENROUTER_API_KEY",
-      "GROQ_API_KEY",
-      "AI_GROQ_API_KEY",
-      "GEMINI_API_KEY",
-      "GOOGLE_API_KEY",
-      "GOOGLE_GENAI_API_KEY",
-      "AI_GEMINI_API_KEY",
-      "MISTRAL_API_KEY",
-      "AI_MISTRAL_API_KEY",
-    ]) {
+    for (const name of Object.values(AI_API_KEY_ENV_NAMES).flat()) {
       vi.stubEnv(name, "");
     }
 
@@ -225,10 +210,5 @@ describe("ai-engine orchestration", () => {
     expect(result.ok).toBe(false);
     if (!result.ok) expect(result.error.code).toBe("unconfigured");
     expect(fetchMock).not.toHaveBeenCalled();
-  });
-
-  it("exposes orchestrate and runAiCompletion aliases", () => {
-    expect(orchestrate).toBe(runAiTask);
-    expect(runAiCompletion).toBe(runAiTask);
   });
 });

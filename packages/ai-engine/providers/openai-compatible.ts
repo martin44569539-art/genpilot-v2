@@ -1,6 +1,7 @@
 import { aiError } from "../core/errors.js";
 import { aiFailure, aiSuccess } from "../core/result.js";
 import type { AiResult } from "../core/result.js";
+import { readProviderApiKey } from "../core/credentials.js";
 import type {
   AiCompletion,
   AiCompletionRequest,
@@ -19,9 +20,21 @@ export type OpenAiCompatibleProviderOptions = {
   models: readonly AiModel[];
   config: AiProviderConfig;
   extraHeaders?: Readonly<Record<string, string>>;
-  path?: string;
   usageLogger?: AiUsageLogger;
 };
+
+export function resolveProviderConfig(
+  input: AiProviderConfig | string | undefined,
+  provider: AiProviderId,
+): AiProviderConfig {
+  const config: AiProviderConfig =
+    typeof input === "string" ? { apiKey: input } : { ...(input ?? {}) };
+  if (!config.apiKey) {
+    const apiKey = readProviderApiKey(provider);
+    if (apiKey) config.apiKey = apiKey;
+  }
+  return config;
+}
 
 export class OpenAiCompatibleProvider implements AiProvider {
   readonly id: OpenAiCompatibleProviderOptions["id"];
@@ -31,7 +44,6 @@ export class OpenAiCompatibleProvider implements AiProvider {
   private readonly defaultModelId: string;
   private readonly models: readonly AiModel[];
   private readonly extraHeaders: Readonly<Record<string, string>>;
-  private readonly path: string;
   private readonly usageLogger?: AiUsageLogger;
 
   constructor(options: OpenAiCompatibleProviderOptions) {
@@ -42,7 +54,6 @@ export class OpenAiCompatibleProvider implements AiProvider {
     this.defaultModelId = options.defaultModelId;
     this.models = options.models;
     this.extraHeaders = options.extraHeaders ?? {};
-    this.path = options.path ?? "/chat/completions";
     this.usageLogger = options.usageLogger;
   }
 
@@ -70,8 +81,8 @@ export class OpenAiCompatibleProvider implements AiProvider {
         : request.prompt
           ? [{ role: "user" as const, content: request.prompt }]
           : [];
-    const maxTokens = request.maxTokens ?? request.maxOutputTokens;
-    const timeoutMs = request.timeoutMs ?? request.timeout;
+    const maxTokens = request.maxTokens;
+    const timeoutMs = request.timeoutMs;
     const model = request.model?.trim() || this.defaultModelId;
 
     if (!this.isConfigured()) {
@@ -83,7 +94,7 @@ export class OpenAiCompatibleProvider implements AiProvider {
       return aiFailure(error);
     }
 
-    if (!messages || messages.length === 0) {
+    if (messages.length === 0) {
       const error = aiError("invalid_request", "At least one message is required.", {
         provider: this.id,
         retryable: false,
@@ -127,11 +138,6 @@ export class OpenAiCompatibleProvider implements AiProvider {
       else externalSignal.addEventListener("abort", onAbort, { once: true });
     }
 
-    let abortedByTimeout = false;
-    const timeoutHandle = setTimeout(() => {
-      abortedByTimeout = true;
-    }, resolvedTimeoutMs);
-
     try {
       const payload: Record<string, unknown> = {
         model,
@@ -153,7 +159,7 @@ export class OpenAiCompatibleProvider implements AiProvider {
         ...(this.config.headers ?? {}),
       };
 
-      const response = await fetch(`${this.baseUrl}${this.path}`, {
+      const response = await fetch(`${this.baseUrl}/chat/completions`, {
         method: "POST",
         headers,
         body: JSON.stringify(payload),
@@ -218,7 +224,7 @@ export class OpenAiCompatibleProvider implements AiProvider {
     } catch (error) {
       const latencyMs = Date.now() - startedAt;
       const aborted = controller.signal.aborted;
-      const isTimeout = abortedByTimeout || (aborted && !externalSignal?.aborted);
+      const isTimeout = aborted && !externalSignal?.aborted;
       const aiErr = isTimeout
         ? aiError("timeout", `${this.name} request timed out after ${resolvedTimeoutMs} ms.`, {
             provider: this.id,
@@ -238,7 +244,6 @@ export class OpenAiCompatibleProvider implements AiProvider {
       return aiFailure(aiErr);
     } finally {
       clearTimeout(timer);
-      clearTimeout(timeoutHandle);
       if (externalSignal) externalSignal.removeEventListener("abort", onAbort);
     }
   }
@@ -250,32 +255,8 @@ export class OpenAiCompatibleProvider implements AiProvider {
       maxTokens: 1,
       timeoutMs: this.config.timeoutMs ?? 10000,
     });
-    if (!result.ok) return aiFailure(result.error) as never;
+    if (!result.ok) return aiFailure(result.error);
     return aiSuccess({ ok: true, latencyMs: Date.now() - startedAt });
-  }
-
-  async chat(request: AiCompletionRequest): Promise<AiResult<AiCompletion>> {
-    return this.complete(request);
-  }
-
-  async generate(request: AiCompletionRequest): Promise<AiResult<AiCompletion>> {
-    return this.complete(request);
-  }
-
-  async run(request: AiCompletionRequest): Promise<AiResult<AiCompletion>> {
-    return this.complete(request);
-  }
-
-  async test(): Promise<AiResult<{ ok: true; latencyMs: number }>> {
-    return this.testConnection();
-  }
-
-  async healthCheck(): Promise<AiResult<{ ok: true; latencyMs: number }>> {
-    return this.testConnection();
-  }
-
-  async ping(): Promise<AiResult<{ ok: true; latencyMs: number }>> {
-    return this.testConnection();
   }
 
   private mapHttpError(status: number, providerMessage: string): ReturnType<typeof aiError> {

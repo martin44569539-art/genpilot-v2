@@ -24,7 +24,7 @@ without an API key reports `unconfigured` and does not attempt a request.
 ## Security
 
 API keys are read from server-side environment variables only. They are never
-logged; `redactSecret` from `@genpilot/security` masks them in any message.
+logged or included in error messages.
 
 ## Usage
 

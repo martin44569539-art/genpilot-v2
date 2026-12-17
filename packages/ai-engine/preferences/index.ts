@@ -39,9 +39,3 @@ export function createPreferencesStore(
   for (const entry of initial) store.set(entry.task, entry);
   return store;
 }
-
-export function createAiPreferences(initial?: readonly AiModelSelection[]): AiPreferencesStore {
-  return createPreferencesStore(initial);
-}
-
-export type AiPreferences = AiPreferencesStore;

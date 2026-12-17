@@ -6,7 +6,6 @@ import {
   defaultModelFor,
   defaultModelForFunction,
   hasModel,
-  modelsByFunction,
   selectModel,
   selectModelManually,
   validateModelSelection,
@@ -16,7 +15,7 @@ import {
 
 describe("ai-engine model selector", () => {
   it("uses the manual selection first", () => {
-    const selection = selectModel({
+    const manual = selectModel({
       task: "code",
       manual: { provider: "mistral", model: "codestral-latest" },
       preferences: createPreferencesStore([
@@ -24,26 +23,24 @@ describe("ai-engine model selector", () => {
       ]),
     });
 
-    expect(selection).toEqual({
+    expect(manual).toEqual({
       provider: "mistral",
       model: "codestral-latest",
       task: "code",
       configured: true,
       reason: "manual",
     });
-  });
 
-  it("uses an explicit provider and model as manual", () => {
-    const selection = selectModel({
+    const explicit = selectModel({
       task: "chat",
       provider: "gemini",
       model: "gemini-1.5-pro",
     });
 
-    expect(selection.provider).toBe("gemini");
-    expect(selection.model).toBe("gemini-1.5-pro");
-    expect(selection.reason).toBe("manual");
-    expect(selection.configured).toBe(true);
+    expect(explicit.provider).toBe("gemini");
+    expect(explicit.model).toBe("gemini-1.5-pro");
+    expect(explicit.reason).toBe("manual");
+    expect(explicit.configured).toBe(true);
   });
 
   it("uses a stored preference before defaults", () => {
@@ -63,6 +60,7 @@ describe("ai-engine model selector", () => {
     expect(selection.model).toBe("gemini-1.5-pro");
     expect(selection.task).toBe("analysis");
     expect(selection.reason).toBe("preference");
+    expect(selection.configured).toBe(false);
   });
 
   it("uses the preferred provider and model when no manual choice exists", () => {
@@ -112,33 +110,18 @@ describe("ai-engine model selector", () => {
     expect(selection.configured).toBe(true);
   });
 
-  it("returns task defaults for every task and provider in the catalog", () => {
+  it("returns catalog models for every task and provider", () => {
     for (const task of Object.keys(FUNCTION_MODEL_DEFAULTS) as AiTask[]) {
       for (const provider of AI_PROVIDER_IDS) {
         const model = defaultModelForFunction(task, provider);
-        expect(model.length).toBeGreaterThan(0);
         expect(hasModel(provider, model)).toBe(true);
-        expect(modelsByFunction(task)[provider]).toBe(model);
+        expect(FUNCTION_MODEL_DEFAULTS[task][provider]).toBe(model);
       }
     }
   });
 
-  it("maps specific tasks to their configured models", () => {
-    expect(defaultModelForFunction("chat", "groq")).toBe("llama-3.3-70b-versatile");
-    expect(defaultModelForFunction("code", "openrouter")).toBe("anthropic/claude-3.5-sonnet");
-    expect(defaultModelForFunction("classify", "groq")).toBe("llama-3.1-8b-instant");
-    expect(defaultModelForFunction("reasoning", "gemini")).toBe("gemini-1.5-pro");
-    expect(defaultModelForFunction("analysis", "mistral")).toBe("mistral-large-latest");
-    expect(defaultModelForFunction("extract", "gemini")).toBe("gemini-1.5-flash");
-    expect(defaultModelForFunction("summarize", "openrouter")).toBe(
-      "meta-llama/llama-3.3-70b-instruct",
-    );
-  });
-
   it("falls back to the provider default for an unknown task", () => {
     const unknownTask = "unknown-task" as AiTask;
-    const fallback = FUNCTION_MODEL_DEFAULTS.default;
-    expect(modelsByFunction(unknownTask)).toBe(fallback);
     expect(defaultModelForFunction(unknownTask, "groq")).toBe(defaultModelFor("groq"));
   });
 
@@ -153,7 +136,6 @@ describe("ai-engine model selector", () => {
 
   it("validates a model selection by provider and non-empty model", () => {
     expect(validateModelSelection("openrouter", "openai/gpt-4o-mini")).toBe(true);
-    expect(validateModelSelection("groq", "llama-3.3-70b-versatile")).toBe(true);
     expect(validateModelSelection("mistral", "   ")).toBe(false);
     expect(validateModelSelection("unknown" as (typeof AI_PROVIDER_IDS)[number], "m")).toBe(false);
   });

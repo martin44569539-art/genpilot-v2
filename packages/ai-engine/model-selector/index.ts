@@ -1,6 +1,6 @@
 import type { AiModelSelection, AiProviderId, AiTask } from "../core/types.js";
 import { AI_PROVIDER_IDS } from "../core/types.js";
-import { defaultModelFor, hasModel } from "../model-catalog/catalog.js";
+import { defaultModelFor } from "../model-catalog/catalog.js";
 
 export const FUNCTION_MODEL_DEFAULTS: Readonly<
   Record<AiTask, Readonly<Partial<Record<AiProviderId, string>>>>
@@ -62,10 +62,8 @@ export type SelectModelOptions = {
   preferredProvider?: AiProviderId;
   preferredModel?: string;
   manual?: { provider: AiProviderId; model: string };
-  availableProviders?: readonly AiProviderId[];
   configuredProviders?: readonly AiProviderId[];
   preferences?: { get(task: AiTask): AiModelSelection | undefined } | undefined;
-  fallback?: boolean;
 };
 
 export function defaultModelForFunction(task: AiTask, provider: AiProviderId): string {
@@ -73,72 +71,52 @@ export function defaultModelForFunction(task: AiTask, provider: AiProviderId): s
   return taskDefaults[provider] ?? defaultModelFor(provider);
 }
 
-export function modelsByFunction(task: AiTask): Readonly<Partial<Record<AiProviderId, string>>> {
-  return FUNCTION_MODEL_DEFAULTS[task] ?? FUNCTION_MODEL_DEFAULTS.default;
-}
-
 export function selectModel(options: SelectModelOptions = {}): AiModelSelection {
   const task = options.task ?? "chat";
+  const configuredProviders = options.configuredProviders;
+  const isConfigured = (provider: AiProviderId): boolean =>
+    !configuredProviders || configuredProviders.includes(provider);
 
-  if (options.manual) {
+  const manual =
+    options.manual ??
+    (options.provider && options.model
+      ? { provider: options.provider, model: options.model }
+      : undefined);
+  if (manual) {
     return {
-      provider: options.manual.provider,
-      model: options.manual.model,
+      provider: manual.provider,
+      model: manual.model,
       task,
-      configured: true,
-      reason: "manual",
-    };
-  }
-
-  if (options.provider && options.model) {
-    return {
-      provider: options.provider,
-      model: options.model,
-      task,
-      configured: true,
+      configured: isConfigured(manual.provider),
       reason: "manual",
     };
   }
 
   const preference = options.preferences?.get(task);
   if (preference) {
-    return { ...preference, task, reason: "preference" };
-  }
-
-  if (options.preferredModel && options.preferredProvider) {
     return {
-      provider: options.preferredProvider,
-      model: options.preferredModel,
+      ...preference,
       task,
-      configured: true,
-      reason: "preferred",
+      configured: isConfigured(preference.provider),
+      reason: "preference",
     };
   }
 
-  const available = options.availableProviders ??
-    options.configuredProviders ?? [...AI_PROVIDER_IDS];
-  const provider = options.preferredProvider ?? options.provider ?? available[0] ?? "openrouter";
+  const provider =
+    options.preferredProvider ?? options.provider ?? configuredProviders?.[0] ?? "openrouter";
   const model = options.preferredModel ?? options.model ?? defaultModelForFunction(task, provider);
-
-  const configured = !options.configuredProviders || options.configuredProviders.includes(provider);
+  const preferred = Boolean(options.preferredProvider && options.preferredModel);
 
   return {
     provider,
     model,
     task,
-    configured,
-    reason: "default",
+    configured: isConfigured(provider),
+    reason: preferred ? "preferred" : "default",
   };
 }
 
-export function selectModelManually(
-  provider: AiProviderId,
-  model: string,
-  options: { validate?: boolean } = {},
-): AiModelSelection {
-  if (options.validate !== false && !hasModel(provider, model)) {
-    // Manual selection is allowed to name a model not in the catalog; keep it.
-  }
+export function selectModelManually(provider: AiProviderId, model: string): AiModelSelection {
   return {
     provider,
     model,
@@ -149,7 +127,5 @@ export function selectModelManually(
 }
 
 export function validateModelSelection(provider: AiProviderId, model: string): boolean {
-  if (!model.trim()) return false;
-  if (AI_PROVIDER_IDS.includes(provider)) return true;
-  return false;
+  return model.trim().length > 0 && AI_PROVIDER_IDS.includes(provider);
 }

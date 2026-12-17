@@ -7,18 +7,19 @@ import type {
   AiTask,
 } from "../core/types.js";
 import type { AiResult } from "../core/result.js";
-import type { AiUsageLogger } from "../core/usage.js";
-import { createUsageLogger } from "../core/usage.js";
+import { aiError } from "../core/errors.js";
+import { AiUsageLogger } from "../core/usage.js";
 import { AiProviderRegistry } from "../registry/index.js";
 import { selectModel } from "../model-selector/index.js";
 import { getPrompt, renderPrompt } from "../prompts/index.js";
+import type { PromptVariable } from "../prompts/index.js";
 import type { AiPreferencesStore } from "../preferences/index.js";
 
 export type AiTaskInput = {
   task?: AiTask;
   prompt?: string;
   messages?: readonly AiMessage[];
-  variables?: Readonly<Record<string, string | number | boolean>>;
+  variables?: Readonly<Record<string, PromptVariable>>;
   templateId?: string;
   provider?: AiProviderId;
   model?: string;
@@ -41,24 +42,20 @@ export type AiTaskResult = AiResult<AiCompletion> & {
 export async function runAiTask(input: AiTaskInput): Promise<AiTaskResult> {
   const task = input.task ?? "chat";
   const registry = input.registry ?? new AiProviderRegistry();
-  const preferences = input.preferences;
-  const usageLogger = input.usageLogger ?? createUsageLogger();
+  const usageLogger = input.usageLogger ?? new AiUsageLogger();
 
   const selection = selectModel({
     task,
     provider: input.provider,
     model: input.model,
     manual: input.manual,
-    preferences,
+    preferences: input.preferences,
     configuredProviders: registry.configured().map((provider) => provider.id),
-    availableProviders: registry.ids(),
   });
-
-  const messages = input.messages ? [...input.messages] : buildMessages(input);
 
   const request: AiCompletionRequest = {
     model: selection.model,
-    messages,
+    messages: input.messages ? [...input.messages] : buildMessages(input),
     maxTokens: input.maxTokens,
     temperature: input.temperature,
     timeoutMs: input.timeoutMs,
@@ -67,12 +64,10 @@ export async function runAiTask(input: AiTaskInput): Promise<AiTaskResult> {
 
   const provider = registry.get(selection.provider);
   if (!provider) {
-    const error = {
-      code: "not_found" as const,
-      message: `AI provider is not registered: ${selection.provider}.`,
+    const error = aiError("not_found", `AI provider is not registered: ${selection.provider}.`, {
       provider: selection.provider,
       retryable: false,
-    };
+    });
     return { ok: false, error, selection, usageLogger };
   }
 
@@ -96,19 +91,11 @@ export async function runAiTask(input: AiTaskInput): Promise<AiTaskResult> {
   };
 }
 
-export const orchestrate = runAiTask;
-export const runAiCompletion = runAiTask;
-
 function buildMessages(input: AiTaskInput): AiMessage[] {
-  const variables = input.variables ?? {};
   const template = input.templateId ? getPrompt(input.templateId) : undefined;
-  const prompt = template ? renderPrompt(template, variables) : (input.prompt ?? "");
-
+  const prompt = template ? renderPrompt(template, input.variables) : (input.prompt ?? "");
   const messages: AiMessage[] = [];
-  if (input.templateId) {
-    const template = getPrompt(input.templateId);
-    if (template?.system) messages.push({ role: "system", content: template.system });
-  }
+  if (template?.system) messages.push({ role: "system", content: template.system });
   messages.push({ role: "user", content: prompt });
   return messages;
 }

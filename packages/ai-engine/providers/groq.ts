@@ -1,33 +1,37 @@
-import { OpenAiCompatibleProvider } from "./openai-compatible.js";
+import { OpenAiCompatibleProvider, resolveProviderConfig } from "./openai-compatible.js";
 import type { AiProviderConfig } from "../core/types.js";
+import type { AiUsageLogger } from "../core/usage.js";
 import { GROQ_MODELS } from "../model-catalog/models.js";
-import { readProviderApiKey } from "../core/credentials.js";
+import { defaultModelFor } from "../model-catalog/catalog.js";
 
 export const GROQ_BASE_URL = "https://api.groq.com/openai/v1";
+
+export type GroqProviderOptions = {
+  models?: readonly (typeof GROQ_MODELS)[number][];
+  usageLogger?: AiUsageLogger;
+};
 
 export class GroqProvider extends OpenAiCompatibleProvider {
   constructor(
     input: AiProviderConfig | string | undefined = undefined,
-    options: { models?: typeof GROQ_MODELS; usageLogger?: unknown } = {},
+    options: GroqProviderOptions = {},
   ) {
-    const config: AiProviderConfig =
-      typeof input === "string" ? { apiKey: input } : { ...(input ?? {}) };
-    if (!config.apiKey) config.apiKey = readProviderApiKey("groq");
+    const config = resolveProviderConfig(input, "groq");
     super({
       id: "groq",
       name: "Groq",
       baseUrl: config.baseUrl ?? GROQ_BASE_URL,
-      defaultModelId: GROQ_MODELS[0]!.id,
+      defaultModelId: defaultModelFor("groq"),
       models: options.models ?? GROQ_MODELS,
       config,
-      usageLogger: options.usageLogger as never,
+      usageLogger: options.usageLogger,
     });
   }
 }
 
 export function createGroqProvider(
   input?: AiProviderConfig | string,
-  options?: { models?: typeof GROQ_MODELS; usageLogger?: unknown },
+  options?: GroqProviderOptions,
 ): GroqProvider {
   return new GroqProvider(input, options);
 }

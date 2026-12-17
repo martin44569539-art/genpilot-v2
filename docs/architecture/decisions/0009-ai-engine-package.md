@@ -14,9 +14,9 @@ provider-free, and API keys must never reach the browser.
 
 Add the workspace package `@genpilot/ai-engine` with folders `core/`,
 `providers/`, `registry/`, `model-catalog/`, `model-selector/`,
-`preferences/`, `prompts/` and `orchestration/`. It imports `@genpilot/config`,
-`@genpilot/shared`, `@genpilot/types` and `@genpilot/security`. Only
-`apps/web` imports it. Provider HTTP calls use the global `fetch` and read API
+`preferences/`, `prompts/` and `orchestration/`. The dependency table allows it
+to import `@genpilot/config`, `@genpilot/shared`, `@genpilot/types` and
+`@genpilot/security`. Only `apps/web` imports it. Provider HTTP calls use the global `fetch` and read API
 keys from environment variables through `loadAiCredentials`. Providers without a
 key report `unconfigured` and never make a network call.
 
