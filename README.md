@@ -124,14 +124,17 @@ session-scoped Supabase client, so every query runs as the signed-in user.
 
 - Model and rules: [docs/architecture/database.md](docs/architecture/database.md)
 - Migrations: `supabase/migrations/` — one small file per domain
-- Seed: `supabase/seed/seed.sql`
+- Seed: `supabase/seed/seed.sql` (local only; opt in with `supabase/seed/local.sql`)
 - Tests: `pnpm test` applies every migration and the seed to Postgres in memory
   (`@electric-sql/pglite`); no Docker, no network, no `.env.local`
 
 ```bash
-supabase start      # local stack (needs Docker)
-supabase db reset   # apply migrations and seed
+supabase start      # local stack (needs Docker), no seed by default
+supabase db reset --sql-paths ./seed/local.sql --sql-paths ./seed/seed.sql
 ```
+
+Automatic seeding is off. The seed skips itself unless `seed/local.sql` sets
+the local opt-in and there is exactly one auth user.
 
 ## Tests
 

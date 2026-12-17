@@ -3,9 +3,12 @@ name = "genpilot"
 # Phase 6 adds small SQL migrations, one per domain, and a local seed.
 # Migrations are in ./migrations and are applied in file name order.
 # Seed data is in ./seed/seed.sql and is safe to run more than once.
+# Automatic seeding is off so resets and pushes never add demo data to staging
+# or production. Seed a disposable local stack explicitly with:
+#   supabase db reset --sql-paths ./seed/local.sql --sql-paths ./seed/seed.sql
 # Start the local stack with: supabase start
-# Apply migrations with: supabase db reset
 
 [db.seed]
-enabled = true
+enabled = false
+# Kept guarded: only local.sql sets the opt-in that seed.sql requires.
 sql_paths = ["./seed/seed.sql"]

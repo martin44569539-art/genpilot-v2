@@ -1,6 +1,8 @@
--- GenPilot V2 seed: safe single-user fixtures.
+-- GenPilot V2 seed: safe single-user fixtures for a disposable local database.
 -- Does not create auth.users, demo credentials, or operator privileges.
--- Run only in a disposable/local environment with exactly one auth user.
+-- Requires an explicit opt-in from supabase/seed/local.sql and exactly one auth
+-- user. Automatic seeding is disabled in supabase/config.toml so staging and
+-- production resets never insert demo data by default.
 -- The existing user's profile is created as a member by default; operator
 -- access must be granted explicitly outside this seed.
 
@@ -10,6 +12,11 @@ declare
   v_email text;
   v_user_count integer;
 begin
+  if current_setting('genpilot.seed', true) is distinct from 'local' then
+    raise notice 'GenPilot seed skipped: opt in with supabase/seed/local.sql on a local database.';
+    return;
+  end if;
+
   select count(*) into v_user_count from auth.users;
 
   if v_user_count <> 1 then

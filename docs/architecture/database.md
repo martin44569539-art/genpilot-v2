@@ -6,21 +6,21 @@ flow is in [data-flow.md](./data-flow.md).
 
 ## Where the pieces live
 
-| Path                                           | Holds                                                                    |
-| ---------------------------------------------- | ------------------------------------------------------------------------ |
-| `supabase/migrations/`                         | SQL migrations, one small file per domain, applied in file name order    |
-| `supabase/seed/`                               | Local demo data (`seed.sql`), safe to run more than once                 |
-| `packages/database/schema/`                    | Table names, domains and the declarative foreign-key map                 |
-| `packages/database/policies/`                  | Policy matrix: who may select, insert, update and delete each table      |
-| `packages/database/types/`                     | Domain types and JSON types                                              |
-| `packages/database/repositories/`              | Repository functions over the `DatabaseClient` port                      |
-| `packages/database/migrations/`                | Migration manifest; the test compares it with the SQL files and catalog  |
-| `packages/database/storage/`                   | Bucket names, limits and object path builders                            |
-| `apps/web/src/lib/supabase/database-client.ts` | Supabase adapter for `DatabaseClient`                                    |
-| `apps/web/src/lib/supabase/database.ts`        | Request helper: session client plus `DatabaseClient`                     |
-| `apps/web/src/lib/supabase/storage-gateway.ts` | Session-scoped upload, list and signed download for the `library` bucket |
-| `apps/web/src/features/data/`                  | `/datos` page forms, validation and server actions                       |
-| `packages/project-manager/`                    | Project, application and workspace use cases over `DatabaseClient`       |
+| Path                                           | Holds                                                                     |
+| ---------------------------------------------- | ------------------------------------------------------------------------- |
+| `supabase/migrations/`                         | SQL migrations, one small file per domain, applied in file name order     |
+| `supabase/seed/`                               | Local-only demo data (`seed.sql`), guarded and safe to run more than once |
+| `packages/database/schema/`                    | Table names, domains and the declarative foreign-key map                  |
+| `packages/database/policies/`                  | Policy matrix: who may select, insert, update and delete each table       |
+| `packages/database/types/`                     | Domain types and JSON types                                               |
+| `packages/database/repositories/`              | Repository functions over the `DatabaseClient` port                       |
+| `packages/database/migrations/`                | Migration manifest; the test compares it with the SQL files and catalog   |
+| `packages/database/storage/`                   | Bucket names, limits and object path builders                             |
+| `apps/web/src/lib/supabase/database-client.ts` | Supabase adapter for `DatabaseClient`                                     |
+| `apps/web/src/lib/supabase/database.ts`        | Request helper: session client plus `DatabaseClient`                      |
+| `apps/web/src/lib/supabase/storage-gateway.ts` | Session-scoped upload, list and signed download for the `library` bucket  |
+| `apps/web/src/features/data/`                  | `/datos` page forms, validation and server actions                        |
+| `packages/project-manager/`                    | Project, application and workspace use cases over `DatabaseClient`        |
 
 `@genpilot/database` imports no other package, like `@genpilot/security`. Only
 `apps/web` imports it. See
@@ -215,11 +215,15 @@ matrix disagree.
 ## Local use
 
 ```bash
-supabase start        # needs Docker
-supabase db reset     # migrations plus supabase/seed/seed.sql
+supabase start        # needs Docker; no seed by default
+supabase db reset --sql-paths ./seed/local.sql --sql-paths ./seed/seed.sql
 ```
 
-The seed creates two demo profiles without a usable password, a workspace, a
-project, an application and one row per remaining domain. Use it to inspect
-data, not to sign in. A real operator is still created in the Supabase
-dashboard.
+Automatic seeding is off in `supabase/config.toml`. `supabase/seed/local.sql`
+sets the explicit local opt-in that `seed.sql` requires, so a reset or push
+that passes only `seed.sql` skips it. The seed
+also runs only when `auth.users` has exactly one row. It uses that existing
+user, creates a profile as a member, and adds a workspace, a project, an
+application and one row per remaining domain. It never creates users or
+operator grants. Use it to inspect data in a disposable local database, not in
+staging or production.

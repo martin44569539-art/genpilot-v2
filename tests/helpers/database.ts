@@ -275,7 +275,10 @@ export async function createTestDatabase(options: TestDatabaseOptions = {}): Pro
   const db = new PGlite();
   await db.exec(PRELUDE_SQL);
   for (const migration of readMigrationFiles()) await db.exec(migration.sql);
-  if (options.seed) await db.exec(readSeedSql());
+  if (options.seed) {
+    await db.query("select set_config('genpilot.seed', 'local', false)");
+    await db.exec(readSeedSql());
+  }
   const client = createClient(db);
 
   async function setRole(role: string, userId: string): Promise<void> {

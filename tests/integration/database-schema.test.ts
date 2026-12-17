@@ -186,7 +186,7 @@ describe("schema on Postgres", () => {
 });
 
 describe("seed", () => {
-  it("loads the demo data for the single auth user and can run more than once", async () => {
+  it("skips without local opt-in and loads demo data only for the single auth user", async () => {
     const db = await createTestDatabase();
     const seed = readSeedSql();
     expect(SEED_FILE).toBe("supabase/seed/seed.sql");
@@ -198,6 +198,13 @@ describe("seed", () => {
       JSON.stringify({ display_name: "Owner" }),
     ]);
 
+    await db.db.exec(seed);
+    const skipped = await db.query<{ count: string }>(
+      "select count(*)::text as count from public.workspaces",
+    );
+    expect(skipped[0]?.count).toBe("0");
+
+    await db.query("select set_config('genpilot.seed', 'local', false)");
     await db.db.exec(seed);
     const before = await db.query<{ count: string }>(
       "select count(*)::text as count from public.projects",
