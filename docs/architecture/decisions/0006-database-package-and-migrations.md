@@ -38,8 +38,9 @@ tables), so the catalog and the SQL cannot drift apart.
 Tests use `@electric-sql/pglite`, a real Postgres compiled to WebAssembly. A
 small prelude provides what Supabase adds around the schema: `auth.users`,
 `auth.uid()`, the storage tables and the `anon`, `authenticated` and
-`service_role` roles. Tests apply every migration and the seed, switch role and
-claim, and run the repositories.
+`service_role` roles. Tests apply every migration, switch role and claim, and
+run the repositories. Only the seed test loads the seed, after running
+`supabase/seed/local.sql` to opt in.
 
 The dependency graph gains two edges: `pkg:database -> (nothing)` and
 `app:web -> pkg:database`. Services are not allowed to import it yet; a later
