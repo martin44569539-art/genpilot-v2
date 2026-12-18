@@ -235,8 +235,61 @@ export function planBuild(parsed: ParsedBuildInstruction): BuildPlan {
   };
 }
 
+export type PageSpec = { route: string; name: string; sections: string[] };
+export type ComponentSpec = { name: string; props: string[] };
+export type BuildRequirements = {
+  pages: PageSpec[];
+  components: ComponentSpec[];
+  entities: string[];
+};
+
+export function deriveRequirements(parsed: ParsedBuildInstruction): BuildRequirements {
+  const pages: PageSpec[] = [
+    { route: "", name: "Home", sections: ["Hero", "Features", "CallToAction"] },
+  ];
+  const components: ComponentSpec[] = [{ name: "Hero", props: ["title"] }];
+  const entities: string[] = [];
+
+  if (parsed.features.includes("auth")) {
+    pages.push({ route: "login", name: "Login", sections: ["LoginForm"] });
+    components.push({ name: "LoginForm", props: ["onSubmit"] });
+  }
+  if (parsed.kind === "store" || parsed.features.includes("database")) {
+    pages.push({
+      route: "items",
+      name: parsed.kind === "store" ? "Products" : "Items",
+      sections: ["ItemList", "ItemCard"],
+    });
+    components.push({ name: "ItemCard", props: ["name", "value"] });
+    entities.push(parsed.kind === "store" ? "Product" : "Item");
+  }
+  if (parsed.kind === "blog") {
+    pages.push({ route: "posts", name: "Posts", sections: ["PostList", "PostCard"] });
+    components.push({ name: "PostCard", props: ["title", "excerpt"] });
+    entities.push("Post");
+  }
+  if (parsed.kind === "dashboard" || parsed.kind === "admin") {
+    pages.push({ route: "dashboard", name: "Dashboard", sections: ["StatsGrid", "DataTable"] });
+    components.push({ name: "StatsGrid", props: ["items"] });
+    components.push({ name: "DataTable", props: ["rows"] });
+    entities.push("Record");
+  }
+  if (parsed.kind === "saas") {
+    pages.push({ route: "pricing", name: "Pricing", sections: ["PricingTable"] });
+    pages.push({ route: "features", name: "Features", sections: ["FeatureGrid"] });
+    components.push({ name: "PricingTable", props: ["plans"] });
+    components.push({ name: "FeatureGrid", props: ["features"] });
+  }
+  if (parsed.features.includes("assistant")) {
+    components.push({ name: "AssistantWidget", props: ["agentId"] });
+  }
+
+  return { pages, components, entities };
+}
+
 export function generateFiles(parsed: ParsedBuildInstruction): GeneratedFile[] {
   const name = parsed.name;
+  const requirements = deriveRequirements(parsed);
   const files: GeneratedFile[] = [];
 
   files.push({
@@ -245,36 +298,41 @@ export function generateFiles(parsed: ParsedBuildInstruction): GeneratedFile[] {
     content: `import type { Metadata } from "next";\n\nexport const metadata: Metadata = { title: "${name}", description: "Generado por GenPilot" };\n\nexport default function RootLayout({ children }: { children: React.ReactNode }) {\n  return (\n    <html lang="es">\n      <body>{children}</body>\n    </html>\n  );\n}\n`,
   });
 
-  files.push({
-    path: "app/page.tsx",
-    kind: "page",
-    content: `import { Hero } from "../components/Hero";\n\nexport default function Home() {\n  return (\n    <main>\n      <Hero title="${name}" />\n    </main>\n  );\n}\n`,
-  });
-
-  files.push({
-    path: "components/Hero.tsx",
-    kind: "component",
-    content: `export function Hero({ title }: { title: string }) {\n  return (\n    <section className="hero">\n      <h1>{title}</h1>\n      <p>Bienvenido a ${name}.</p>\n    </section>\n  );\n}\n`,
-  });
-
-  if (parsed.features.includes("auth")) {
+  for (const page of requirements.pages) {
+    const routePath = page.route === "" ? "app/page.tsx" : `app/${page.route}/page.tsx`;
+    const sectionImports = page.sections
+      .map((section) => `import { ${section} } from "../components/${section}";`)
+      .join("\n");
+    const sectionTags = page.sections.map((section) => `      <${section} />`).join("\n");
     files.push({
-      path: "app/login/page.tsx",
+      path: routePath,
       kind: "page",
-      content: `export default function LoginPage() {\n  return (\n    <main>\n      <h1>Iniciar sesión</h1>\n      <form>\n        <input type="email" placeholder="Email" />\n        <input type="password" placeholder="Contraseña" />\n        <button type="submit">Entrar</button>\n      </form>\n    </main>\n  );\n}\n`,
+      content: `${sectionImports}\n\nexport default function ${page.name}Page() {\n  return (\n    <main>\n${sectionTags}\n    </main>\n  );\n}\n`,
     });
   }
 
-  if (parsed.kind === "store") {
+  for (const component of requirements.components) {
+    const propsType =
+      component.props.length > 0
+        ? `{ ${component.props.map((prop) => `${prop}: string`).join("; ")} }`
+        : "Record<string, never>";
     files.push({
-      path: "app/products/page.tsx",
-      kind: "page",
-      content: `export default function ProductsPage() {\n  return (\n    <main>\n      <h1>Productos</h1>\n      <p>Catálogo de ${name}.</p>\n    </main>\n  );\n}\n`,
-    });
-    files.push({
-      path: "components/ProductCard.tsx",
+      path: `components/${component.name}.tsx`,
       kind: "component",
-      content: `export function ProductCard({ name, price }: { name: string; price: number }) {\n  return (\n    <article className="product-card">\n      <h2>{name}</h2>\n      <span>{price}</span>\n    </article>\n  );\n}\n`,
+      content: `export function ${component.name}(props: ${propsType}) {\n  return (\n    <section className="${component.name.toLowerCase()}">\n      <h2>${component.name}</h2>\n    </section>\n  );\n}\n`,
+    });
+  }
+
+  if (requirements.entities.length > 0) {
+    files.push({
+      path: "lib/types.ts",
+      kind: "config",
+      content:
+        requirements.entities
+          .map(
+            (entity) => `export type ${entity} = { id: string; name: string; createdAt: string };`,
+          )
+          .join("\n") + "\n",
     });
   }
 
