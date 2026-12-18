@@ -46,3 +46,4 @@ What becomes easy, what becomes hard, and what we accept.
 | [0007](./0007-web-data-access-and-storage.md)     | Web data access and storage through the session client        | accepted |
 | [0008](./0008-project-manager-package.md)         | Project manager package for project use cases                 | accepted |
 | [0009](./0009-ai-engine-package.md)               | AI engine package for provider infrastructure                 | accepted |
+| [0010](./0010-multimodal-package.md)              | Multimodal package for media handling                         | accepted |

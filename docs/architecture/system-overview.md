@@ -37,6 +37,7 @@ at the bottom.
 | `packages/database`        | TypeScript library | Data port, repositories, schema catalog, policy matrix, storage helpers   | `@genpilot/database`        |
 | `packages/project-manager` | TypeScript library | Project, application and workspace use cases over the data port           | `@genpilot/project-manager` |
 | `packages/ai-engine`       | TypeScript library | Provider infrastructure, model catalogs, selection, prompts and usage     | `@genpilot/ai-engine`       |
+| `packages/multimodal`      | TypeScript library | Multimodal input handling and helpers for AI tasks                        | `@genpilot/multimodal`      |
 | `packages/types`           | TypeScript library | Shared domain types and enums. No runtime code                            | `@genpilot/types`           |
 | `services/*`               | Node packages      | Long jobs, background work, code that cannot run inside a request         | One package per service     |
 | `supabase/`                | SQL and CLI config | Schema, row-level policies, migrations                                    | Migrations                  |

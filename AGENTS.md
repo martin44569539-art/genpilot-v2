@@ -23,6 +23,8 @@ deploys until a later phase asks for them.
 - `packages/shared` — framework-free helpers and contracts.
 - `packages/config` — environment loading and shared tool config.
 - `packages/types` — shared TypeScript types.
+- `packages/multimodal` — multimodal input handling and helpers for AI tasks,
+  built on `packages/ai-engine`. No provider calls, no database, no React.
 - `services` — future server-side services.
 - `supabase` — SQL migrations (one small file per domain), policies and seed.
 - `tests/unit` — tests for one function or module.
