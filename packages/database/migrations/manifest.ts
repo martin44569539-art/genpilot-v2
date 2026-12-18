@@ -113,4 +113,11 @@ export const MIGRATIONS: readonly Migration[] = [
     tables: [],
     summary: "Archive state on conversations and processing state on messages.",
   },
+  {
+    id: "0015",
+    domain: "agents",
+    file: "20261215000015_agents.sql",
+    tables: ["agents", "agent_tools"],
+    summary: "AI agents owned by an application and their authorized tools.",
+  },
 ];

@@ -18,6 +18,8 @@
       "@genpilot/chat": ["packages/chat/src/index.ts"],
       "@genpilot/chat/*": ["packages/chat/src/*"],
       "@genpilot/multimodal": ["packages/multimodal/src/index.ts"],
+      "@genpilot/builder": ["packages/builder/src/index.ts"],
+      "@genpilot/builder/*": ["packages/builder/src/*"],
       "@genpilot/multimodal/*": ["packages/multimodal/src/*"],
       "@genpilot/shared": ["packages/shared/src/index.ts"],
       "@genpilot/shared/*": ["packages/shared/src/*"],

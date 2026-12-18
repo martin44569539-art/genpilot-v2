@@ -22,6 +22,7 @@ export default defineConfig({
       "@genpilot/ai-engine": entry("./packages/ai-engine/src/index.ts"),
       "@genpilot/chat": entry("./packages/chat/src/index.ts"),
       "@genpilot/multimodal": entry("./packages/multimodal/src/index.ts"),
+      "@genpilot/builder": entry("./packages/builder/src/index.ts"),
       "@genpilot/shared": entry("./packages/shared/src/index.ts"),
       "@genpilot/config": entry("./packages/config/src/index.ts"),
       "@genpilot/types": entry("./packages/types/src/index.ts"),

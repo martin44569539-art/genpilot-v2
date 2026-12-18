@@ -36,6 +36,10 @@ export {
 
 export type {
   AppRole,
+  Agent,
+  AgentRole,
+  AgentStatus,
+  AgentTool,
   Application,
   ApplicationStatus,
   Artifact,
@@ -62,6 +66,7 @@ export type {
   Message,
   MessageRole,
   MessageStatus,
+  ToolApprovalMode,
   Operator,
   Profile,
   Project,
@@ -113,6 +118,21 @@ export {
   updateProject,
   type CreateProjectInput,
 } from "../repositories/projects";
+
+export {
+  createAgent,
+  createAgentTool,
+  deleteAgent,
+  deleteAgentTool,
+  getAgent,
+  listAgentTools,
+  listAgents,
+  listPrimaryAgent,
+  updateAgent,
+  updateAgentTool,
+  type CreateAgentInput,
+  type CreateAgentToolInput,
+} from "../repositories/agents";
 
 export {
   createApplication,

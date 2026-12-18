@@ -110,6 +110,28 @@ importers:
         specifier: ^5.7.2
         version: 5.9.3
 
+  packages/builder:
+    dependencies:
+      '@genpilot/ai-engine':
+        specifier: workspace:*
+        version: link:../ai-engine
+      '@genpilot/database':
+        specifier: workspace:*
+        version: link:../database
+      '@genpilot/project-manager':
+        specifier: workspace:*
+        version: link:../project-manager
+      '@genpilot/shared':
+        specifier: workspace:*
+        version: link:../shared
+      '@genpilot/types':
+        specifier: workspace:*
+        version: link:../types
+    devDependencies:
+      typescript:
+        specifier: ^5.7.2
+        version: 5.9.3
+
   packages/chat:
     dependencies:
       '@genpilot/ai-engine':
