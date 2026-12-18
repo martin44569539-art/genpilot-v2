@@ -166,9 +166,25 @@ its context, even after changing provider or model.
 Out of scope in this phase: multimodal attachments (Phase 10), the builder,
 agents and deploys.
 
+## Phase 10 — Multimodal inputs (done)
+
+- [x] `packages/multimodal` with validation, file processing, document parsing,
+      image understanding, audio and context bridge
+- [x] Upload endpoint `POST /api/v1/attachments` with text extraction
+- [x] Private bucket `attachments` with workspace policies
+- [x] Real audio transcription (Groq Whisper) and image description (Gemini vision)
+- [x] Attachment metadata persisted in `messages.metadata`
+
+## Phase 11 — Application builder and AI agents (in progress)
+
+- [x] `packages/builder` with instruction parsing, build planning and execution
+- [x] Database entities `agents` and `agent_tools` with RLS
+- [x] Primary agent created per application with authorized tools
+- [x] Integration test for a full build
+- [ ] Incremental edits, versioning and preview
+- [ ] MCP tool catalog persistence and execution (Phase 13)
+
 ## Next phases (planned, not started)
 
-1. Phase 10 — multimodal inputs: documents, images and voice.
-2. The project builder.
-3. AI generation and agent execution.
-4. Deployment targets and observability.
+1. Phase 12 — AI generation and agent execution.
+2. Phase 13 — Deployment targets and observability.

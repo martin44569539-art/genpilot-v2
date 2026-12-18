@@ -14,6 +14,13 @@ export type ProjectStatus = "active" | "archived";
 
 export type ApplicationStatus = "draft" | "building" | "ready" | "failed" | "archived";
 
+export type AgentStatus = "draft" | "active" | "disabled" | "archived";
+
+export type AgentRole =
+  "assistant" | "sales" | "support" | "technical" | "informative" | "specialist" | "internal";
+
+export type ToolApprovalMode = "auto" | "manual";
+
 export type ConfigurationEnvironment = "development" | "preview" | "production";
 
 export type LibraryItemKind = "component" | "template" | "prompt" | "asset" | "snippet";
@@ -203,6 +210,35 @@ export type Deployment = {
   finishedAt: string | null;
   createdAt: string;
   updatedAt: string;
+};
+
+export type Agent = {
+  id: string;
+  applicationId: string;
+  name: string;
+  description: string;
+  role: AgentRole;
+  instructions: string;
+  objective: string;
+  personality: JsonObject;
+  provider: string | null;
+  model: string | null;
+  status: AgentStatus;
+  isPrimary: boolean;
+  version: number;
+  createdBy: string;
+  createdAt: string;
+  updatedAt: string;
+};
+
+export type AgentTool = {
+  id: string;
+  agentId: string;
+  toolKey: string;
+  config: JsonObject;
+  approvalMode: ToolApprovalMode;
+  enabled: boolean;
+  createdAt: string;
 };
 
 export type AuditEvent = {

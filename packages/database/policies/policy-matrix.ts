@@ -42,6 +42,8 @@ export const POLICY_MATRIX: Record<TableName, TablePolicies> = {
   },
   projects: { select: "member", insert: "writer", update: "writer", delete: "owner" },
   applications: { select: "member", insert: "writer", update: "writer", delete: "owner" },
+  agents: { select: "member", insert: "writer", update: "writer", delete: "owner" },
+  agent_tools: { select: "member", insert: "writer", update: "writer", delete: "writer" },
   configurations: { select: "member", insert: "writer", update: "writer", delete: "writer" },
   library_items: { select: "member", insert: "writer", update: "writer", delete: "writer" },
   conversations: { select: "member", insert: "writer", update: "writer", delete: "writer" },

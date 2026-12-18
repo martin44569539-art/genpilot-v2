@@ -40,6 +40,7 @@ function listDirs(group) {
  */
 const allowedEdges = {
   "app:web": [
+    "pkg:builder",
     "pkg:ui",
     "pkg:shared",
     "pkg:config",
@@ -55,6 +56,13 @@ const allowedEdges = {
   "pkg:ai-engine": ["pkg:config", "pkg:shared", "pkg:types", "pkg:security"],
   "pkg:chat": ["pkg:database", "pkg:ai-engine", "pkg:shared", "pkg:types"],
   "pkg:multimodal": ["pkg:ai-engine", "pkg:shared", "pkg:types", "pkg:config"],
+  "pkg:builder": [
+    "pkg:database",
+    "pkg:project-manager",
+    "pkg:ai-engine",
+    "pkg:shared",
+    "pkg:types",
+  ],
   "pkg:security": [],
   "pkg:database": [],
   "pkg:ui": ["pkg:shared", "pkg:types"],
