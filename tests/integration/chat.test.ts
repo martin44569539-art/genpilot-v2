@@ -17,6 +17,7 @@ import {
   listMessages,
 } from "@genpilot/database";
 import {
+  type ContextAttachment,
   createConversation,
   createAssistantDraft,
   deleteConversation,
@@ -308,6 +309,65 @@ describe("chat turns, streaming, provider switch and recovery", () => {
     const reloaded = expectOk(await getConversationDetails(db.client, conversation.id));
     expect(reloaded.messages.map((message) => message.role)).toEqual(["user", "assistant"]);
     expect(reloaded.messages[1]?.content).toBe("Hola!");
+  });
+
+  it("persists attachment metadata on the user message", async () => {
+    await db.asUser(OWNER);
+    const conversation = expectOk(
+      await createConversation(db.client, {
+        workspaceId,
+        createdBy: OWNER,
+        title: "Adjuntos",
+      }),
+    );
+
+    const provider = fakeProvider("openrouter", "openrouter-model", ["Ok"]);
+    const attachments: readonly ContextAttachment[] = [
+      {
+        kind: "document",
+        name: "brief.pdf",
+        mimeType: "application/pdf",
+        text: "Contenido extraído",
+        storagePath: "ws/conv/brief.pdf",
+      },
+    ];
+    const turn = expectOk(
+      await runChatTurn({
+        client: db.client,
+        conversationId: conversation.id,
+        workspaceId,
+        userId: OWNER,
+        content: "Revisa el archivo",
+        requestId: "req-attachments",
+        provider: "openrouter",
+        model: "openrouter-model",
+        registry: new AiProviderRegistry([provider]),
+        attachments,
+      }),
+    );
+
+    expect(turn.userMessage.metadata.attachments).toEqual([
+      {
+        kind: "document",
+        name: "brief.pdf",
+        mimeType: "application/pdf",
+        text: "Contenido extraído",
+        storagePath: "ws/conv/brief.pdf",
+      },
+    ]);
+
+    // Survives a reload.
+    const reloaded = expectOk(await getConversationDetails(db.client, conversation.id));
+    const user = reloaded.messages.find((message) => message.role === "user");
+    expect(user?.metadata.attachments).toEqual([
+      {
+        kind: "document",
+        name: "brief.pdf",
+        mimeType: "application/pdf",
+        text: "Contenido extraído",
+        storagePath: "ws/conv/brief.pdf",
+      },
+    ]);
   });
 
   it("keeps history when switching provider and model, and dedupes requests", async () => {
