@@ -175,16 +175,23 @@ agents and deploys.
 - [x] Real audio transcription (Groq Whisper) and image description (Gemini vision)
 - [x] Attachment metadata persisted in `messages.metadata`
 
-## Phase 11 — Application builder and AI agents (in progress)
+## Phase 11 — Application builder and AI agents (done)
 
 - [x] `packages/builder` with instruction parsing, build planning and execution
 - [x] Database entities `agents` and `agent_tools` with RLS
 - [x] Primary agent created per application with authorized tools
 - [x] Integration test for a full build
-- [ ] Incremental edits, versioning and preview
-- [ ] MCP tool catalog persistence and execution (Phase 13)
+- [x] Requirement-driven code generation
+
+## Phase 12 — Files, knowledge, versions and generated projects (done)
+
+- [x] Migration 0016 with application versions, artifact versions, knowledge sources and chunks
+- [x] Repositories for versions and knowledge
+- [x] `packages/knowledge` with chunking, text search and version helpers
+- [x] RLS and isolation tests
+- [x] Unit and integration tests
 
 ## Next phases (planned, not started)
 
-1. Phase 12 — AI generation and agent execution.
-2. Phase 13 — Deployment targets and observability.
+1. Phase 13 — MCP tool catalog persistence and execution.
+2. Phase 14 — Deployment targets and observability.

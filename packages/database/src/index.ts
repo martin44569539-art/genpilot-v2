@@ -220,3 +220,40 @@ export {
   recordAuditEvent,
   type RecordAuditEventInput,
 } from "../repositories/audit";
+
+export {
+  createApplicationVersion,
+  deleteApplicationVersion,
+  getApplicationVersion,
+  getPublishedApplicationVersion,
+  listApplicationVersions,
+  updateApplicationVersion,
+  type CreateApplicationVersionInput,
+} from "../repositories/application-versions";
+
+export {
+  createArtifactVersion,
+  deleteArtifactVersion,
+  getArtifactVersion,
+  listArtifactVersions,
+  updateArtifactVersion,
+  type CreateArtifactVersionInput,
+} from "../repositories/artifact-versions";
+
+export {
+  createKnowledgeSource,
+  deleteKnowledgeSource,
+  getKnowledgeSource,
+  listKnowledgeSources,
+  updateKnowledgeSource,
+  type CreateKnowledgeSourceInput,
+} from "../repositories/knowledge-sources";
+
+export {
+  createKnowledgeChunk,
+  deleteKnowledgeChunk,
+  deleteKnowledgeChunksBySource,
+  getKnowledgeChunk,
+  listKnowledgeChunksBySource,
+  type CreateKnowledgeChunkInput,
+} from "../repositories/knowledge-chunks";
