@@ -44,7 +44,7 @@ describe("storage paths", () => {
   });
 
   it("declares private buckets with limits", () => {
-    expect(Object.values(STORAGE_BUCKETS).sort()).toEqual(["artifacts", "library"]);
+    expect(Object.values(STORAGE_BUCKETS).sort()).toEqual(["artifacts", "attachments", "library"]);
     expect(STORAGE_LIMITS.artifacts).toBeGreaterThan(STORAGE_LIMITS.library);
     expect(LIBRARY_MIME_TYPES).toContain("image/png");
   });

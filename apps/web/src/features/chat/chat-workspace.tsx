@@ -115,7 +115,13 @@ export function ChatWorkspace({
   const [selectedModel, setSelectedModel] = useState(initialSelection.model);
   const [selectedMode, setSelectedMode] = useState(initialSelection.mode);
   const [attachments, setAttachments] = useState<
-    { kind: "document" | "image" | "audio"; name: string; mimeType?: string; text?: string }[]
+    {
+      kind: "document" | "image" | "audio";
+      name: string;
+      mimeType?: string;
+      text?: string;
+      storagePath?: string;
+    }[]
   >([]);
 
   const abortRef = useRef<AbortController | null>(null);

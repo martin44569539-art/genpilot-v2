@@ -11,6 +11,7 @@ export type ChatComposerAttachment = {
   name: string;
   mimeType?: string;
   text?: string;
+  storagePath?: string;
 };
 
 export type ChatComposerProps = {
@@ -72,6 +73,7 @@ export function ChatComposer({
                 ? data.mimeType
                 : guessMimeType(file.name, file.type),
             text: typeof data.extractedText === "string" ? data.extractedText : undefined,
+            storagePath: typeof data.storagePath === "string" ? data.storagePath : undefined,
           });
         }
       }

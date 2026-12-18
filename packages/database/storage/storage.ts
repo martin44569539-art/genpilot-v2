@@ -3,6 +3,7 @@
 export const STORAGE_BUCKETS = {
   artifacts: "artifacts",
   library: "library",
+  attachments: "attachments",
 } as const;
 
 export type StorageBucket = (typeof STORAGE_BUCKETS)[keyof typeof STORAGE_BUCKETS];
@@ -10,6 +11,7 @@ export type StorageBucket = (typeof STORAGE_BUCKETS)[keyof typeof STORAGE_BUCKET
 export const STORAGE_LIMITS: Record<StorageBucket, number> = {
   artifacts: 50 * 1024 * 1024,
   library: 10 * 1024 * 1024,
+  attachments: 25 * 1024 * 1024,
 };
 
 export const LIBRARY_MIME_TYPES: readonly string[] = [
@@ -75,4 +77,12 @@ export function artifactStoragePath(
 
 export function libraryStoragePath(workspaceId: string, itemId: string, fileName: string): string {
   return buildStoragePath(workspaceId, "library", assertSegment(itemId), fileName);
+}
+
+export function attachmentStoragePath(
+  workspaceId: string,
+  attachmentId: string,
+  fileName: string,
+): string {
+  return buildStoragePath(workspaceId, "attachments", assertSegment(attachmentId), fileName);
 }

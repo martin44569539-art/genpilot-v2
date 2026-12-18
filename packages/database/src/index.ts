@@ -27,6 +27,7 @@ export {
   STORAGE_BUCKETS,
   STORAGE_LIMITS,
   artifactStoragePath,
+  attachmentStoragePath,
   buildStoragePath,
   isWorkspaceStoragePath,
   libraryStoragePath,

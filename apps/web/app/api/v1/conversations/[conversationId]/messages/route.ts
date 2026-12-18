@@ -76,6 +76,7 @@ export async function POST(request: Request, context: RouteContext): Promise<Res
         name,
         mimeType: typeof record.mimeType === "string" ? record.mimeType : undefined,
         text: typeof record.text === "string" ? record.text : undefined,
+        storagePath: typeof record.storagePath === "string" ? record.storagePath : undefined,
       };
     })
     .filter((item): item is NonNullable<typeof item> => item !== null);

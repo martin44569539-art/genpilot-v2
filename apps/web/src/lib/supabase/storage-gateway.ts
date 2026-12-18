@@ -2,6 +2,7 @@ import {
   LIBRARY_MIME_TYPES,
   STORAGE_BUCKETS,
   STORAGE_LIMITS,
+  attachmentStoragePath,
   buildStoragePath,
   databaseFailure,
   isWorkspaceStoragePath,
@@ -116,6 +117,54 @@ export async function createLibraryDownloadUrl(
 
   const { data, error } = await supabase.storage
     .from(STORAGE_BUCKETS.library)
+    .createSignedUrl(path, expiresInSeconds);
+  if (error || !data?.signedUrl) return storageFailure(error ?? {});
+  return { ok: true, data: { url: data.signedUrl } };
+}
+
+/** Uploads one file to the private `attachments` bucket. */
+export async function uploadAttachmentFile(
+  supabase: ServerSupabaseClient,
+  input: {
+    workspaceId: string;
+    attachmentId: string;
+    fileName: string;
+    contentType: string;
+    bytes: ArrayBuffer;
+  },
+): Promise<DatabaseResult<{ path: string }>> {
+  if (input.bytes.byteLength === 0 || input.bytes.byteLength > STORAGE_LIMITS.attachments) {
+    return databaseFailure("invalid");
+  }
+
+  let path: string;
+  try {
+    path = attachmentStoragePath(input.workspaceId, input.attachmentId, input.fileName);
+  } catch {
+    return databaseFailure("invalid");
+  }
+
+  const { error } = await supabase.storage
+    .from(STORAGE_BUCKETS.attachments)
+    .upload(path, input.bytes, { contentType: input.contentType, upsert: false });
+  if (error) return storageFailure(error);
+
+  return { ok: true, data: { path } };
+}
+
+/** A short-lived signed URL for one private attachment object. */
+export async function createAttachmentDownloadUrl(
+  supabase: ServerSupabaseClient,
+  path: string,
+  expiresInSeconds = 60,
+): Promise<DatabaseResult<{ url: string }>> {
+  const segments = path.split("/");
+  if (!isWorkspaceStoragePath(path) || segments[1] !== "attachments" || path.includes("..")) {
+    return databaseFailure("invalid");
+  }
+
+  const { data, error } = await supabase.storage
+    .from(STORAGE_BUCKETS.attachments)
     .createSignedUrl(path, expiresInSeconds);
   if (error || !data?.signedUrl) return storageFailure(error ?? {});
   return { ok: true, data: { url: data.signedUrl } };

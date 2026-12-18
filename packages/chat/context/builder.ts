@@ -13,6 +13,7 @@ export type ContextAttachment = {
   name: string;
   mimeType?: string;
   text?: string;
+  storagePath?: string;
 };
 
 export const DEFAULT_CONTEXT_CHAR_BUDGET = 24000;
@@ -69,7 +70,14 @@ export function buildSystemPrompt(input: BuildContextInput): string {
     const names = input.attachments
       .map((attachment) => `${attachment.kind}:${attachment.name}`)
       .join(", ");
-    parts.push(`Attachments prepared for Phase 10 (not sent as binary in this phase): ${names}.`);
+    parts.push(`Attachments: ${names}.`);
+    const texts = input.attachments
+      .filter(
+        (attachment) => typeof attachment.text === "string" && attachment.text.trim().length > 0,
+      )
+      .map((attachment) => `--- ${attachment.name} ---\n${attachment.text!.trim()}`)
+      .join("\n\n");
+    if (texts) parts.push(`Attachment contents:\n${texts}`);
   }
   return parts.join("\n\n");
 }
