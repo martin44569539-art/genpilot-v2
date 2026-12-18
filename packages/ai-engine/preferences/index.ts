@@ -1,4 +1,4 @@
-import type { AiModelSelection, AiTask } from "../core/types.js";
+import type { AiModelSelection, AiTask } from "../core/types";
 
 export interface AiPreferencesStore {
   get(task: AiTask): AiModelSelection | undefined;

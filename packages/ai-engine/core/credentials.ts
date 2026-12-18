@@ -1,4 +1,4 @@
-import type { AiProviderId } from "./types.js";
+import type { AiProviderId } from "./types";
 
 export const AI_API_KEY_ENV_NAMES: Readonly<Record<AiProviderId, readonly string[]>> = {
   openrouter: ["OPENROUTER_API_KEY", "AI_OPENROUTER_API_KEY"],

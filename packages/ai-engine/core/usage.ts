@@ -1,5 +1,5 @@
-import type { AiCompletion, AiCompletionRequest, AiProviderId } from "./types.js";
-import type { AiError } from "./errors.js";
+import type { AiCompletion, AiCompletionRequest, AiProviderId } from "./types";
+import type { AiError } from "./errors";
 
 export type AiUsageRecord = {
   id: string;

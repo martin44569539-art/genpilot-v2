@@ -37,6 +37,7 @@ at the bottom.
 | `packages/database`        | TypeScript library | Data port, repositories, schema catalog, policy matrix, storage helpers   | `@genpilot/database`        |
 | `packages/project-manager` | TypeScript library | Project, application and workspace use cases over the data port           | `@genpilot/project-manager` |
 | `packages/ai-engine`       | TypeScript library | Provider infrastructure, model catalogs, selection, prompts and usage     | `@genpilot/ai-engine`       |
+| `packages/chat`            | TypeScript library | Conversations, messages, context, modes and streaming orchestration       | `@genpilot/chat`            |
 | `packages/multimodal`      | TypeScript library | Multimodal input handling and helpers for AI tasks                        | `@genpilot/multimodal`      |
 | `packages/types`           | TypeScript library | Shared domain types and enums. No runtime code                            | `@genpilot/types`           |
 | `services/*`               | Node packages      | Long jobs, background work, code that cannot run inside a request         | One package per service     |
@@ -57,6 +58,7 @@ Browser
      -> packages/ui (render only)
      -> packages/shared (validate, shape, map errors)
      -> packages/config (read settings)
+     -> packages/chat (conversations, context, streaming) -> packages/ai-engine
      -> services/* (only over HTTP, never by import)
         -> Supabase (Postgres, storage, auth)
 ```
@@ -84,8 +86,13 @@ Supabase Auth through `packages/security`. Phase 6 adds the database schema,
 row-level policies and the data layer through `packages/database`. Phase 7 adds
 the dashboard, project and application management, the resource library and
 workspace settings through `packages/project-manager` and the feature folders in
-`apps/web`. There is still no real chat, no AI call, no builder and no agent.
+`apps/web`. Phase 8 adds the AI engine. Phase 9 adds persistent chat with
+streaming through `packages/chat`, reusing the AI engine and the existing
+conversation tables. There is still no multimodal input, no builder and no
+agent.
 
 Authentication and its rules are in [security.md](./security.md). The data
 model and the data layer are in [database.md](./database.md). The Phase 7
 screens and use cases are in [project-management.md](./project-management.md).
+The chat package, context, streaming and limitations are in
+[chat.md](./chat.md).

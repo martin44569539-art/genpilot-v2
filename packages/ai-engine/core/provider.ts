@@ -5,8 +5,9 @@ import type {
   AiProviderConfig,
   AiProviderId,
   AiProviderStatus,
-} from "./types.js";
-import type { AiResult } from "./result.js";
+  AiStreamEvent,
+} from "./types";
+import type { AiResult } from "./result";
 
 export interface AiProvider {
   readonly id: AiProviderId;
@@ -17,5 +18,7 @@ export interface AiProvider {
   defaultModel(): string;
   listModels(): readonly AiModel[];
   complete(request: AiCompletionRequest): Promise<AiResult<AiCompletion>>;
+  /** Optional streaming path. Uses standard web streams and SSE. */
+  stream?(request: AiCompletionRequest): AsyncIterable<AiStreamEvent>;
   testConnection(): Promise<AiResult<{ ok: true; latencyMs: number }>>;
 }

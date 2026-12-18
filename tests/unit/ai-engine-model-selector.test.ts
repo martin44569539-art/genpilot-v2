@@ -19,7 +19,7 @@ describe("ai-engine model selector", () => {
       task: "code",
       manual: { provider: "mistral", model: "codestral-latest" },
       preferences: createPreferencesStore([
-        { task: "code", provider: "groq", model: "llama-3.3-70b-versatile", configured: true },
+        { task: "code", provider: "groq", model: "openai/gpt-oss-120b", configured: true },
       ]),
     });
 
@@ -67,11 +67,11 @@ describe("ai-engine model selector", () => {
     const selection = selectModel({
       task: "chat",
       preferredProvider: "groq",
-      preferredModel: "llama-3.1-8b-instant",
+      preferredModel: "openai/gpt-oss-20b",
     });
 
     expect(selection.provider).toBe("groq");
-    expect(selection.model).toBe("llama-3.1-8b-instant");
+    expect(selection.model).toBe("openai/gpt-oss-20b");
     expect(selection.reason).toBe("preferred");
     expect(selection.configured).toBe(true);
   });

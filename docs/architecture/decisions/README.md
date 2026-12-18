@@ -47,3 +47,4 @@ What becomes easy, what becomes hard, and what we accept.
 | [0008](./0008-project-manager-package.md)         | Project manager package for project use cases                 | accepted |
 | [0009](./0009-ai-engine-package.md)               | AI engine package for provider infrastructure                 | accepted |
 | [0010](./0010-multimodal-package.md)              | Multimodal package for media handling                         | accepted |
+| [0011](./0011-chat-package.md)                    | Chat package for conversations and streaming                  | accepted |

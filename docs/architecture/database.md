@@ -83,8 +83,15 @@ policies and grants together, so a table is never without its policy.
 
 - A conversation belongs to a workspace and may point at a project and an
   application. Deleting the project or the application keeps the conversation.
+- `conversations.status` is `active` or `archived`; `archived_at` records when
+  it was archived.
 - `messages` belong to a conversation and are deleted with it. `role` is
   `user`, `assistant`, `system` or `tool`.
+- `messages.status` is `pending`, `streaming`, `completed`, `error` or
+  `cancelled`. `request_id` identifies a request and is unique per conversation,
+  `edited_at` records an edit and `error_code` holds a stable failure code.
+- Migration `20261215000014_chat_state.sql` adds these columns and indexes; it
+  creates no tables and keeps the existing policies and grants.
 
 ### build-requests — `build_requests`
 

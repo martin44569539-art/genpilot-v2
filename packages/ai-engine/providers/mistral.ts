@@ -1,8 +1,8 @@
-import { OpenAiCompatibleProvider, resolveProviderConfig } from "./openai-compatible.js";
-import type { AiProviderConfig } from "../core/types.js";
-import type { AiUsageLogger } from "../core/usage.js";
-import { MISTRAL_MODELS } from "../model-catalog/models.js";
-import { defaultModelFor } from "../model-catalog/catalog.js";
+import { OpenAiCompatibleProvider, resolveProviderConfig } from "./openai-compatible";
+import type { AiProviderConfig } from "../core/types";
+import type { AiUsageLogger } from "../core/usage";
+import { MISTRAL_MODELS } from "../model-catalog/models";
+import { defaultModelFor } from "../model-catalog/catalog";
 
 export const MISTRAL_BASE_URL = "https://api.mistral.ai/v1";
 

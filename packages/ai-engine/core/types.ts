@@ -1,3 +1,5 @@
+import type { AiError } from "./errors";
+
 /** Identifiers for the providers this engine can drive. */
 export type AiProviderId = "openrouter" | "groq" | "gemini" | "mistral";
 
@@ -46,6 +48,12 @@ export type AiCompletion = {
   createdAt: string;
   raw?: unknown;
 };
+
+/** Events of a streaming completion. Errors are values, not thrown. */
+export type AiStreamEvent =
+  | { type: "delta"; text: string }
+  | { type: "done"; completion: AiCompletion }
+  | { type: "error"; error: AiError };
 
 export type AiTask =
   "chat" | "code" | "summarize" | "classify" | "extract" | "reasoning" | "analysis" | "default";

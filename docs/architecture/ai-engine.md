@@ -31,3 +31,7 @@ logged or included in error messages.
 Callers use `AiProvider.complete()` or `runAiTask()`. Both return
 `AiResult`. Timeouts, output limits and provider errors are part of that
 result, not thrown.
+
+Phase 9 adds `AiProvider.stream()`. It reads Server-Sent Events with the
+standard `ReadableStream` API and yields `AiStreamEvent` values: `delta`, `done`
+and `error`. Streaming works without a hosting-specific API.

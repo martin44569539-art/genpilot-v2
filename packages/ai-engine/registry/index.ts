@@ -1,7 +1,7 @@
-import type { AiProvider } from "../core/provider.js";
-import type { AiProviderConfig, AiProviderId } from "../core/types.js";
-import { createProviders } from "../providers/index.js";
-import { loadAiCredentials } from "../core/credentials.js";
+import type { AiProvider } from "../core/provider";
+import type { AiProviderConfig, AiProviderId } from "../core/types";
+import { createProviders } from "../providers/index";
+import { loadAiCredentials } from "../core/credentials";
 
 export type AiProviderRegistryInput =
   readonly AiProvider[] | Partial<Record<AiProviderId, string | AiProviderConfig>>;

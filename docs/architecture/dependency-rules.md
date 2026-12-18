@@ -34,6 +34,7 @@ web  ->  security         security  ->  (nothing at runtime)
 web  ->  database         database  ->  (nothing at runtime)
 web  ->  project-manager  project-manager  ->  database, shared
 web  ->  multimodal       multimodal       ->  ai-engine, shared, types, config
+web  ->  chat             chat             ->  database, ai-engine, shared, types
 ```
 
 Services sit beside the app:
@@ -54,6 +55,7 @@ services/<name>  ->  shared, config, types
 | `database` -> anything                                                   | The data layer must run without a provider or a framework    |
 | `project-manager` -> anything except `database` and `shared`             | Use cases validate with shared helpers and call repositories |
 | `multimodal` -> anything except `ai-engine`, `shared`, `types`, `config` | Multimodal helpers build on the AI engine and shared helpers |
+| `chat` -> anything except `database`, `ai-engine`, `shared`, `types`     | Chat orchestrates stored messages with the AI engine only    |
 | `ui`, `shared`, `config` -> `security`                                   | Only the app applies a security rule                         |
 | `ui`, `shared`, `config`, `security`, `database` -> each other           | Only the app combines these rules                            |
 | `web` -> `services/*` by import                                          | The two run in different processes                           |

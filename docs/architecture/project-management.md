@@ -29,7 +29,7 @@ Each function validates input with `@genpilot/shared`, calls repositories from
 | `/biblioteca`            | `library/`                                | List, search and filter library resources by kind and status, upload files       |
 | `/biblioteca/[itemId]`   | `library/`                                | Edit or delete one library resource                                              |
 | `/espacio`               | `workspace/`                              | Workspace name and slug (owner only) and member list                             |
-| `/chat`                  | `chat/`                                   | Visual chat preview, moved from `/` when Inicio took the root                    |
+| `/chat`                  | `chat/`                                   | Persistent chat with streaming and modes (Phase 9); see [chat.md](./chat.md)     |
 
 `apps/web/src/lib/workspace.ts` loads the session, the request database client
 and the user's workspace with its role. Server components and server actions

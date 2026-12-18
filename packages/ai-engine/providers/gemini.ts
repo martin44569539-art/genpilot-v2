@@ -1,8 +1,8 @@
-import { OpenAiCompatibleProvider, resolveProviderConfig } from "./openai-compatible.js";
-import type { AiProviderConfig } from "../core/types.js";
-import type { AiUsageLogger } from "../core/usage.js";
-import { GEMINI_MODELS } from "../model-catalog/models.js";
-import { defaultModelFor } from "../model-catalog/catalog.js";
+import { OpenAiCompatibleProvider, resolveProviderConfig } from "./openai-compatible";
+import type { AiProviderConfig } from "../core/types";
+import type { AiUsageLogger } from "../core/usage";
+import { GEMINI_MODELS } from "../model-catalog/models";
+import { defaultModelFor } from "../model-catalog/catalog";
 
 export const GEMINI_BASE_URL = "https://generativelanguage.googleapis.com/v1beta/openai";
 

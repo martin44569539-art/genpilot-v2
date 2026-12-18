@@ -8,8 +8,9 @@ Phases 1 to 4 build the foundation: layout, rules, documentation, tests, CI and
 the visual system. Phase 5 adds authentication and authorization with Supabase
 Auth, used through `packages/security`. Phase 6 adds the database schema,
 row-level policies and the data layer through `packages/database` and
-`supabase/`. Do not add real chat screens, AI calls, the builder, agents or
-deploys until a later phase asks for them.
+`supabase/`. Phase 7 adds project management, Phase 8 adds `packages/ai-engine`
+and Phase 9 adds persistent chat through `packages/chat`. Do not add multimodal
+inputs, the builder, agents or deploys until a later phase asks for them.
 
 ## Layout
 
@@ -23,6 +24,10 @@ deploys until a later phase asks for them.
 - `packages/shared` — framework-free helpers and contracts.
 - `packages/config` — environment loading and shared tool config.
 - `packages/types` — shared TypeScript types.
+- `packages/ai-engine` — provider infrastructure, model catalogs, selection,
+  prompts, usage and streaming. No React, no database.
+- `packages/chat` — conversations, messages, context, modes, provider adapters
+  and streaming orchestration over `ai-engine` and `database`. No React.
 - `packages/multimodal` — multimodal input handling and helpers for AI tasks,
   built on `packages/ai-engine`. No provider calls, no database, no React.
 - `services` — future server-side services.
@@ -42,6 +47,7 @@ deploys until a later phase asks for them.
 | The dependency graph and its reasons | `docs/architecture/dependency-rules.md`  |
 | How data and errors move             | `docs/architecture/data-flow.md`         |
 | Routes, bodies, errors, versioning   | `docs/architecture/api-conventions.md`   |
+| Chat, streaming, modes and context   | `docs/architecture/chat.md`              |
 | Why a rule exists                    | `docs/architecture/decisions/`           |
 
 ## Rules
@@ -51,9 +57,11 @@ deploys until a later phase asks for them.
    `@genpilot/config`, `@genpilot/types`. Do not use relative paths that leave
    the current package or reach into `src/` or `dist/` of another package.
 3. Respect the dependency graph: `types` -> `shared` -> `config` -> `ui` ->
-   `web`, `security` -> `web`, `database` -> `web`, and `services/*` may import
-   `types`, `shared` and `config`. Never create a cycle. Only `web` may import
-   `security` and `database`.
+   `web`, `security` -> `web`, `database` -> `web`, `ai-engine` -> `web`,
+   `chat` -> `database`, `ai-engine`, `shared`, `types` -> `web`, and
+   `services/*` may import `types`, `shared` and `config`. Never create a cycle.
+   Only `web` may import `security`, `database`, `chat`, `ai-engine` and
+   `project-manager`.
 4. Export public code from `src/index.ts`. Keep everything else private.
 5. Keep TypeScript strict. Do not add `any`, `@ts-ignore` or non-null
    assertions to silence errors.
