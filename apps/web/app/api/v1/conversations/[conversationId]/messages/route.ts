@@ -41,6 +41,7 @@ export async function POST(request: Request, context: RouteContext): Promise<Res
     "provider",
     "model",
     "retryMessageId",
+    "attachments",
   ]);
   if (unknown) return errorResponse(400, "invalid_request", unknown);
 
@@ -57,6 +58,28 @@ export async function POST(request: Request, context: RouteContext): Promise<Res
       "Falta el mensaje o su identificador de solicitud.",
     );
   }
+
+  const rawAttachments = Array.isArray(body.attachments) ? body.attachments : [];
+  const attachments = rawAttachments
+    .map((item) => {
+      const record =
+        typeof item === "object" && item !== null && !Array.isArray(item)
+          ? (item as Record<string, unknown>)
+          : null;
+      if (!record) return null;
+      const name = typeof record.name === "string" ? record.name : "";
+      if (!name) return null;
+      const kind: "document" | "image" | "audio" =
+        record.kind === "image" ? "image" : record.kind === "audio" ? "audio" : "document";
+      return {
+        kind,
+        name,
+        mimeType: typeof record.mimeType === "string" ? record.mimeType : undefined,
+        text: typeof record.text === "string" ? record.text : undefined,
+        storagePath: typeof record.storagePath === "string" ? record.storagePath : undefined,
+      };
+    })
+    .filter((item): item is NonNullable<typeof item> => item !== null);
 
   const mode = parseMode(body.mode);
   const provider = parseProvider(body.provider);
@@ -125,6 +148,7 @@ export async function POST(request: Request, context: RouteContext): Promise<Res
             provider: provider ?? undefined,
             model: typeof body.model === "string" ? body.model : undefined,
             retryMessageId,
+            attachments,
             signal: abort.signal,
             onEvent,
           });

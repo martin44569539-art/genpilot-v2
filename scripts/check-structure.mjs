@@ -63,6 +63,8 @@ const requiredDirectories = [
   "packages/chat/messages",
   "packages/chat/context",
   "packages/chat/provider-adapters",
+  "packages/multimodal",
+  "packages/multimodal/src",
   "packages/shared",
   "packages/config",
   "packages/types",

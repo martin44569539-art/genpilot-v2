@@ -114,6 +114,15 @@ export function ChatWorkspace({
   const [selectedProvider, setSelectedProvider] = useState(initialSelection.provider);
   const [selectedModel, setSelectedModel] = useState(initialSelection.model);
   const [selectedMode, setSelectedMode] = useState(initialSelection.mode);
+  const [attachments, setAttachments] = useState<
+    {
+      kind: "document" | "image" | "audio";
+      name: string;
+      mimeType?: string;
+      text?: string;
+      storagePath?: string;
+    }[]
+  >([]);
 
   const abortRef = useRef<AbortController | null>(null);
   const creatingNewRef = useRef<Promise<ChatConversation | null> | null>(null);
@@ -250,6 +259,7 @@ export function ChatWorkspace({
       );
     } else {
       setDraft("");
+      setAttachments([]);
       setMessages((current) => [
         ...current,
         {
@@ -297,6 +307,7 @@ export function ChatWorkspace({
           provider: selectedProvider,
           model: selectedModel,
           ...(retryMessageId ? { retryMessageId } : {}),
+          attachments,
         }),
         signal: abort.signal,
       });
@@ -815,6 +826,8 @@ export function ChatWorkspace({
                 onSubmit={() => void send()}
                 onCancel={cancelStreaming}
                 streaming={streaming}
+                attachments={attachments}
+                onAttachmentsChange={setAttachments}
               />
             )}
             <p className="chat__disclaimer">

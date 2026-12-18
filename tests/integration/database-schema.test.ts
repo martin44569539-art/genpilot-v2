@@ -179,7 +179,7 @@ describe("schema on Postgres", () => {
     const buckets = await db.query<{ id: string; public: boolean }>(
       "select id, public from storage.buckets order by id",
     );
-    expect(buckets.map((bucket) => bucket.id)).toEqual(["artifacts", "library"]);
+    expect(buckets.map((bucket) => bucket.id)).toEqual(["artifacts", "attachments", "library"]);
     expect(buckets.every((bucket) => bucket.public === false)).toBe(true);
 
     await db.close();
