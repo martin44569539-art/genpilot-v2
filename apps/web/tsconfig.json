@@ -23,9 +23,17 @@
       "@genpilot/config": ["../../packages/config/src/index.ts"],
       "@genpilot/config/*": ["../../packages/config/src/*"],
       "@genpilot/types": ["../../packages/types/src/index.ts"],
-      "@genpilot/types/*": ["../../packages/types/src/*"]
+      "@genpilot/types/*": ["../../packages/types/src/*"],
+      "@genpilot/multimodal": ["../../packages/multimodal/src/index.ts"],
+      "@genpilot/multimodal/*": ["../../packages/multimodal/src/*"]
     }
   },
-  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],
+  "include": [
+    "next-env.d.ts",
+    "**/*.ts",
+    "**/*.tsx",
+    ".next/types/**/*.ts",
+    "../../packages/multimodal/src/pdf-parse.d.ts"
+  ],
   "exclude": ["node_modules", ".next"]
 }

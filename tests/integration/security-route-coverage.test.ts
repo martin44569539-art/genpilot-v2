@@ -52,6 +52,7 @@ describe("every app route is accounted for", () => {
     const protectedRoutes = routes.filter((route) => routeVisibility(route) === "protected");
     expect(protectedRoutes).toEqual([
       "/",
+      "/api/v1/attachments",
       "/api/v1/conversations",
       "/api/v1/conversations/[conversationId]",
       "/api/v1/conversations/[conversationId]/messages",

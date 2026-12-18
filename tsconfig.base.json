@@ -35,6 +35,8 @@
       "@genpilot/ai-engine/*": ["packages/ai-engine/src/*"],
       "@genpilot/chat": ["packages/chat/src/index.ts"],
       "@genpilot/chat/*": ["packages/chat/src/*"],
+      "@genpilot/multimodal": ["packages/multimodal/src/index.ts"],
+      "@genpilot/multimodal/*": ["packages/multimodal/src/*"],
       "@genpilot/shared": ["packages/shared/src/index.ts"],
       "@genpilot/shared/*": ["packages/shared/src/*"],
       "@genpilot/config": ["packages/config/src/index.ts"],
