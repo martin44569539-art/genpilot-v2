@@ -300,8 +300,10 @@ export function generateFiles(parsed: ParsedBuildInstruction): GeneratedFile[] {
 
   for (const page of requirements.pages) {
     const routePath = page.route === "" ? "app/page.tsx" : `app/${page.route}/page.tsx`;
+    const depth = page.route === "" ? 1 : page.route.split("/").filter(Boolean).length + 1;
+    const relativePrefix = Array.from({ length: depth }, () => "..").join("/");
     const sectionImports = page.sections
-      .map((section) => `import { ${section} } from "../components/${section}";`)
+      .map((section) => `import { ${section} } from "${relativePrefix}/components/${section}";`)
       .join("\n");
     const sectionTags = page.sections.map((section) => `      <${section} />`).join("\n");
     files.push({
