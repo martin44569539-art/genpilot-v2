@@ -6,6 +6,7 @@ export {
   type BuildPlan,
   type BuildPlanStep,
   type BuildRequestInput,
+  type GeneratedFile,
   type BuildResult,
   type ParsedBuildInstruction,
   type ToolDefinition,

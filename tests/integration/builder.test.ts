@@ -78,5 +78,9 @@ describe("builder", () => {
     const tools = await listAgentTools(db.client, result.data.agent.id);
     expect(tools.ok).toBe(true);
     if (tools.ok) expect(tools.data.length).toBe(result.data.tools.length);
+
+    expect(result.data.generatedFiles.length).toBeGreaterThan(0);
+    expect(result.data.generatedFiles.some((file) => file.path === "app/page.tsx")).toBe(true);
+    expect(result.data.generatedFiles.some((file) => file.kind === "component")).toBe(true);
   });
 });

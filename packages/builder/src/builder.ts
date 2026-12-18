@@ -1,6 +1,7 @@
 import {
   createAgent,
   createAgentTool,
+  createArtifact,
   createBuildRequest,
   updateBuildRequestStatus,
   type Agent,
@@ -234,11 +235,79 @@ export function planBuild(parsed: ParsedBuildInstruction): BuildPlan {
   };
 }
 
+export function generateFiles(parsed: ParsedBuildInstruction): GeneratedFile[] {
+  const name = parsed.name;
+  const files: GeneratedFile[] = [];
+
+  files.push({
+    path: "app/layout.tsx",
+    kind: "layout",
+    content: `import type { Metadata } from "next";\n\nexport const metadata: Metadata = { title: "${name}", description: "Generado por GenPilot" };\n\nexport default function RootLayout({ children }: { children: React.ReactNode }) {\n  return (\n    <html lang="es">\n      <body>{children}</body>\n    </html>\n  );\n}\n`,
+  });
+
+  files.push({
+    path: "app/page.tsx",
+    kind: "page",
+    content: `import { Hero } from "../components/Hero";\n\nexport default function Home() {\n  return (\n    <main>\n      <Hero title="${name}" />\n    </main>\n  );\n}\n`,
+  });
+
+  files.push({
+    path: "components/Hero.tsx",
+    kind: "component",
+    content: `export function Hero({ title }: { title: string }) {\n  return (\n    <section className="hero">\n      <h1>{title}</h1>\n      <p>Bienvenido a ${name}.</p>\n    </section>\n  );\n}\n`,
+  });
+
+  if (parsed.features.includes("auth")) {
+    files.push({
+      path: "app/login/page.tsx",
+      kind: "page",
+      content: `export default function LoginPage() {\n  return (\n    <main>\n      <h1>Iniciar sesión</h1>\n      <form>\n        <input type="email" placeholder="Email" />\n        <input type="password" placeholder="Contraseña" />\n        <button type="submit">Entrar</button>\n      </form>\n    </main>\n  );\n}\n`,
+    });
+  }
+
+  if (parsed.kind === "store") {
+    files.push({
+      path: "app/products/page.tsx",
+      kind: "page",
+      content: `export default function ProductsPage() {\n  return (\n    <main>\n      <h1>Productos</h1>\n      <p>Catálogo de ${name}.</p>\n    </main>\n  );\n}\n`,
+    });
+    files.push({
+      path: "components/ProductCard.tsx",
+      kind: "component",
+      content: `export function ProductCard({ name, price }: { name: string; price: number }) {\n  return (\n    <article className="product-card">\n      <h2>{name}</h2>\n      <span>{price}</span>\n    </article>\n  );\n}\n`,
+    });
+  }
+
+  files.push({
+    path: "package.json",
+    kind: "config",
+    content: JSON.stringify(
+      {
+        name: name.toLowerCase().replace(/\s+/g, "-"),
+        version: "0.1.0",
+        private: true,
+        scripts: { dev: "next dev", build: "next build", start: "next start" },
+        dependencies: { next: "^15.0.0", react: "^19.0.0", "react-dom": "^19.0.0" },
+      },
+      null,
+      2,
+    ),
+  });
+
+  return files;
+}
+
 export type BuildRequestInput = {
   projectId: string;
   prompt: string;
   requestedBy: string;
   conversationId?: string;
+};
+
+export type GeneratedFile = {
+  path: string;
+  content: string;
+  kind: "page" | "component" | "layout" | "config";
 };
 
 export type BuildResult = {
@@ -247,6 +316,7 @@ export type BuildResult = {
   tools: string[];
   buildRequestId: string;
   plan: BuildPlan;
+  generatedFiles: GeneratedFile[];
 };
 
 export async function executeBuild(
@@ -262,6 +332,7 @@ export async function executeBuild(
 
   const parsed = parseBuildInstruction(input.prompt);
   const plan = planBuild(parsed);
+  const generatedFiles = generateFiles(parsed);
 
   const buildRequest = await createBuildRequest(client, {
     projectId: input.projectId,
@@ -311,6 +382,19 @@ export async function executeBuild(
     if (tool.ok) toolKeys.push(toolKey);
   }
 
+  for (const file of generatedFiles) {
+    await createArtifact(client, {
+      applicationId: createdApp.data.id,
+      buildRequestId: buildRequest.data.id,
+      kind: "file",
+      name: file.path,
+      storagePath: `generated/${createdApp.data.id}/${file.path}`,
+      mimeType: file.path.endsWith(".json") ? "application/json" : "text/plain",
+      sizeBytes: file.content.length,
+      createdBy: input.requestedBy,
+    });
+  }
+
   await updateBuildRequestStatus(client, buildRequest.data.id, "succeeded");
 
   return {
@@ -325,6 +409,7 @@ export async function executeBuild(
       tools: toolKeys,
       buildRequestId: buildRequest.data.id,
       plan,
+      generatedFiles,
     },
   };
 }
