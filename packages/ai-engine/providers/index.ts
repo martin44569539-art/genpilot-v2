@@ -1,10 +1,10 @@
-import { createGeminiProvider, GeminiProvider } from "./gemini.js";
-import { createGroqProvider, GroqProvider } from "./groq.js";
-import { createMistralProvider, MistralProvider } from "./mistral.js";
-import { createOpenRouterProvider, OpenRouterProvider } from "./openrouter.js";
-import type { AiProvider } from "../core/provider.js";
-import type { AiProviderConfig, AiProviderId } from "../core/types.js";
-import { AI_PROVIDER_IDS } from "../core/types.js";
+import { createGeminiProvider, GeminiProvider } from "./gemini";
+import { createGroqProvider, GroqProvider } from "./groq";
+import { createMistralProvider, MistralProvider } from "./mistral";
+import { createOpenRouterProvider, OpenRouterProvider } from "./openrouter";
+import type { AiProvider } from "../core/provider";
+import type { AiProviderConfig, AiProviderId } from "../core/types";
+import { AI_PROVIDER_IDS } from "../core/types";
 
 export {
   createGeminiProvider,

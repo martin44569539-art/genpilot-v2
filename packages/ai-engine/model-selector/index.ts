@@ -1,6 +1,6 @@
-import type { AiModelSelection, AiProviderId, AiTask } from "../core/types.js";
-import { AI_PROVIDER_IDS } from "../core/types.js";
-import { defaultModelFor } from "../model-catalog/catalog.js";
+import type { AiModelSelection, AiProviderId, AiTask } from "../core/types";
+import { AI_PROVIDER_IDS } from "../core/types";
+import { defaultModelFor } from "../model-catalog/catalog";
 
 export const FUNCTION_MODEL_DEFAULTS: Readonly<
   Record<AiTask, Readonly<Partial<Record<AiProviderId, string>>>>

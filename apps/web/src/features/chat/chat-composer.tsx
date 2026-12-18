@@ -8,12 +8,23 @@ export type ChatComposerProps = {
   value: string;
   onChange: (value: string) => void;
   onSubmit: () => void;
+  onCancel?: () => void;
+  streaming?: boolean;
   disabled?: boolean;
+  placeholder?: string;
 };
 
 /** Input for the conversation. Enter sends, Shift+Enter adds a line. */
-export function ChatComposer({ value, onChange, onSubmit, disabled = false }: ChatComposerProps) {
-  const canSend = value.trim().length > 0 && !disabled;
+export function ChatComposer({
+  value,
+  onChange,
+  onSubmit,
+  onCancel,
+  streaming = false,
+  disabled = false,
+  placeholder = "Escribe un mensaje…",
+}: ChatComposerProps) {
+  const canSend = value.trim().length > 0 && !disabled && !streaming;
 
   function handleKeyDown(event: KeyboardEvent<HTMLTextAreaElement>) {
     if (event.key === "Enter" && !event.shiftKey) {
@@ -37,16 +48,22 @@ export function ChatComposer({ value, onChange, onSubmit, disabled = false }: Ch
         id="composer-input"
         className="composer__input"
         rows={1}
-        placeholder="Escribe un mensaje. Enter envía, Shift+Enter agrega una línea."
+        placeholder={placeholder}
         value={value}
         disabled={disabled}
         onChange={(event) => onChange(event.target.value)}
         onKeyDown={handleKeyDown}
       />
-      <Button type="submit" disabled={!canSend} aria-label="Enviar mensaje" loading={disabled}>
-        <SendIcon />
-        <span className="gp-visually-hidden">Enviar</span>
-      </Button>
+      {streaming && onCancel ? (
+        <Button type="button" variant="secondary" onClick={onCancel}>
+          Detener
+        </Button>
+      ) : (
+        <Button type="submit" disabled={!canSend} aria-label="Enviar mensaje">
+          <SendIcon />
+          <span className="gp-visually-hidden">Enviar</span>
+        </Button>
+      )}
     </form>
   );
 }

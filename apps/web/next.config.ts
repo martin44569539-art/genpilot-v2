@@ -80,6 +80,8 @@ const nextConfig: NextConfig = {
     "@genpilot/security",
     "@genpilot/database",
     "@genpilot/project-manager",
+    "@genpilot/ai-engine",
+    "@genpilot/chat",
   ],
 };
 

@@ -5,15 +5,15 @@ import type {
   AiModelSelection,
   AiProviderId,
   AiTask,
-} from "../core/types.js";
-import type { AiResult } from "../core/result.js";
-import { aiError } from "../core/errors.js";
-import { AiUsageLogger } from "../core/usage.js";
-import { AiProviderRegistry } from "../registry/index.js";
-import { selectModel } from "../model-selector/index.js";
-import { getPrompt, renderPrompt } from "../prompts/index.js";
-import type { PromptVariable } from "../prompts/index.js";
-import type { AiPreferencesStore } from "../preferences/index.js";
+} from "../core/types";
+import type { AiResult } from "../core/result";
+import { aiError } from "../core/errors";
+import { AiUsageLogger } from "../core/usage";
+import { AiProviderRegistry } from "../registry/index";
+import { selectModel } from "../model-selector/index";
+import { getPrompt, renderPrompt } from "../prompts/index";
+import type { PromptVariable } from "../prompts/index";
+import type { AiPreferencesStore } from "../preferences/index";
 
 export type AiTaskInput = {
   task?: AiTask;

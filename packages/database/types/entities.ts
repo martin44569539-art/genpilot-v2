@@ -22,6 +22,10 @@ export type LibraryItemStatus = "draft" | "published" | "archived";
 
 export type MessageRole = "user" | "assistant" | "system" | "tool";
 
+export type ConversationStatus = "active" | "archived";
+
+export type MessageStatus = "pending" | "streaming" | "completed" | "error" | "cancelled";
+
 export type BuildRequestStatus = "queued" | "running" | "succeeded" | "failed" | "cancelled";
 
 export type ArtifactKind = "file" | "archive" | "diff" | "screenshot" | "log";
@@ -122,6 +126,8 @@ export type Conversation = {
   projectId: string | null;
   applicationId: string | null;
   title: string;
+  status: ConversationStatus;
+  archivedAt: string | null;
   createdBy: string;
   createdAt: string;
   updatedAt: string;
@@ -132,6 +138,10 @@ export type Message = {
   conversationId: string;
   role: MessageRole;
   content: string;
+  status: MessageStatus;
+  requestId: string | null;
+  errorCode: string | null;
+  editedAt: string | null;
   metadata: JsonObject;
   createdBy: string | null;
   createdAt: string;

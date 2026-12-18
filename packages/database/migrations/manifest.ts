@@ -106,4 +106,11 @@ export const MIGRATIONS: readonly Migration[] = [
     tables: [],
     summary: "Private storage buckets and their workspace policies.",
   },
+  {
+    id: "0014",
+    domain: "conversations",
+    file: "20261215000014_chat_state.sql",
+    tables: [],
+    summary: "Archive state on conversations and processing state on messages.",
+  },
 ];

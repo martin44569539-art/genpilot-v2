@@ -15,6 +15,7 @@ here and the code disagree, the code is wrong.
 | `security`        | `packages/security`        | Authentication service, authorization, session and route rules, permissions, auth validation, secret rules, audit | Provider calls, `next/*`, React, database access, environment reads        |
 | `database`        | `packages/database`        | Data port, repositories, schema and policy catalogs, domain types, storage path rules                             | Provider calls, `next/*`, React, environment reads, direct SQL in app code |
 | `project-manager` | `packages/project-manager` | Project, application and workspace use cases over `DatabaseClient`                                                | Provider calls, `next/*`, React, environment reads, direct SQL             |
+| `chat`            | `packages/chat`            | Conversations, messages, context, modes, provider adapters and streaming orchestration                            | Provider HTTP details, direct SQL, `next/*`, React, environment reads      |
 | `multimodal`      | `packages/multimodal`      | Multimodal input validation, shaping and helpers over the AI engine                                               | Provider HTTP calls, database access, `next/*`, React, environment reads   |
 | `types`           | `packages/types`           | Domain types, enums, branded ids, type-only helpers                                                               | Runtime code of any kind, imports of other packages                        |
 | `services/*`      | `services/<name>`          | Jobs and processes that must not run inside a web request: queues, workers, scheduled work                        | Rendering, importing the app, importing another service                    |
@@ -33,6 +34,7 @@ Read this table as "row may import column". A blank cell is forbidden.
 | `security`        |         |          |          |      | —          |            |       |                       |
 | `database`        |         |          |          |      |            | —          |       |                       |
 | `project-manager` |         | yes      |          |      |            | yes        |       |                       |
+| `chat`            | yes     | yes      |          |      |            | yes        |       |                       |
 | `web`             | yes     | yes      | yes      | yes  | yes        | yes        | —     | no import (HTTP only) |
 | `services/*`      | yes     | yes      | yes      |      |            |            |       | no other service      |
 
@@ -48,6 +50,8 @@ Rules that the table does not show:
 - `types` has no runtime code, so it must not import a value at runtime.
 - The app calls a service over HTTP with a contract from `packages/shared`. It
   never imports service code.
+- `chat` builds on `ai-engine` and `database`; it does not call provider HTTP
+  or SQL directly.
 
 ## Cycles
 
@@ -59,6 +63,7 @@ types <- config <- web
 security <- web
 database <- web
 project-manager -> database, shared <- web
+chat -> database, ai-engine, shared, types <- web
 types <- shared <- services/*
 types <- config <- services/*
 ```

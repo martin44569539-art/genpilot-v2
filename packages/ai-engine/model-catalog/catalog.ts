@@ -1,5 +1,5 @@
-import type { AiModel, AiProviderId } from "../core/types.js";
-import { AI_MODELS, MODELS_BY_PROVIDER } from "./models.js";
+import type { AiModel, AiProviderId } from "../core/types";
+import { AI_MODELS, MODELS_BY_PROVIDER } from "./models";
 
 export function listModels(provider?: AiProviderId): readonly AiModel[] {
   if (provider) return MODELS_BY_PROVIDER[provider] ?? [];

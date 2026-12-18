@@ -1,4 +1,4 @@
-import type { AiError } from "./errors.js";
+import type { AiError } from "./errors";
 
 export type AiResult<T> = { ok: true; data: T } | { ok: false; error: AiError };
 

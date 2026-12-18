@@ -1,4 +1,4 @@
-import type { AiModel, AiProviderId } from "../core/types.js";
+import type { AiModel, AiProviderId } from "../core/types";
 
 export const OPENROUTER_MODELS: readonly AiModel[] = [
   {

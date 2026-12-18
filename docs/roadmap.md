@@ -140,8 +140,35 @@ Condition met: one shared infrastructure serves every AI provider, and only
 Out of scope in this phase: AI calls in product screens, agents, the builder
 and deploys.
 
+## Phase 9 — Chat and conversations (done)
+
+- [x] `packages/chat` with `chat`, `conversations`, `messages`, `context` and
+      `provider-adapters`
+- [x] Persistent conversations: create, load, continue, rename, archive,
+      restore, delete and link to projects and applications
+- [x] Messages with user/assistant rows, status, request ids, dedupe, edits,
+      cancellation and recovery after an interruption
+- [x] Streaming with `ReadableStream`, `Request`, `Response` and
+      `AbortController`; no Vercel-only API
+- [x] Provider and model switch keeping history; typed provider errors and
+      retry in place
+- [x] Thinking, Coding and Creative modes with their own instructions
+- [x] Bounded context with project/application information and a placeholder
+      for Phase 10 attachments
+- [x] Unified responsive chat UI with history, selectors, streaming states,
+      errors, retry and mobile drawer
+- [x] Migration `20261215000014_chat_state.sql`; existing tables and policies
+      reused
+
+Condition met: a conversation can be recovered and continued without losing
+its context, even after changing provider or model.
+
+Out of scope in this phase: multimodal attachments (Phase 10), the builder,
+agents and deploys.
+
 ## Next phases (planned, not started)
 
-1. The project builder.
-2. AI generation and agent execution.
-3. Deployment targets and observability.
+1. Phase 10 — multimodal inputs: documents, images and voice.
+2. The project builder.
+3. AI generation and agent execution.
+4. Deployment targets and observability.

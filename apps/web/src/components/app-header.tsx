@@ -49,7 +49,7 @@ export function AppHeader({ navId, onOpenNav, user }: AppHeaderProps) {
           </IconButton>
         </span>
         <h1 className="header__title">{title}</h1>
-        <Badge tone="accent">Fase 7</Badge>
+        <Badge tone="accent">Fase 9</Badge>
       </div>
       <div className="header__right">
         <span className="header__user" title={user.email}>

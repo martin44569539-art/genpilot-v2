@@ -20,6 +20,7 @@ export default defineConfig({
       "@genpilot/database": entry("./packages/database/src/index.ts"),
       "@genpilot/project-manager": entry("./packages/project-manager/src/index.ts"),
       "@genpilot/ai-engine": entry("./packages/ai-engine/src/index.ts"),
+      "@genpilot/chat": entry("./packages/chat/src/index.ts"),
       "@genpilot/shared": entry("./packages/shared/src/index.ts"),
       "@genpilot/config": entry("./packages/config/src/index.ts"),
       "@genpilot/types": entry("./packages/types/src/index.ts"),
