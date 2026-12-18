@@ -264,6 +264,13 @@ export async function runChatTurn(input: RunChatTurnInput): Promise<ChatResult<C
         mode,
         provider: selection.provider,
         model: selection.model,
+        attachments: (input.attachments ?? []).map((attachment) => ({
+          kind: attachment.kind,
+          name: attachment.name,
+          mimeType: attachment.mimeType ?? null,
+          text: attachment.text ?? null,
+          storagePath: attachment.storagePath ?? null,
+        })),
       },
     });
     if (!begun.ok) return begun;
@@ -308,6 +315,35 @@ export async function runChatTurn(input: RunChatTurnInput): Promise<ChatResult<C
     emit({ type: "assistant-start", message: assistantMessage });
   }
 
+  const storedAttachments = Array.isArray(userMessage.metadata?.attachments)
+    ? (userMessage.metadata.attachments as unknown[])
+    : [];
+  const resolvedAttachments =
+    input.attachments && input.attachments.length > 0
+      ? input.attachments
+      : (storedAttachments
+          .map((item): ContextAttachment | null => {
+            const record =
+              typeof item === "object" && item !== null && !Array.isArray(item)
+                ? (item as Record<string, unknown>)
+                : null;
+            if (!record) return null;
+            const name = typeof record.name === "string" ? record.name : "";
+            if (!name) return null;
+            const kind: ContextAttachment["kind"] =
+              record.kind === "image" ? "image" : record.kind === "audio" ? "audio" : "document";
+            return {
+              kind,
+              name,
+              mimeType: typeof record.mimeType === "string" ? record.mimeType : undefined,
+              text: typeof record.text === "string" ? record.text : undefined,
+              storagePath: typeof record.storagePath === "string" ? record.storagePath : undefined,
+            };
+          })
+          .filter(
+            (item): item is ContextAttachment => item !== null,
+          ) as readonly ContextAttachment[]);
+
   const links = await loadContextLinks(input.client, conversation);
   const context = buildChatContext({
     conversation,
@@ -316,7 +352,7 @@ export async function runChatTurn(input: RunChatTurnInput): Promise<ChatResult<C
     applications: links.applications,
     messages: history.filter((message) => message.id !== assistantMessage.id),
     mode,
-    attachments: input.attachments,
+    attachments: resolvedAttachments,
     charBudget: input.charBudget,
   });
 
