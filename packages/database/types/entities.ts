@@ -251,3 +251,54 @@ export type AuditEvent = {
   metadata: JsonObject;
   createdAt: string;
 };
+
+export type ApplicationVersion = {
+  id: string;
+  applicationId: string;
+  versionNumber: number;
+  label: string;
+  changeNote: string;
+  snapshot: JsonObject;
+  isPublished: boolean;
+  publishedAt: string | null;
+  createdBy: string;
+  createdAt: string;
+};
+
+export type ArtifactVersion = {
+  id: string;
+  artifactId: string;
+  versionNumber: number;
+  storagePath: string;
+  sizeBytes: number;
+  checksum: string | null;
+  changeNote: string;
+  createdBy: string | null;
+  createdAt: string;
+};
+
+export type KnowledgeSourceKind = "document" | "product" | "faq" | "instruction" | "link";
+
+export type KnowledgeSourceStatus = "pending" | "processed" | "failed";
+
+export type KnowledgeSource = {
+  id: string;
+  agentId: string;
+  kind: KnowledgeSourceKind;
+  title: string;
+  content: JsonObject;
+  status: KnowledgeSourceStatus;
+  errorMessage: string | null;
+  createdBy: string;
+  createdAt: string;
+  updatedAt: string;
+};
+
+export type KnowledgeChunk = {
+  id: string;
+  sourceId: string;
+  chunkIndex: number;
+  content: string;
+  metadata: JsonObject;
+  createdAt: string;
+};

@@ -51,11 +51,13 @@ const allowedEdges = {
     "pkg:ai-engine",
     "pkg:chat",
     "pkg:multimodal",
+    "pkg:knowledge",
   ],
   "pkg:project-manager": ["pkg:database", "pkg:shared"],
   "pkg:ai-engine": ["pkg:config", "pkg:shared", "pkg:types", "pkg:security"],
   "pkg:chat": ["pkg:database", "pkg:ai-engine", "pkg:shared", "pkg:types"],
   "pkg:multimodal": ["pkg:ai-engine", "pkg:shared", "pkg:types", "pkg:config"],
+  "pkg:knowledge": ["pkg:database", "pkg:shared", "pkg:types"],
   "pkg:builder": [
     "pkg:database",
     "pkg:project-manager",

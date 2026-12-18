@@ -120,4 +120,11 @@ export const MIGRATIONS: readonly Migration[] = [
     tables: ["agents", "agent_tools"],
     summary: "AI agents owned by an application and their authorized tools.",
   },
+  {
+    id: "0016",
+    domain: "versions",
+    file: "20261215000016_files_knowledge_versions.sql",
+    tables: ["application_versions", "artifact_versions", "knowledge_sources", "knowledge_chunks"],
+    summary: "Application and artifact versions plus per-agent knowledge sources and chunks.",
+  },
 ];
