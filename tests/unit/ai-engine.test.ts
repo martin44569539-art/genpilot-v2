@@ -65,7 +65,7 @@ const PROVIDER_CASES: ReadonlyArray<{
     create: (input) => createGroqProvider(input),
     createWithLogger: (apiKey, logger) => createGroqProvider({ apiKey }, { usageLogger: logger }),
     expectedBaseUrl: "https://api.groq.com/openai/v1",
-    expectedDefaultModel: "llama-3.3-70b-versatile",
+    expectedDefaultModel: "openai/gpt-oss-120b",
   },
   {
     id: "gemini",
@@ -251,6 +251,9 @@ describe("ai-engine", () => {
   });
 
   it("reports provider status through the registry", () => {
+    for (const providerId of AI_PROVIDER_IDS) {
+      for (const envName of AI_API_KEY_ENV_NAMES[providerId]) vi.stubEnv(envName, "");
+    }
     const registry = createProviderRegistry({ groq: "test-key" });
     expect(registry.configured().map((provider) => provider.id)).toContain("groq");
     expect(registry.unconfigured().length).toBeGreaterThan(0);

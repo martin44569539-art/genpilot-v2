@@ -108,6 +108,7 @@ export function ChatWorkspace({
   const [streaming, setStreaming] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [historyOpen, setHistoryOpen] = useState(false);
+  const [creatingNew, setCreatingNew] = useState(false);
   const [renamingId, setRenamingId] = useState<string | null>(null);
   const [renameValue, setRenameValue] = useState("");
   const [selectedProvider, setSelectedProvider] = useState(initialSelection.provider);
@@ -115,6 +116,7 @@ export function ChatWorkspace({
   const [selectedMode, setSelectedMode] = useState(initialSelection.mode);
 
   const abortRef = useRef<AbortController | null>(null);
+  const creatingNewRef = useRef<Promise<ChatConversation | null> | null>(null);
   const endRef = useRef<HTMLDivElement>(null);
 
   const activeConversation =
@@ -184,28 +186,39 @@ export function ChatWorkspace({
     await refreshConversation(conversationId);
   }
 
-  async function createNewConversation(): Promise<ChatConversation | null> {
-    const result = await apiJson<unknown>("/api/v1/conversations", {
-      method: "POST",
-      body: JSON.stringify({ title: "Nueva conversación" }),
-    });
-    if (!result.ok) {
-      setError(result.error);
-      return null;
-    }
-    const conversation = toChatConversation(result.data);
-    if (!conversation) {
-      setError("No se pudo crear la conversación.");
-      return null;
-    }
-    upsertConversation(conversation);
-    setActiveId(conversation.id);
-    setMessages([]);
-    setError(null);
-    setDraft("");
-    setHistoryOpen(false);
-    window.history.replaceState(null, "", `/chat?c=${conversation.id}`);
-    return conversation;
+  function createNewConversation(): Promise<ChatConversation | null> {
+    if (creatingNewRef.current) return creatingNewRef.current;
+    setCreatingNew(true);
+    const task = (async (): Promise<ChatConversation | null> => {
+      try {
+        const result = await apiJson<unknown>("/api/v1/conversations", {
+          method: "POST",
+          body: JSON.stringify({ title: "Nueva conversación" }),
+        });
+        if (!result.ok) {
+          setError(result.error);
+          return null;
+        }
+        const conversation = toChatConversation(result.data);
+        if (!conversation) {
+          setError("No se pudo crear la conversación.");
+          return null;
+        }
+        upsertConversation(conversation);
+        setActiveId(conversation.id);
+        setMessages([]);
+        setError(null);
+        setDraft("");
+        setHistoryOpen(false);
+        window.history.replaceState(null, "", `/chat?c=${conversation.id}`);
+        return conversation;
+      } finally {
+        creatingNewRef.current = null;
+        setCreatingNew(false);
+      }
+    })();
+    creatingNewRef.current = task;
+    return task;
   }
 
   async function send(rawContent?: string, retryMessageId?: string): Promise<void> {
@@ -213,8 +226,9 @@ export function ChatWorkspace({
     const content = (rawContent ?? draft).trim();
     if (!retryMessageId && content.length === 0) return;
 
-    let conversation = activeConversation;
-    if (!conversation) conversation = await createNewConversation();
+    const pendingCreation = creatingNewRef.current;
+    let conversation = pendingCreation ? await pendingCreation : activeConversation;
+    if (!pendingCreation && !conversation) conversation = await createNewConversation();
     if (!conversation) return;
     if (conversation.status === "archived") {
       setError("Restaura la conversación antes de continuar.");
@@ -509,7 +523,13 @@ export function ChatWorkspace({
       >
         <div className="chat-history__top">
           <p className="chat-history__title">Conversaciones</p>
-          <Button type="button" size="sm" onClick={() => void createNewConversation()}>
+          <Button
+            type="button"
+            size="sm"
+            loading={creatingNew}
+            disabled={creatingNew}
+            onClick={() => void createNewConversation()}
+          >
             <PlusIcon />
             Nueva
           </Button>

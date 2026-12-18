@@ -31,28 +31,28 @@ export const OPENROUTER_MODELS: readonly AiModel[] = [
 
 export const GROQ_MODELS: readonly AiModel[] = [
   {
-    id: "llama-3.3-70b-versatile",
+    id: "openai/gpt-oss-120b",
     provider: "groq",
-    displayName: "Llama 3.3 70B Versatile",
+    displayName: "GPT-OSS 120B",
     contextWindow: 131072,
-    maxOutputTokens: 32768,
-    capabilities: ["chat", "code", "summarize", "analysis"],
+    maxOutputTokens: 65536,
+    capabilities: ["chat", "code", "reasoning", "analysis"],
   },
   {
-    id: "llama-3.1-8b-instant",
+    id: "openai/gpt-oss-20b",
     provider: "groq",
-    displayName: "Llama 3.1 8B Instant",
+    displayName: "GPT-OSS 20B",
     contextWindow: 131072,
-    maxOutputTokens: 8192,
-    capabilities: ["chat", "classify", "extract"],
+    maxOutputTokens: 65536,
+    capabilities: ["chat", "code", "summarize", "classify", "extract"],
   },
   {
-    id: "mixtral-8x7b-32768",
+    id: "qwen/qwen3.8-27b",
     provider: "groq",
-    displayName: "Mixtral 8x7B",
-    contextWindow: 32768,
-    maxOutputTokens: 4096,
-    capabilities: ["chat", "code"],
+    displayName: "Qwen3.8 27B",
+    contextWindow: 131072,
+    maxOutputTokens: 16384,
+    capabilities: ["chat", "code", "reasoning", "analysis"],
   },
 ];
 
