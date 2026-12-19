@@ -274,3 +274,16 @@ Probar OpenNext en una rama aislada y sólo en staging, fijando versiones compat
 - Se debe volver a ejecutar el workflow y comprobar todos los pasos desde instalación frozen hasta build antes de dar por estabilizado el pipeline.
 - La consulta de Workers sigue devolviendo cero scripts y la de KV devuelve un namespace `genpilot-staging`. El KV no está vinculado a ningún Worker.
 - No se ejecutó despliegue ni curl de staging. Gate A sigue bloqueado por falta del checklist autoritativo; Gate B no iniciado. No se modificó producción, Vercel ni DNS.
+
+
+## CI corregido — ejecución #7 — 2026-12-19
+
+- Run GitHub Actions: `50548239313` (evento push, commit `765ecaf3001c199afb71b734f8a370d29f7168db`).
+- Resultado del job `build`: `SUCCESS`.
+- Pasos completados correctamente: checkout, pnpm 9.15.4, Node 22, resolución de lockfile, instalación frozen, Prettier, typecheck, tests, OpenNext Cloudflare build y subida de artefacto.
+- Artefacto: `genpilot-cloudflare-staging-build-50548239313`, tamaño 64,650 bytes, SHA-256 `8e173cbaa623ee0926d70ab1923b09ca6f07a4ff8ab00892c785181c1641a161`, disponible hasta 2027-01-02.
+- Cloudflare continúa mostrando cero Workers y un namespace KV `genpilot-staging`.
+- La compilación usa valores placeholder para las variables públicas de Supabase; esto acredita compilación, no conexión ni autenticación runtime.
+- No se ejecutó despliegue, no existe todavía URL workers.dev verificada y no se han probado login, Server Actions, SSE, adjuntos ni rollback.
+- Gate A continúa sin poder ejecutarse por ausencia del checklist autoritativo y del endpoint de staging; Gate B pendiente.
+- Sin cambios en producción, Vercel ni DNS.
