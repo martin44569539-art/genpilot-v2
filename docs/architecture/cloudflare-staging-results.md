@@ -61,3 +61,38 @@ Fecha: 2026-12-19. Responsable: GenPilot engineering agent.
 ### Decisión de seguridad
 
 No es correcto "arreglar" INV-01 e INV-02 agregando un `wrangler.jsonc` o un paquete de despliegue con valores inventados. El pedido original condiciona cambios de código a que el checklist real los exija y exige ejecutar Gate A secuencialmente. El checklist sigue ausente (BLOCKER-PRE-01), por lo que ambos cambios permanecen bloqueados hasta recuperar esa especificación.
+
+
+## Actualización de inventario externo — 2026-12-19
+
+### Cloudflare (conexiones verificadas)
+
+- La conexión administrativa `genpilot-cloudflare-admin` figura ACTIVE y permite listar la cuenta Cloudflare `8ead3c15ad1a19b33ff927c6c637d850`.
+- La consulta de zonas con esa conexión devolvió HTTP 403, error Cloudflare 9109: `Invalid access token`. Por lo tanto, no se pudo verificar ninguna zona ni dominio disponible con esa conexión.
+- La conexión API-key separada `genpilot-cloudflare` pudo listar zonas correctamente, pero devolvió `total_count: 0`.
+- La misma conexión devolvió `result: []` al listar Workers para la cuenta identificada; no hay Workers visibles en esa cuenta.
+- El namespace KV `genpilot-staging` fue creado y luego verificado mediante listado: existe exactamente un namespace con ese título. Aún no está vinculado a un Worker.
+- No se creó token adicional, zona, DNS, Worker, ruta ni custom domain. No se modificó DNS de producción.
+
+### Supabase staging
+
+- Proyecto existente `genpilot-staging`, ref `mqvcbbmgeuzyyzldqqkf`, estado `ACTIVE_HEALTHY`, región São Paulo.
+- No se creó un proyecto duplicado.
+- La activación de leaked-password protection devolvió HTTP 402 `entitlement_required`; Supabase indica que esa función requiere plan Pro o superior. No se cambió la configuración de Auth.
+- El usuario de prueba no se creó: falta un correo de prueba confirmado. El registro público permanece deshabilitado.
+
+### Estado de Gates
+
+- Gate A: BLOQUEADO en A-00 porque el checklist autoritativo sigue ausente. No se ejecutó ningún curl de aceptación.
+- Gate B: BLOQUEADO. No hay zona/dominio verificable, Worker ni URL de staging; tampoco se desplegó `genpilot-web-staging`.
+- `pnpm check`: NO EJECUTADO; no se dispone de checkout/terminal de ejecución en esta sesión.
+- Producción: SIN CAMBIOS. No se realizó corte ni despliegue productivo.
+
+### Datos pendientes para continuar
+
+1. Dominio propio que el operador autoriza usar para staging (no se debe inferir ni inventar).
+2. Corregir/autorizar el acceso Cloudflare que permita consultar zonas y gestionar Workers en la cuenta correcta.
+3. Restaurar el checklist autoritativo en `docs/architecture/cloudflare-staging-checklist.md` antes de Gate A.
+4. Correo de prueba confirmado para crear/invitar al usuario de staging.
+
+La existencia del KV y del proyecto Supabase no equivale a un entorno staging desplegado ni a Gates aprobados.
