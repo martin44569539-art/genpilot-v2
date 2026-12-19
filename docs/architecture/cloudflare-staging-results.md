@@ -192,3 +192,14 @@ Probar OpenNext en una rama aislada y sólo en staging, fijando versiones compat
 2. La integración del adaptador requiere modificar dependencias y lockfile y ejecutar build/tests reales; no se debe marcar como lista basándose sólo en documentación.
 3. Para desplegar, hace falta resolver el acceso API de Cloudflare para subir el Worker y establecer los secretos/bindings de staging.
 4. El proyecto Supabase staging ya existe, pero hay que conectar sus valores públicos y secretos server-side al entorno staging, nunca a producción.
+
+
+## Inicio de implementación aislada — 2026-12-19
+
+- Se creó la rama `feat/cloudflare-staging-opennext` desde `feat/phase-13-runtime`; no modifica la rama base ni producción.
+- Se revalidó el inventario: Cloudflare muestra cero Workers y un KV `genpilot-staging`; Supabase `genpilot-staging` continúa `ACTIVE_HEALTHY`.
+- Se inspeccionaron los workflows existentes: sólo build/lint/test/typecheck; no hay workflow de deploy Cloudflare ni workflow de instalación/generación de lockfile para OpenNext.
+- No se incorporó todavía `@opennextjs/cloudflare` ni Wrangler. La herramienta GitHub disponible permite commits de archivos pero no ejecutar pnpm/Node ni regenerar y validar `pnpm-lock.yaml`. Modificar a mano el manifiesto sin regenerar el lockfile dejaría el monorepo en estado inconsistente y fallaría con instalaciones frozen.
+- Por seguridad, no se agregó una acción que instale dependencias sin lockfile, no se introdujo un workflow que escriba commits automáticamente y no se hizo deploy sin build reproducible.
+- Próximo requisito para implementar correctamente: disponer de un runner de CI que pueda ejecutar pnpm 9.15.4 y generar el lockfile, o habilitar una ejecución de terminal/checkout autenticada. Una vez generado, se podrá validar build, tests y publicar únicamente en staging.
+- Estado: rama aislada CREADA; cambios funcionales OpenNext NO aplicados; build NO ejecutado; Gate A/B NO ejecutados; producción SIN CAMBIOS.
