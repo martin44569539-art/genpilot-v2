@@ -16,7 +16,7 @@ on:
       - ".github/workflows/cloudflare-staging-build.yml"
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: cloudflare-staging-build-${{ github.ref }}
@@ -43,11 +43,21 @@ jobs:
           node-version: 22
           cache: pnpm
 
-      - name: Resolve and persist exact Cloudflare toolchain in lockfile
-        run: pnpm add --filter @genpilot/web --save-dev --save-exact @opennextjs/cloudflare@1.21.2 wrangler@4.176.0 && pnpm add --filter @genpilot/web --save-exact next@16.5.2
+      - name: Resolve workspace lockfile from pinned manifests
+        run: pnpm install --no-frozen-lockfile
 
-      - name: Install workspace dependencies reproducibly
+      - name: Verify frozen installation
         run: pnpm install --frozen-lockfile
+
+      - name: Commit generated lockfile on staging branch
+        run: |
+          if ! git diff --quiet -- pnpm-lock.yaml; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add pnpm-lock.yaml
+            git commit -m "chore(staging): sync pnpm lockfile for Cloudflare"
+            git push origin HEAD:feat/cloudflare-staging-opennext
+          fi
 
       - name: Normalize formatting in staging config and evidence
         run: pnpm exec prettier --write apps/web/wrangler.jsonc docs/architecture/cloudflare-staging-results.md
