@@ -129,3 +129,32 @@ El operador autorizó usar la segunda alternativa: hostname temporal `workers.de
 ### Siguiente paso técnico
 
 Resolver el token de la conexión administrativa Cloudflare (el listado de cuentas funciona, pero los endpoints de zonas devuelven 9109) y recuperar el checklist autoritativo. Después se podrá desplegar el Worker real y habilitar `workers.dev`; no se debe marcar el hostname como listo antes de una respuesta satisfactoria de Cloudflare.
+
+
+## Inspección adicional de Workers y compatibilidad de la aplicación — 2026-12-19
+
+### Cuenta Workers
+
+- El subdominio de cuenta `workers.dev` está configurado: `martin44569539`.
+- Hostname previsto para el Worker, una vez desplegado y habilitado: `genpilot-web-staging.martin44569539.workers.dev`. Este hostname es una previsión derivada del nombre del script y del subdominio de cuenta; todavía NO responde como aplicación desplegada.
+- El listado de Workers scripts devolvió `result: []`: no hay scripts desplegados visibles.
+- No se creó un Worker de prueba ni se publicó código placeholder.
+
+### Aplicación y adaptación requerida
+
+- `apps/web` es una aplicación Next.js App Router (Next 16.5.1) con Server Actions, rutas API y streaming SSE.
+- En la rama inspeccionada no existe `apps/web/wrangler.jsonc`, ni se encontró una configuración de OpenNext/Cloudflare o workflow de despliegue Workers.
+- `packages/runtime` es el runtime de ejecución de aplicaciones/agentes de GenPilot; no es un adaptador de hosting Next.js para Cloudflare Workers.
+- `next.config.ts` configura Server Actions y `SERVER_ACTIONS_ALLOWED_ORIGINS`; para el hostname staging deberá definirse y verificarse el origen permitido sin debilitar la validación de producción.
+- Antes de desplegar hay que seleccionar e integrar un adaptador compatible con la versión concreta de Next.js, configurar bindings/variables del entorno staging y comprobar compatibilidad de rutas, Server Actions, SSE, adjuntos y runtime.
+- No se instaló dependencia ni se modificó código: faltan el checklist autoritativo y la validación del camino de despliegue, por lo que no se presume compatibilidad.
+
+### Estado actualizado
+
+- Workers.dev de cuenta: DISPONIBLE (`martin44569539`).
+- Worker de aplicación: NO DESPLEGADO.
+- URL final: PENDIENTE de despliegue y prueba HTTP.
+- Gate A: BLOQUEADO en A-00 por checklist ausente.
+- Gate B: BLOQUEADO por falta de adaptador/configuración de despliegue y Worker real.
+- Acceso a zonas: sigue devolviendo HTTP 403 / 9109 en la conexión administrativa; no es necesario para un hostname workers.dev, pero sigue impidiendo comprobar zonas y cualquier operación que las requiera.
+- Producción/Vercel/DNS: SIN CAMBIOS.
