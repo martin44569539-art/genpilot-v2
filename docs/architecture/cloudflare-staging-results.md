@@ -96,3 +96,16 @@ No es correcto "arreglar" INV-01 e INV-02 agregando un `wrangler.jsonc` o un paq
 4. Correo de prueba confirmado para crear/invitar al usuario de staging.
 
 La existencia del KV y del proyecto Supabase no equivale a un entorno staging desplegado ni a Gates aprobados.
+
+
+## Seguimiento de dominio y verificación KV — 2026-12-19
+
+- El operador propuso `staging.tudominio.com` como nombre de staging.
+- Ese valor contiene el marcador genérico `tudominio.com`; no identifica un dominio registrado/controlado confirmado. No se creó zona, DNS ni custom hostname con ese valor.
+- Se volvió a consultar el inventario KV de la conexión Cloudflare disponible: se encontró exactamente un namespace, `genpilot-staging`. Esto confirma la existencia del namespace en esa cuenta/conexión; no confirma que esté vinculado a un Worker ni que pertenezca a la cuenta definitiva para el despliegue.
+- No se ejecutaron llamadas curl de aceptación, no se creó Worker y no se desplegó `genpilot-web-staging`.
+- Gate A continúa BLOQUEADO por ausencia del checklist autoritativo. Gate B continúa BLOQUEADO por falta de dominio real, Worker/URL de staging y configuración de despliegue.
+- Producción, DNS productivo y Vercel permanecen SIN CAMBIOS.
+
+### Próximo dato operativo
+Se requiere el dominio real registrado y bajo control del operador (por ejemplo, `genpilot.app`, si efectivamente le pertenece), o autorización para usar un hostname temporal `workers.dev` si el proyecto y la política de staging lo permiten. No se asumirá titularidad de ningún dominio de ejemplo.
