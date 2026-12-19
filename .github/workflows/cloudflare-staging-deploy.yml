@@ -62,19 +62,6 @@ jobs:
           NEXT_PUBLIC_SUPABASE_ANON_KEY: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1xdmNiYm1nZXV6eXl6bGRxcWtmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY5MjM2NjIsImV4cCI6MjExMjQ5OTY2Mn0.bl2JsaTLlZTVxaL0haidscyb7Yh0cT6Jfk5JAzqbHZQ
         run: pnpm exec opennextjs-cloudflare build
 
-      - name: Set staging operator allowlist secret
-        working-directory: apps/web
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          OPERATOR_EMAILS_VALUE: ${{ secrets.GENPILOT_STAGING_OPERATOR_EMAILS }}
-        run: |
-          if [ -z "$OPERATOR_EMAILS_VALUE" ]; then
-            echo "::error::Add the GENPILOT_STAGING_OPERATOR_EMAILS repository secret."
-            exit 1
-          fi
-          printf '%s' "$OPERATOR_EMAILS_VALUE" | pnpm exec wrangler secret put OPERATOR_EMAILS
-
       - name: Deploy staging Worker
         working-directory: apps/web
         env:
