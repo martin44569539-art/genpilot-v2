@@ -109,3 +109,23 @@ La existencia del KV y del proyecto Supabase no equivale a un entorno staging de
 
 ### Próximo dato operativo
 Se requiere el dominio real registrado y bajo control del operador (por ejemplo, `genpilot.app`, si efectivamente le pertenece), o autorización para usar un hostname temporal `workers.dev` si el proyecto y la política de staging lo permiten. No se asumirá titularidad de ningún dominio de ejemplo.
+
+
+## Decisión de hostname temporal workers.dev — 2026-12-19
+
+El operador autorizó usar la segunda alternativa: hostname temporal `workers.dev`, sin dominio propio ni cambios DNS.
+
+### Comprobaciones realizadas
+
+- Cuenta Cloudflare confirmada mediante listado de cuentas: `8ead3c15ad1a19b33ff927c6c637d850`.
+- Intento de listar zonas con la conexión administrativa: HTTP 403, error 9109 `Invalid access token`. No se modificó ninguna zona.
+- Consulta de `genpilot-web-staging` para workers.dev: HTTP 404, error 10007 `This Worker does not exist on your account`. El hostname aún no puede existir porque el Worker no está desplegado.
+- KV `genpilot-staging`: listado confirmado con un namespace.
+- No se subió código Worker ni se habilitó un hostname workers.dev todavía. Tampoco se creó un Worker vacío, porque no equivaldría a desplegar la aplicación real.
+- Gate A permanece bloqueado por la ausencia de `docs/architecture/cloudflare-staging-checklist.md`.
+- Gate B permanece pendiente: falta corregir el acceso de Cloudflare para las operaciones de despliegue y completar la configuración real de la aplicación/Worker.
+- Producción, Vercel y DNS permanecen sin cambios.
+
+### Siguiente paso técnico
+
+Resolver el token de la conexión administrativa Cloudflare (el listado de cuentas funciona, pero los endpoints de zonas devuelven 9109) y recuperar el checklist autoritativo. Después se podrá desplegar el Worker real y habilitar `workers.dev`; no se debe marcar el hostname como listo antes de una respuesta satisfactoria de Cloudflare.
