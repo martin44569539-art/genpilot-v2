@@ -2,6 +2,9 @@ name: Cloudflare staging build
 
 on:
   workflow_dispatch:
+  pull_request:
+    branches:
+      - feat/cloudflare-staging-opennext
   push:
     branches:
       - feat/cloudflare-staging-opennext
@@ -16,18 +19,23 @@ permissions:
   contents: read
 
 concurrency:
-  group: cloudflare-staging-build
+  group: cloudflare-staging-build-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 40
     steps:
       - name: Checkout isolated staging branch
         uses: actions/checkout@v4
         with:
           ref: feat/cloudflare-staging-opennext
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9.15.4
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
@@ -35,18 +43,19 @@ jobs:
           node-version: 22
           cache: pnpm
 
-      - name: Set up pnpm
-        uses: pnpm/action-setup@v4
-        with:
-          version: 9.15.4
+      - name: Resolve and persist exact Cloudflare toolchain in lockfile
+        run: pnpm add --filter @genpilot/web --save-dev --save-exact @opennextjs/cloudflare@1.21.2 wrangler@4.56.0
 
-      - name: Install pinned OpenNext and Wrangler tooling
-        run: pnpm add --filter @genpilot/web --save-dev --save-exact @opennextjs/cloudflare@1.21.2 wrangler
-
-      - name: Install workspace dependencies
+      - name: Install workspace dependencies reproducibly
         run: pnpm install --frozen-lockfile
 
-      - name: Generate Cloudflare build
+      - name: Check formatting, types and tests
+        run: |
+          pnpm format:check
+          pnpm typecheck
+          pnpm test
+
+      - name: Build OpenNext for Cloudflare
         working-directory: apps/web
         env:
           NEXT_PUBLIC_SUPABASE_URL: https://mqvcbbmgeuzyyzldqqkf.supabase.co
@@ -57,9 +66,9 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: genpilot-cloudflare-staging-build
+          name: genpilot-cloudflare-staging-build-${{ github.run_id }}
           path: |
             pnpm-lock.yaml
-            apps/web/.open-next/**
+            apps/web/.open-next/
           if-no-files-found: warn
           retention-days: 14
