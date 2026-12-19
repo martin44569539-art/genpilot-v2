@@ -158,3 +158,37 @@ Resolver el token de la conexión administrativa Cloudflare (el listado de cuent
 - Gate B: BLOQUEADO por falta de adaptador/configuración de despliegue y Worker real.
 - Acceso a zonas: sigue devolviendo HTTP 403 / 9109 en la conexión administrativa; no es necesario para un hostname workers.dev, pero sigue impidiendo comprobar zonas y cualquier operación que las requiera.
 - Producción/Vercel/DNS: SIN CAMBIOS.
+
+
+## Evaluación de adaptador Next.js → Cloudflare — 2026-12-19
+
+### Resultado de investigación técnica
+
+- Se inspeccionó el monorepo y la app `apps/web`: Next.js `16.5.1`, React `19.3.1`, pnpm `9.15.4`.
+- La aplicación usa App Router, Server Actions, Route Handlers, streaming SSE y adjuntos multipart de hasta 25 MiB.
+- `apps/web/proxy.ts` no es decorativo: renueva cookies de Supabase Auth y aplica la política de navegación. No se puede quitar ni reemplazar por una página estática para conseguir un deploy.
+- El adaptador `@opennextjs/cloudflare` versión `1.21.2` declara soporte para Next.js 16. Su documentación incluye Server Actions y response streaming. El soporte de Node middleware/Next 16 `proxy.ts` existe desde la línea 1.20.3 y se mantiene como experimental.
+- La documentación de Cloudflare recomienda vinext como ruta por defecto para apps nuevas, pero para este proyecto existente se prioriza probar OpenNext primero para conservar la aplicación Next.js y sus APIs, sin una migración de framework beta.
+- La configuración OpenNext/Workers deberá vivir en el workspace de la aplicación y conservar el monorepo pnpm; no se debe instalar ni ejecutar comandos npm/yarn.
+- Se verificó que la versión actual de la app no incluye OpenNext, Wrangler, `wrangler.jsonc` ni `open-next.config.ts`.
+
+### Decisión técnica provisional
+
+Probar OpenNext en una rama aislada y sólo en staging, fijando versiones compatibles y habilitando `nodejs_compat`. Mantener intacto el despliegue Vercel existente. El primer criterio de aceptación será que el build OpenNext compile la app real con `proxy.ts`; después se probarán login/cookies, Server Actions, SSE y adjuntos en un Worker de staging.
+
+### No ejecutado todavía
+
+- No se modificó `package.json` ni `pnpm-lock.yaml`.
+- No se instaló el adaptador ni Wrangler.
+- No se ejecutó `pnpm check` ni build OpenNext.
+- No se creó ni desplegó el Worker.
+- No se cargaron variables, claves o credenciales.
+- No se ejecutaron Gate A/B ni curl contra un endpoint de staging.
+- No se cambió producción, Vercel ni DNS.
+
+### Bloqueos siguientes
+
+1. El checklist autoritativo Gate A sigue ausente de la rama inspeccionada.
+2. La integración del adaptador requiere modificar dependencias y lockfile y ejecutar build/tests reales; no se debe marcar como lista basándose sólo en documentación.
+3. Para desplegar, hace falta resolver el acceso API de Cloudflare para subir el Worker y establecer los secretos/bindings de staging.
+4. El proyecto Supabase staging ya existe, pero hay que conectar sus valores públicos y secretos server-side al entorno staging, nunca a producción.
