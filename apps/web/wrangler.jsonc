@@ -9,6 +9,12 @@
     "directory": ".open-next/assets",
     "binding": "ASSETS"
   },
+  "kv_namespaces": [
+    {
+      "binding": "GENPILOT_STAGING_KV",
+      "id": "7db75eb9a34c47a2bf8b89ad5e1cbb06"
+    }
+  ],
   "observability": {
     "enabled": true
   }
