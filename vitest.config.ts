@@ -24,6 +24,7 @@ export default defineConfig({
       "@genpilot/multimodal": entry("./packages/multimodal/src/index.ts"),
       "@genpilot/builder": entry("./packages/builder/src/index.ts"),
       "@genpilot/knowledge": entry("./packages/knowledge/src/index.ts"),
+      "@genpilot/runtime": entry("./packages/runtime/src/index.ts"),
       "@genpilot/shared": entry("./packages/shared/src/index.ts"),
       "@genpilot/config": entry("./packages/config/src/index.ts"),
       "@genpilot/types": entry("./packages/types/src/index.ts"),

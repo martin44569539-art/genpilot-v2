@@ -21,6 +21,7 @@
       "@genpilot/builder": ["packages/builder/src/index.ts"],
       "@genpilot/builder/*": ["packages/builder/src/*"],
       "@genpilot/knowledge": ["packages/knowledge/src/index.ts"],
+      "@genpilot/runtime": ["packages/runtime/src/index.ts"],
       "@genpilot/knowledge/*": ["packages/knowledge/src/*"],
       "@genpilot/multimodal/*": ["packages/multimodal/src/*"],
       "@genpilot/shared": ["packages/shared/src/index.ts"],

@@ -224,6 +224,36 @@ importers:
         specifier: ^5.7.2
         version: 5.9.3
 
+  packages/runtime:
+    dependencies:
+      '@genpilot/ai-engine':
+        specifier: workspace:*
+        version: link:../ai-engine
+      '@genpilot/builder':
+        specifier: workspace:*
+        version: link:../builder
+      '@genpilot/chat':
+        specifier: workspace:*
+        version: link:../chat
+      '@genpilot/database':
+        specifier: workspace:*
+        version: link:../database
+      '@genpilot/knowledge':
+        specifier: workspace:*
+        version: link:../knowledge
+      '@genpilot/project-manager':
+        specifier: workspace:*
+        version: link:../project-manager
+      '@genpilot/security':
+        specifier: workspace:*
+        version: link:../security
+      '@genpilot/shared':
+        specifier: workspace:*
+        version: link:../shared
+      '@genpilot/types':
+        specifier: workspace:*
+        version: link:../types
+
   packages/security:
     devDependencies:
       typescript:
