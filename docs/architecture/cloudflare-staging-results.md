@@ -255,3 +255,22 @@ Probar OpenNext en una rama aislada y sólo en staging, fijando versiones compat
 - No se ha verificado login real, refresh cookies/proxy en workerd, Server Actions, SSE ni upload de adjuntos en URL pública.
 - Gate A sigue bloqueado por checklist autoritativo ausente. Gate B todavía pendiente de runtime integration y pruebas.
 - Producción/Vercel/DNS permanecen sin cambios.
+
+
+## Seguimiento de CI y corrección de persistencia del lockfile — 2026-12-19
+
+### Revalidación de la ejecución de build
+- Se consultaron los jobs y artefactos del run `50547555585`: job `build` finalizó `SUCCESS`; todos los pasos, incluidos format/typecheck/tests y OpenNext build, finalizaron correctamente.
+- El artefacto `genpilot-cloudflare-staging-build-50547555585` existe, no está expirado y contiene el bundle de build y lockfile. Su retención informada es hasta 2027-01-02.
+- La afirmación anterior de build aprobado queda respaldada por esta consulta de GitHub Actions.
+
+### Ejecuciones posteriores y fallo de persistencia
+- Run `50547933298`: cancelado durante la resolución/persistencia del lockfile; los pasos siguientes quedaron omitidos.
+- Run `50547968916`: instalación normal y frozen-lockfile finalizaron correctamente, pero falló el paso que intentaba hacer `git push` del lockfile generado. Git rechazó el push como `fetch first` porque la rama remota tenía commits que el checkout del runner no incorporaba.
+- El artefacto `genpilot-cloudflare-staging-build-50547968916` fue subido, pero este run NO ejecutó formato, typecheck, tests ni OpenNext build después del fallo del push. No debe contarse como build exitoso.
+
+### Corrección aplicada
+- En commit `765ecaf3001c199afb71b734f8a370d29f7168db`, en la rama `feat/cloudflare-staging-opennext`, se eliminó la escritura/push automático del lockfile desde CI y se redujeron permisos del workflow a `contents: read`. Esto evita que un runner compita con commits de la rama y evita permisos de escritura innecesarios.
+- Se debe volver a ejecutar el workflow y comprobar todos los pasos desde instalación frozen hasta build antes de dar por estabilizado el pipeline.
+- La consulta de Workers sigue devolviendo cero scripts y la de KV devuelve un namespace `genpilot-staging`. El KV no está vinculado a ningún Worker.
+- No se ejecutó despliegue ni curl de staging. Gate A sigue bloqueado por falta del checklist autoritativo; Gate B no iniciado. No se modificó producción, Vercel ni DNS.
