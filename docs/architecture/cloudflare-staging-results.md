@@ -203,3 +203,15 @@ Probar OpenNext en una rama aislada y sólo en staging, fijando versiones compat
 - Por seguridad, no se agregó una acción que instale dependencias sin lockfile, no se introdujo un workflow que escriba commits automáticamente y no se hizo deploy sin build reproducible.
 - Próximo requisito para implementar correctamente: disponer de un runner de CI que pueda ejecutar pnpm 9.15.4 y generar el lockfile, o habilitar una ejecución de terminal/checkout autenticada. Una vez generado, se podrá validar build, tests y publicar únicamente en staging.
 - Estado: rama aislada CREADA; cambios funcionales OpenNext NO aplicados; build NO ejecutado; Gate A/B NO ejecutados; producción SIN CAMBIOS.
+
+
+## Primera ejecución real del build OpenNext — 2026-12-19
+
+- GitHub Actions run `50547370393` terminó en FAILURE.
+- Pasos correctos: checkout de rama aislada, instalación pnpm 9.15.4/Node 22, resolución de dependencias y comprobación de instalación reproducible con `pnpm install --frozen-lockfile`.
+- El workflow se detuvo en `pnpm format:check`: Prettier señaló `apps/web/wrangler.jsonc` y este informe.
+- El build OpenNext fue omitido por la condición fail-fast. No hay todavía resultado de compilación de la app.
+- La instalación reveló peers incompatibles: OpenNext 1.21.2 requiere Next `>=16.5.2` y Wrangler `^4.160.1`; el repo tenía Next 16.5.1 y el workflow había solicitado Wrangler 4.56.0.
+- Se ajustó el workflow en commit `d862f99c5d1e8fb5b1fc53e3b2308669be5ab0d8` para usar Next 16.5.2, Wrangler 4.176.0 y normalizar Prettier en los dos archivos antes del check.
+- La corrección está guardada, pero aún no tiene una ejecución confirmada de Actions. No se declara corregida hasta revisar su resultado.
+- No se desplegó Worker ni se ejecutaron pruebas HTTP. Gate A/B continúan pendientes; producción sigue sin cambios.
