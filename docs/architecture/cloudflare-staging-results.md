@@ -226,3 +226,32 @@ Probar OpenNext en una rama aislada y sólo en staging, fijando versiones compat
 - Se inspeccionó `apps/web/proxy.ts`: realiza renovación de cookies Supabase Auth y decide navegación con `@genpilot/security`; un reemplazo incorrecto podría dejar rutas privadas abiertas o romper sesiones. No se modificó.
 - La salida segura es esperar el resultado del run actual. Si el build falla por Node middleware, probar una conversión aislada a Edge Middleware en esta rama sólo después de comprobar que todas las dependencias usadas en `proxy.ts` son compatibles con Edge y que los tests de seguridad cubren allow/deny/redirect y refresh cookies. Si no puede preservarse el comportamiento, detener la migración y mantener Vercel.
 - No se hizo deploy, no se ejecutó Gate A/B, no se tocaron variables/secrets de producción ni el proyecto productivo.
+
+
+## Build OpenNext completado y persistencia de dependencias — 2026-12-19
+
+### Evidencia confirmada
+
+- GitHub Actions run 50547555585 finalizó SUCCESS.
+- pnpm format:check, pnpm typecheck y pnpm test finalizaron correctamente.
+- Vitest: 32 archivos y 247 tests aprobados.
+- OpenNext compiló Next.js 16.5.2 con @opennextjs/cloudflare 1.21.2, generó el worker.js dentro de .open-next y completó el bundle.
+- La salida de build reportó rutas API/App Router, incluyendo /api/v1/attachments, /api/v1/health y endpoints de conversaciones.
+- Se advirtió explícitamente: soporte de Node.js middleware en Cloudflare es experimental y no está mantenido oficialmente por OpenNext. El build exitoso NO prueba aún que proxy.ts funcione correctamente en runtime Workers.
+- Artefacto de build guardado por Actions por 14 días: genpilot-cloudflare-staging-build-50547555585 (incluye pnpm-lock.yaml y salida .open-next). El workflow informó upload correcto.
+
+### Correcciones de repositorio
+
+- Se cambió apps/web/package.json para fijar Next.js 16.5.2, alineado con los peer requirements del adaptador.
+- Se modificó el workflow para generar y verificar el lockfile con pnpm; después se ajustó para persistir el lockfile generado en la rama aislada con GitHub Actions.
+- Workflow actualizado en commit 4853c49a25c4bd8d2e3820076f13eb0eaa664c42.
+- Ejecución de validación de manifest en curso: 50547933298; nueva ejecución del workflow actualizado: 50547968916 (pendiente al momento de registrar).
+
+### No desplegado / no probado
+
+- No se ha ejecutado wrangler deploy; no existe Worker de aplicación desplegado.
+- No se ha asociado KV binding genpilot-staging al Worker.
+- No se han configurado secretos reales de Supabase staging ni Cloudflare en Actions/Worker.
+- No se ha verificado login real, refresh cookies/proxy en workerd, Server Actions, SSE ni upload de adjuntos en URL pública.
+- Gate A sigue bloqueado por checklist autoritativo ausente. Gate B todavía pendiente de runtime integration y pruebas.
+- Producción/Vercel/DNS permanecen sin cambios.
