@@ -215,3 +215,14 @@ Probar OpenNext en una rama aislada y sólo en staging, fijando versiones compat
 - Se ajustó el workflow en commit `d862f99c5d1e8fb5b1fc53e3b2308669be5ab0d8` para usar Next 16.5.2, Wrangler 4.176.0 y normalizar Prettier en los dos archivos antes del check.
 - La corrección está guardada, pero aún no tiene una ejecución confirmada de Actions. No se declara corregida hasta revisar su resultado.
 - No se desplegó Worker ni se ejecutaron pruebas HTTP. Gate A/B continúan pendientes; producción sigue sin cambios.
+
+
+## Segunda ejecución CI y revisión de compatibilidad de proxy — 2026-12-19
+
+- El commit `d862f99c5d1e8fb5b1fc53e3b2308669be5ab0d8` disparó una nueva ejecución de GitHub Actions: run `50547555585` (run number 4).
+- Al consultar su estado, checkout, pnpm, Node 22, resolución de dependencias, instalación frozen y normalización Prettier estaban correctos. El job seguía ejecutando `Check formatting, types and tests`; el paso OpenNext build todavía no había comenzado. Resultado final aún no disponible en esta revisión.
+- La ejecución no se disparó con el commit posterior de documentación porque el workflow limita los eventos push a rutas de aplicación, paquetes, lockfile/workspace y el propio workflow.
+- Revisión de la documentación oficial actual de Cloudflare/OpenNext: Node.js middleware (el nuevo `proxy.ts` de Next 16) figura como NO soportado en el adaptador, mientras que middleware Edge sí está soportado. La documentación OpenNext enumera `proxy.ts` como experimental, pero la matriz oficial de Cloudflare advierte que Node middleware no está soportado. No se debe afirmar que el `proxy.ts` actual funciona en producción Cloudflare.
+- Se inspeccionó `apps/web/proxy.ts`: realiza renovación de cookies Supabase Auth y decide navegación con `@genpilot/security`; un reemplazo incorrecto podría dejar rutas privadas abiertas o romper sesiones. No se modificó.
+- La salida segura es esperar el resultado del run actual. Si el build falla por Node middleware, probar una conversión aislada a Edge Middleware en esta rama sólo después de comprobar que todas las dependencias usadas en `proxy.ts` son compatibles con Edge y que los tests de seguridad cubren allow/deny/redirect y refresh cookies. Si no puede preservarse el comportamiento, detener la migración y mantener Vercel.
+- No se hizo deploy, no se ejecutó Gate A/B, no se tocaron variables/secrets de producción ni el proyecto productivo.
