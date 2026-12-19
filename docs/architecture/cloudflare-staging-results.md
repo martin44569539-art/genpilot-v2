@@ -39,3 +39,25 @@ Durante la localización del checklist se verificó además el árbol de la rama
 - La rama `feat/phase-13-runtime` sí existe.
 
 Estos puntos son evidencia de preparación incompleta, no checks de Gate A ni autorización para crear adaptadores. Se mantiene la detención en A-00 hasta recuperar el checklist real.
+
+
+## Seguimiento solicitado: errores de inventario 1 y 2
+
+Fecha: 2026-12-19. Responsable: GenPilot engineering agent.
+
+| ID | Esperado | Actual | Evidencia | Veredicto | Responsable | Fecha |
+|---|---|---|---|---|---|---|
+| INV-01 | Existencia de `apps/web/wrangler.jsonc` para configuración de staging. | El directorio `apps/web` fue enumerado por GitHub Contents API y el archivo no figura; la lectura directa devuelve 404. | API Contents `/contents/apps/web?ref=feat/phase-13-runtime`: lista de archivos sin `wrangler.jsonc`; HTTP 404 al consultar el archivo. | ABIERTO — no se creó una configuración ficticia porque falta el checklist autoritativo y no se conocen el nombre/ID del Worker, bindings, vars, rutas y entornos que debe declarar. | GenPilot engineering agent | 2026-12-19 |
+| INV-02 | Existencia de `packages/deployments/src/cloudflare.ts` y `publication.ts` para el adaptador de despliegue. | No existe `packages/deployments/` en el árbol actual. El workspace contiene otros paquetes, pero no un paquete de deployments. | API Contents `/contents/packages?ref=feat/phase-13-runtime`: no contiene `deployments`; HTTP 404 en rutas consultadas anteriormente. | ABIERTO — no se creó el paquete porque no se puede establecer el contrato real de Gate A ni las reglas de DNS/Worker domains/KV/rollback sin el checklist. | GenPilot engineering agent | 2026-12-19 |
+
+### Comprobación Cloudflare de solo lectura
+
+- Workers: la cuenta conectada devolvió `count: 0`.
+- KV namespaces: la cuenta conectada devolvió `count: 0`.
+- No se encontró un Worker o namespace KV de staging en el inventario disponible.
+- No se creó ni modificó ningún recurso.
+- Esto no prueba que no existan recursos en otra cuenta o cuenta/perfil Cloudflare; solo refleja la cuenta accesible por la conexión actual.
+
+### Decisión de seguridad
+
+No es correcto "arreglar" INV-01 e INV-02 agregando un `wrangler.jsonc` o un paquete de despliegue con valores inventados. El pedido original condiciona cambios de código a que el checklist real los exija y exige ejecutar Gate A secuencialmente. El checklist sigue ausente (BLOCKER-PRE-01), por lo que ambos cambios permanecen bloqueados hasta recuperar esa especificación.
