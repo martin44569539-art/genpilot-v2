@@ -1,0 +1,65 @@
+name: Cloudflare staging build
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - feat/cloudflare-staging-opennext
+    paths:
+      - "apps/web/**"
+      - "packages/**"
+      - "pnpm-lock.yaml"
+      - "pnpm-workspace.yaml"
+      - ".github/workflows/cloudflare-staging-build.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cloudflare-staging-build
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout isolated staging branch
+        uses: actions/checkout@v4
+        with:
+          ref: feat/cloudflare-staging-opennext
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9.15.4
+
+      - name: Install pinned OpenNext and Wrangler tooling
+        run: pnpm add --filter @genpilot/web --save-dev --save-exact @opennextjs/cloudflare@1.21.2 wrangler
+
+      - name: Install workspace dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Generate Cloudflare build
+        working-directory: apps/web
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: https://mqvcbbmgeuzyyzldqqkf.supabase.co
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: staging-build-placeholder-not-a-secret
+        run: pnpm exec opennextjs-cloudflare build
+
+      - name: Upload build evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: genpilot-cloudflare-staging-build
+          path: |
+            pnpm-lock.yaml
+            apps/web/.open-next/**
+          if-no-files-found: warn
+          retention-days: 14
