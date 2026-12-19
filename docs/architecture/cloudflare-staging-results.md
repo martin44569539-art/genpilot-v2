@@ -27,3 +27,15 @@ Entorno objetivo: staging únicamente
 ## Próximo paso requerido
 
 Restaurar o agregar el checklist real en `docs/architecture/cloudflare-staging-checklist.md` en esta rama. Después, reanudar desde A-00 y ejecutar Gate A secuencialmente; Gate B debe permanecer separado y bloqueado hasta completar Gate A.
+
+
+## Inventario de rutas necesarias (solo lectura)
+
+Durante la localización del checklist se verificó además el árbol de la rama:
+
+- `apps/web/wrangler.jsonc`: no aparece en el directorio `apps/web`; el archivo devuelve HTTP 404.
+- `packages/deployments/`: no aparece en el directorio `packages`.
+- `packages/runtime/`: sí existe, pero no sustituye automáticamente al paquete `deployments` ni justifica mover o reescribir código sin revisar el checklist.
+- La rama `feat/phase-13-runtime` sí existe.
+
+Estos puntos son evidencia de preparación incompleta, no checks de Gate A ni autorización para crear adaptadores. Se mantiene la detención en A-00 hasta recuperar el checklist real.
