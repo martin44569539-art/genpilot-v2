@@ -15,6 +15,10 @@
       "id": "7db75eb9a34c47a2bf8b89ad5e1cbb06"
     }
   ],
+  "vars": {
+    "OPERATOR_EMAILS": "martin44569539@gmail.com",
+    "NEXT_PUBLIC_APP_URL": "https://genpilot-web-staging.martin44569539.workers.dev"
+  },
   "observability": {
     "enabled": true
   }
