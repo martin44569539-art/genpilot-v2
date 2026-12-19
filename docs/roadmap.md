@@ -191,7 +191,12 @@ agents and deploys.
 - [x] RLS and isolation tests
 - [x] Unit and integration tests
 
+## Phase 13 — Runtime, agents and MCP execution (done)
+
+- [x] `packages/runtime` with build runner, app runtime, agent runtime, MCP manager, sessions, limits and secrets
+- [x] Unit tests for runtime modules
+- [x] ADR 0015 and runtime documentation
+
 ## Next phases (planned, not started)
 
-1. Phase 13 — MCP tool catalog persistence and execution.
-2. Phase 14 — Deployment targets and observability.
+1. Phase 14 — Deployment targets and observability.
