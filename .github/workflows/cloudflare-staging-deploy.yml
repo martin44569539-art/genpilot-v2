@@ -59,7 +59,7 @@ jobs:
         working-directory: apps/web
         env:
           NEXT_PUBLIC_SUPABASE_URL: https://mqvcbbmgeuzyyzldqqkf.supabase.co
-          NEXT_PUBLIC_SUPABASE_ANON_KEY: staging-build-placeholder-not-a-secret
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1xdmNiYm1nZXV6eXl6bGRxcWtmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY5MjM2NjIsImV4cCI6MjExMjQ5OTY2Mn0.bl2JsaTLlZTVxaL0haidscyb7Yh0cT6Jfk5JAzqbHZQ
         run: pnpm exec opennextjs-cloudflare build
 
       - name: Deploy staging Worker
