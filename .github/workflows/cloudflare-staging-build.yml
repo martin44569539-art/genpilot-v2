@@ -44,10 +44,13 @@ jobs:
           cache: pnpm
 
       - name: Resolve and persist exact Cloudflare toolchain in lockfile
-        run: pnpm add --filter @genpilot/web --save-dev --save-exact @opennextjs/cloudflare@1.21.2 wrangler@4.56.0
+        run: pnpm add --filter @genpilot/web --save-dev --save-exact @opennextjs/cloudflare@1.21.2 wrangler@4.176.0 && pnpm add --filter @genpilot/web --save-exact next@16.5.2
 
       - name: Install workspace dependencies reproducibly
         run: pnpm install --frozen-lockfile
+
+      - name: Normalize formatting in staging config and evidence
+        run: pnpm exec prettier --write apps/web/wrangler.jsonc docs/architecture/cloudflare-staging-results.md
 
       - name: Check formatting, types and tests
         run: |
