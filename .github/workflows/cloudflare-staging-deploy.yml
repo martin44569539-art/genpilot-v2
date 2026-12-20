@@ -5,28 +5,30 @@ on:
   push:
     branches:
       - feat/cloudflare-staging-opennext
+      - fix/phase-11-14-production-readiness
     paths:
       - "apps/web/**"
       - "packages/**"
+      - "pnpm-lock.yaml"
       - "pnpm-workspace.yaml"
       - ".github/workflows/cloudflare-staging-deploy.yml"
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: cloudflare-staging-deploy
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
-      - name: Checkout isolated staging branch
+      - name: Checkout staging branch
         uses: actions/checkout@v4
         with:
-          ref: feat/cloudflare-staging-opennext
+          ref: ${{ github.ref }}
 
       - name: Set up pnpm
         uses: pnpm/action-setup@v4
@@ -39,25 +41,12 @@ jobs:
           node-version: 22
           cache: pnpm
 
-      - name: Regenerate lockfile from declared workspace manifests
-        run: pnpm install --lockfile-only --no-frozen-lockfile
-
-      - name: Commit synchronized lockfile on staging branch
-        run: |
-          if ! git diff --quiet -- pnpm-lock.yaml; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add pnpm-lock.yaml
-            git commit -m "chore: sync pnpm lockfile for Cloudflare staging"
-            git push
-          fi
-
       - name: Install locked dependencies
         run: pnpm install --frozen-lockfile
 
       - name: Validate staging Supabase build configuration
         env:
-          SUPABASE_URL: https://mqvcbbmgeuzyyzldqqkf.supabase.co
+          SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
           SUPABASE_ANON_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
         run: |
           test -n "$SUPABASE_URL"
@@ -70,8 +59,8 @@ jobs:
       - name: Build OpenNext for staging
         working-directory: apps/web
         env:
-          NEXT_PUBLIC_SUPABASE_URL: https://mqvcbbmgeuzyyzldqqkf.supabase.co
-          NEXT_PUBLIC_SUPABASE_ANON_KEY: sb_publishable_oEgpN1crF53O10RAtl30Yw_pFAYndSu
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
           SERVER_ACTIONS_ALLOWED_ORIGINS: genpilot-web-staging.martin44569539.workers.dev
         run: pnpm exec opennextjs-cloudflare build
 
