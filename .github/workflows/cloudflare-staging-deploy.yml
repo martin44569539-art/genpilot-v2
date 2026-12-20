@@ -46,7 +46,7 @@ jobs:
 
       - name: Validate staging Supabase build configuration
         env:
-          SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          SUPABASE_URL: https://mqvcbbmgeuzyyzldqqkf.supabase.co
           SUPABASE_ANON_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
         run: |
           test -n "$SUPABASE_URL"
@@ -59,7 +59,7 @@ jobs:
       - name: Build OpenNext for staging
         working-directory: apps/web
         env:
-          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          NEXT_PUBLIC_SUPABASE_URL: https://mqvcbbmgeuzyyzldqqkf.supabase.co
           NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
           SERVER_ACTIONS_ALLOWED_ORIGINS: genpilot-web-staging.martin44569539.workers.dev
         run: pnpm exec opennextjs-cloudflare build
