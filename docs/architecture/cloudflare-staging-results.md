@@ -287,3 +287,38 @@ Probar OpenNext en una rama aislada y sólo en staging, fijando versiones compat
 - No se ejecutó despliegue, no existe todavía URL workers.dev verificada y no se han probado login, Server Actions, SSE, adjuntos ni rollback.
 - Gate A continúa sin poder ejecutarse por ausencia del checklist autoritativo y del endpoint de staging; Gate B pendiente.
 - Sin cambios en producción, Vercel ni DNS.
+
+
+## Actual staging evidence — 2026-12-20 (supersedes earlier historical status)
+
+The earlier entries in this file describe the state before the OpenNext branch was integrated. They are retained as historical audit notes and must not be read as the current deployment status.
+
+### Repository and CI evidence
+
+- Readiness branch: `fix/phase-11-14-production-readiness`.
+- Readiness branch HEAD at this update: `01a6f8e25bf31252ad1036cd141ad8a88539fab3`.
+- `main` remains at `5b49114f32d45e227f8c48445261dbca3dd3e59c`; no merge or production cutover was performed.
+- Cloudflare staging build run [50625286311](https://github.com/martin44569539-art/genpilot-v2/actions/runs/50625286311): SUCCESS. Formatting, lint, typecheck, test suite and OpenNext build all passed.
+- Cloudflare staging deploy run [50625183855](https://github.com/martin44569539-art/genpilot-v2/actions/runs/50625183855): SUCCESS. Wrangler deployed Worker `genpilot-web-staging`.
+- Deployed Worker version reported by Wrangler: `7871d4c9-9c50-4379-a55c-a45bc9a8b20e`.
+- Deployment run used commit `9b9475f1187b38582918766d8ce78d81050fa178`. The later HEAD update `01a6f8e` changed CI formatting configuration only; it did not change application runtime code.
+- Build output warns that Node.js middleware support in Cloudflare is experimental. Treat this as a compatibility risk requiring authenticated browser tests, not as a clean bill of health.
+
+### Live read-only HTTP smoke checks
+
+Performed against `https://genpilot-web-staging.martin44569539.workers.dev`:
+
+- `GET /api/v1/health`: HTTP success; response `{"data":{"status":"ok","service":"genpilot-web"}}`.
+- `GET /login`: HTTP success; private operator login page rendered.
+- `GET /chat` without a session: login required, as expected for a protected route.
+- `GET /api/v1/me` without a session: HTTP 401, as expected for a protected endpoint.
+
+These checks prove the deployed Worker serves the health and login routes and rejects unauthenticated access. They do NOT prove authenticated login, conversation persistence, streaming, attachments, builder, agents, MCP or rollback.
+
+### Current gate status
+
+- Gate A: build/deploy and public HTTP smoke checks have evidence. The remaining checks should be repeated and recorded against the current deployed version using the checklist.
+- Gate B: NOT PASSED — no authenticated browser session or full user-flow evidence has been recorded.
+- Gate C: BLOCKED — runtime still contains in-memory state and Node child-process assumptions; MCP and agent execution need production-grade adapters and authorization.
+- Gate D: NOT RUN — no rollback rehearsal evidence.
+- Production/Vercel: unchanged; no cutover.
