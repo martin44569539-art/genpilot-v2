@@ -108,6 +108,7 @@ export function ChatWorkspace({
   const [streaming, setStreaming] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [historyOpen, setHistoryOpen] = useState(false);
+  const [historyQuery, setHistoryQuery] = useState("");
   const [creatingNew, setCreatingNew] = useState(false);
   const [renamingId, setRenamingId] = useState<string | null>(null);
   const [renameValue, setRenameValue] = useState("");
@@ -132,6 +133,9 @@ export function ChatWorkspace({
     conversations.find((conversation) => conversation.id === activeId) ?? null;
   const orderedConversations = [...conversations].sort((a, b) =>
     b.updatedAt.localeCompare(a.updatedAt),
+  );
+  const filteredConversations = orderedConversations.filter((conversation) =>
+    conversation.title.toLocaleLowerCase().includes(historyQuery.trim().toLocaleLowerCase()),
   );
   const currentProvider =
     providers.find((provider) => provider.id === selectedProvider) ?? defaultProvider(providers);
@@ -546,11 +550,25 @@ export function ChatWorkspace({
           </Button>
         </div>
 
+        <div className="chat-history__search">
+          <label className="gp-visually-hidden" htmlFor="chat-history-search">
+            Buscar conversaciones
+          </label>
+          <Input
+            id="chat-history-search"
+            value={historyQuery}
+            placeholder="Buscar conversaciones…"
+            onChange={(event) => setHistoryQuery(event.target.value)}
+          />
+        </div>
+
         {orderedConversations.length === 0 ? (
           <p className="chat-history__empty">Todavía no hay conversaciones.</p>
+        ) : filteredConversations.length === 0 ? (
+          <p className="chat-history__empty">No hay conversaciones que coincidan.</p>
         ) : (
           <ul className="chat-history__list">
-            {orderedConversations.map((conversation) => {
+            {filteredConversations.map((conversation) => {
               const active = conversation.id === activeId;
               return (
                 <li
