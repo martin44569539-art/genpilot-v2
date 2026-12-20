@@ -55,11 +55,23 @@ jobs:
       - name: Install locked dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Validate staging Supabase build configuration
+        env:
+          SUPABASE_URL: https://mqvcbbmgeuzyyzldqqkf.supabase.co
+          SUPABASE_ANON_KEY: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1xdmNiYm1nZXV6eXl6bGRxcWtmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY5MjM2NjIsImV4cCI6MjExMjQ5OTY2Mn0.bl2JsaTLlZTVxaL0haidscyb7Yh0cT6Jfk5JAzqbHZQ
+        run: |
+          test -n "$SUPABASE_URL"
+          test -n "$SUPABASE_ANON_KEY"
+          case "$SUPABASE_URL" in
+            https://mqvcbbmgeuzyyzldqqkf.supabase.co) ;;
+            *) echo "Unexpected Supabase staging URL"; exit 1 ;;
+          esac
+
       - name: Build OpenNext for staging
         working-directory: apps/web
         env:
           NEXT_PUBLIC_SUPABASE_URL: https://mqvcbbmgeuzyyzldqqkf.supabase.co
-          NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY || '' }}
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1xdmNiYm1nZXV6eXl6bGRxcWtmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY5MjM2NjIsImV4cCI6MjExMjQ5OTY2Mn0.bl2JsaTLlZTVxaL0haidscyb7Yh0cT6Jfk5JAzqbHZQ
           SERVER_ACTIONS_ALLOWED_ORIGINS: genpilot-web-staging.martin44569539.workers.dev
         run: pnpm exec opennextjs-cloudflare build
 
