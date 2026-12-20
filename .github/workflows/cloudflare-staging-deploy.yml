@@ -64,7 +64,7 @@ jobs:
           SERVER_ACTIONS_ALLOWED_ORIGINS: genpilot-web-staging.martin44569539.workers.dev
         run: pnpm exec opennextjs-cloudflare build
 
-      - name: Deploy staging Worker
+      - name: Deploy current readiness branch to staging Worker
         working-directory: apps/web
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}

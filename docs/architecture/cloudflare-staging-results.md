@@ -322,3 +322,11 @@ These checks prove the deployed Worker serves the health and login routes and re
 - Gate C: BLOCKED — runtime still contains in-memory state and Node child-process assumptions; MCP and agent execution need production-grade adapters and authorization.
 - Gate D: NOT RUN — no rollback rehearsal evidence.
 - Production/Vercel: unchanged; no cutover.
+
+### Supabase Storage follow-up — 2026-12-20
+
+- Read-only inventory of staging buckets found `artifacts` (private, 50 MiB) and `library` (private, 10 MiB), but the `attachments` bucket was absent even though migration 13 declares it.
+- Restored only the missing staging bucket using migration `restore_attachments_storage_bucket`: private bucket `attachments`, 25 MiB limit, unrestricted MIME list matching the repository migration.
+- Re-queried Supabase and confirmed all three private buckets now exist with the expected size limits.
+- Confirmed all four workspace-scoped Storage object policies exist (SELECT, INSERT, UPDATE, DELETE). No files or user data were modified.
+- Migration history now includes `restore_attachments_storage_bucket` after migration 16.
