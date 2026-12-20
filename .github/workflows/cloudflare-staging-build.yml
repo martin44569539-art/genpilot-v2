@@ -49,7 +49,7 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Normalize Cloudflare config and staging evidence formatting
-        run: pnpm exec prettier --write apps/web/wrangler.jsonc docs/architecture/cloudflare-staging-results.md
+        run: pnpm exec prettier --write apps/web/wrangler.jsonc apps/web/src/styles/globals.css docs/architecture/cloudflare-staging-results.md
 
       - name: Check formatting, types and tests
         run: |
@@ -62,7 +62,7 @@ jobs:
       - name: Build OpenNext for Cloudflare
         working-directory: apps/web
         env:
-          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          NEXT_PUBLIC_SUPABASE_URL: https://mqvcbbmgeuzyyzldqqkf.supabase.co
           NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
           SERVER_ACTIONS_ALLOWED_ORIGINS: genpilot-web-staging.martin44569539.workers.dev
         run: pnpm exec opennextjs-cloudflare build
