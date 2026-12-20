@@ -1,0 +1,77 @@
+name: Cloudflare staging build
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches:
+      - feat/cloudflare-staging-opennext
+  push:
+    branches:
+      - feat/cloudflare-staging-opennext
+    paths:
+      - "apps/web/**"
+      - "packages/**"
+      - "pnpm-lock.yaml"
+      - "pnpm-workspace.yaml"
+      - ".github/workflows/cloudflare-staging-build.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cloudflare-staging-build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Checkout isolated staging branch
+        uses: actions/checkout@v4
+        with:
+          ref: feat/cloudflare-staging-opennext
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9.15.4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Resolve workspace lockfile from pinned manifests
+        run: pnpm install --no-frozen-lockfile
+
+      - name: Verify frozen installation
+        run: pnpm install --frozen-lockfile
+
+      - name: Normalize formatting in staging config and evidence
+        run: pnpm exec prettier --write apps/web/wrangler.jsonc docs/architecture/cloudflare-staging-results.md
+
+      - name: Check formatting, types and tests
+        run: |
+          pnpm format:check
+          pnpm typecheck
+          pnpm test
+
+      - name: Build OpenNext for Cloudflare
+        working-directory: apps/web
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: https://mqvcbbmgeuzyyzldqqkf.supabase.co
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1xdmNiYm1nZXV6eXl6bGRxcWtmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY5MjM2NjIsImV4cCI6MjExMjQ5OTY2Mn0.bl2JsaTLlZTVxaL0haidscyb7Yh0cT6Jfk5JAzqbHZQ
+        run: pnpm exec opennextjs-cloudflare build
+
+      - name: Upload build evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: genpilot-cloudflare-staging-build-${{ github.run_id }}
+          path: |
+            pnpm-lock.yaml
+            apps/web/.open-next/
+          if-no-files-found: warn
+          retention-days: 14

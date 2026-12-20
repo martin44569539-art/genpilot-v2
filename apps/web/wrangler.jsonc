@@ -1,0 +1,25 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "genpilot-web-staging",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-19",
+  "compatibility_flags": ["nodejs_compat", "nodejs_compat_populate_process_env"],
+  "upload_source_maps": true,
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "kv_namespaces": [
+    {
+      "binding": "GENPILOT_STAGING_KV",
+      "id": "7db75eb9a34c47a2bf8b89ad5e1cbb06"
+    }
+  ],
+  "vars": {
+    "OPERATOR_EMAILS": "martin44569539@gmail.com",
+    "NEXT_PUBLIC_APP_URL": "https://genpilot-web-staging.martin44569539.workers.dev"
+  },
+  "observability": {
+    "enabled": true
+  }
+}
