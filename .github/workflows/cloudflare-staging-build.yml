@@ -16,6 +16,8 @@ on:
       - "pnpm-lock.yaml"
       - "pnpm-workspace.yaml"
       - ".github/workflows/cloudflare-staging-build.yml"
+      - "docs/architecture/cloudflare-staging-checklist.md"
+      - "docs/architecture/cloudflare-staging-results.md"
 
 permissions:
   contents: read
